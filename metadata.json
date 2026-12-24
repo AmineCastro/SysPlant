@@ -1,0 +1,6 @@
+{
+  "name": "ANEF — Tableau de Bord Direction Générale",
+  "description": "Tableau de bord stratégique pour le Directeur Général de l'ANEF (Agence Nationale des Eaux et Forêts). Suivi des besoins, réceptions et distributions de plants par DRANEF avec intégration API DRRCE.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

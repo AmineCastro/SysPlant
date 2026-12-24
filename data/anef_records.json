@@ -1,0 +1,762 @@
+[
+  {
+    "id": "anef-2026-tanger",
+    "annee": "2026",
+    "dranef": "Tanger-Tétouan-Al Hoceïma",
+    "besoinInitial": 4696739,
+    "besoinAjuste": 4696739,
+    "besoinNotifie": 1225574,
+    "qteReceptionnee": 955272,
+    "qteDistribueeRegulier": 0,
+    "qteDistribueeSubvention": 0,
+    "qteRestante": 955272,
+    "status": "conforme",
+    "pepinieres": [
+      "Chefchaouen",
+      "Larache",
+      "Tetouan"
+    ],
+    "essencesDetails": [
+      {
+        "nom": "Pinus pinaster",
+        "besoinInitial": 1200000,
+        "besoinAjuste": 1200000,
+        "receptionnee": 1100000,
+        "distribuee": 1050000
+      },
+      {
+        "nom": "Cedrus atlantica",
+        "besoinInitial": 850000,
+        "besoinAjuste": 850000,
+        "receptionnee": 800000,
+        "distribuee": 760000
+      },
+      {
+        "nom": "Quercus suber",
+        "besoinInitial": 600000,
+        "besoinAjuste": 600000,
+        "receptionnee": 520000,
+        "distribuee": 480000
+      },
+      {
+        "nom": "Autre feuillus",
+        "besoinInitial": 488908,
+        "besoinAjuste": 488908,
+        "receptionnee": 360000,
+        "distribuee": 340000
+      }
+    ],
+    "source": "drrce_live",
+    "lastUpdated": "2026-12-24T13:16:01.306Z"
+  },
+  {
+    "id": "anef-2026-oriental",
+    "annee": "2026",
+    "dranef": "L'Oriental",
+    "besoinInitial": 2136926,
+    "besoinAjuste": 2136926,
+    "besoinNotifie": 2159140,
+    "qteReceptionnee": 2042988,
+    "qteDistribueeRegulier": 148091,
+    "qteDistribueeSubvention": 0,
+    "qteRestante": 1894897,
+    "status": "conforme",
+    "pepinieres": [
+      "Oujda",
+      "Taourirt",
+      "Berkane"
+    ],
+    "essencesDetails": [
+      {
+        "nom": "Pinus halepensis",
+        "besoinInitial": 1100000,
+        "besoinAjuste": 1050000,
+        "receptionnee": 980000,
+        "distribuee": 920000
+      },
+      {
+        "nom": "Tetraclinis articulata",
+        "besoinInitial": 750000,
+        "besoinAjuste": 730000,
+        "receptionnee": 650000,
+        "distribuee": 610000
+      },
+      {
+        "nom": "Atriplex & Pastorales",
+        "besoinInitial": 600000,
+        "besoinAjuste": 600000,
+        "receptionnee": 420000,
+        "distribuee": 420000
+      }
+    ],
+    "source": "drrce_live",
+    "lastUpdated": "2026-12-24T13:16:01.306Z"
+  },
+  {
+    "id": "anef-2026-fes",
+    "annee": "2026",
+    "dranef": "Fès-Meknès",
+    "besoinInitial": 1973623,
+    "besoinAjuste": 1947163,
+    "besoinNotifie": 2600000,
+    "qteReceptionnee": 2143534,
+    "qteDistribueeRegulier": 0,
+    "qteDistribueeSubvention": 0,
+    "qteRestante": 2143534,
+    "status": "conforme",
+    "pepinieres": [
+      "Bouhlou",
+      "Ain Jemaa",
+      "Azrou"
+    ],
+    "essencesDetails": [
+      {
+        "nom": "Cedrus atlantica",
+        "besoinInitial": 1600000,
+        "besoinAjuste": 1550000,
+        "receptionnee": 1420000,
+        "distribuee": 1380000
+      },
+      {
+        "nom": "Pinus halepensis",
+        "besoinInitial": 1200000,
+        "besoinAjuste": 1150000,
+        "receptionnee": 1080000,
+        "distribuee": 1050000
+      },
+      {
+        "nom": "Quercus ilex",
+        "besoinInitial": 850000,
+        "besoinAjuste": 820000,
+        "receptionnee": 690000,
+        "distribuee": 660000
+      },
+      {
+        "nom": "Ceratonia siliqua (Caroubier)",
+        "besoinInitial": 600000,
+        "besoinAjuste": 600000,
+        "receptionnee": 460000,
+        "distribuee": 440000
+      }
+    ],
+    "source": "drrce_live",
+    "lastUpdated": "2026-12-24T13:16:01.306Z"
+  },
+  {
+    "id": "anef-2026-rabat",
+    "annee": "2026",
+    "dranef": "Rabat-Salé-Kénitra",
+    "besoinInitial": 3494536,
+    "besoinAjuste": 3494536,
+    "besoinNotifie": 3822462,
+    "qteReceptionnee": 0,
+    "qteDistribueeRegulier": 0,
+    "qteDistribueeSubvention": 0,
+    "qteRestante": 0,
+    "status": "conforme",
+    "pepinieres": [
+      "Sidi Amira",
+      "Mamora",
+      "Khemisset"
+    ],
+    "essencesDetails": [
+      {
+        "nom": "Quercus suber (Chêne-liège)",
+        "besoinInitial": 1800000,
+        "besoinAjuste": 1800000,
+        "receptionnee": 1650000,
+        "distribuee": 1600000
+      },
+      {
+        "nom": "Pinus pinea (Pin pignon)",
+        "besoinInitial": 900000,
+        "besoinAjuste": 900000,
+        "receptionnee": 820000,
+        "distribuee": 780000
+      },
+      {
+        "nom": "Eucalyptus camaldulensis",
+        "besoinInitial": 794536,
+        "besoinAjuste": 794536,
+        "receptionnee": 630000,
+        "distribuee": 590000
+      }
+    ],
+    "source": "drrce_live",
+    "lastUpdated": "2026-12-24T13:16:01.306Z"
+  },
+  {
+    "id": "anef-2026-benimellal",
+    "annee": "2026",
+    "dranef": "Béni Mellal-Khénifra",
+    "besoinInitial": 3046117,
+    "besoinAjuste": 2357058,
+    "besoinNotifie": 2104175,
+    "qteReceptionnee": 1550000,
+    "qteDistribueeRegulier": 0,
+    "qteDistribueeSubvention": 0,
+    "qteRestante": 1550000,
+    "status": "conforme",
+    "pepinieres": [
+      "Azilal",
+      "Kasba Tadla",
+      "Khenifra"
+    ],
+    "essencesDetails": [
+      {
+        "nom": "Cedrus atlantica",
+        "besoinInitial": 950000,
+        "besoinAjuste": 950000,
+        "receptionnee": 870000,
+        "distribuee": 840000
+      },
+      {
+        "nom": "Cupressus sempervirens / arizonica",
+        "besoinInitial": 750000,
+        "besoinAjuste": 750000,
+        "receptionnee": 690000,
+        "distribuee": 660000
+      },
+      {
+        "nom": "Pinus halepensis",
+        "besoinInitial": 566767,
+        "besoinAjuste": 566767,
+        "receptionnee": 450000,
+        "distribuee": 430000
+      }
+    ],
+    "source": "drrce_live",
+    "lastUpdated": "2026-12-24T13:16:01.306Z"
+  },
+  {
+    "id": "anef-2026-casa",
+    "annee": "2026",
+    "dranef": "Grand Casablanca-Settat",
+    "besoinInitial": 656322,
+    "besoinAjuste": 656322,
+    "besoinNotifie": 1739600,
+    "qteReceptionnee": 1142202,
+    "qteDistribueeRegulier": 0,
+    "qteDistribueeSubvention": 0,
+    "qteRestante": 1142202,
+    "status": "conforme",
+    "pepinieres": [
+      "Benslimane",
+      "Settat"
+    ],
+    "essencesDetails": [
+      {
+        "nom": "Tetraclinis articulata",
+        "besoinInitial": 500000,
+        "besoinAjuste": 480000,
+        "receptionnee": 420000,
+        "distribuee": 400000
+      },
+      {
+        "nom": "Ceratonia siliqua",
+        "besoinInitial": 400000,
+        "besoinAjuste": 380000,
+        "receptionnee": 340000,
+        "distribuee": 320000
+      },
+      {
+        "nom": "Pinus halepensis",
+        "besoinInitial": 250000,
+        "besoinAjuste": 240000,
+        "receptionnee": 190000,
+        "distribuee": 190000
+      }
+    ],
+    "source": "drrce_live",
+    "lastUpdated": "2026-12-24T13:16:01.306Z"
+  },
+  {
+    "id": "anef-2026-marrakech",
+    "annee": "2026",
+    "dranef": "Marrakech-Safi",
+    "besoinInitial": 2688323,
+    "besoinAjuste": 1617102,
+    "besoinNotifie": 1822602,
+    "qteReceptionnee": 1500108,
+    "qteDistribueeRegulier": 0,
+    "qteDistribueeSubvention": 0,
+    "qteRestante": 1500108,
+    "status": "reception_partielle",
+    "pepinieres": [
+      "Marrakech",
+      "Essaouira",
+      "Al Haouz"
+    ],
+    "essencesDetails": [
+      {
+        "nom": "Tetraclinis articulata",
+        "besoinInitial": 1100000,
+        "besoinAjuste": 800000,
+        "receptionnee": 720000,
+        "distribuee": 690000
+      },
+      {
+        "nom": "Argania spinosa",
+        "besoinInitial": 888323,
+        "besoinAjuste": 665706,
+        "receptionnee": 540000,
+        "distribuee": 510000
+      },
+      {
+        "nom": "Cupressus atlantica",
+        "besoinInitial": 700000,
+        "besoinAjuste": 500000,
+        "receptionnee": 420000,
+        "distribuee": 390000
+      }
+    ],
+    "notes": "Ajustement consécutif aux arbitrages pluviométriques et hydriques 2026.",
+    "source": "drrce_live",
+    "lastUpdated": "2026-12-24T13:16:01.306Z"
+  },
+  {
+    "id": "anef-2026-draa",
+    "annee": "2026",
+    "dranef": "Drâa-Tafilalet",
+    "besoinInitial": 1986688,
+    "besoinAjuste": 2146462,
+    "besoinNotifie": 1450000,
+    "qteReceptionnee": 1219000,
+    "qteDistribueeRegulier": 0,
+    "qteDistribueeSubvention": 0,
+    "qteRestante": 1219000,
+    "status": "conforme",
+    "pepinieres": [
+      "Errachidia",
+      "Ouarzazate",
+      "Midelt"
+    ],
+    "essencesDetails": [
+      {
+        "nom": "Acacia radiana & gommier",
+        "besoinInitial": 850000,
+        "besoinAjuste": 950000,
+        "receptionnee": 840000,
+        "distribuee": 800000
+      },
+      {
+        "nom": "Tamarix aphylla",
+        "besoinInitial": 600000,
+        "besoinAjuste": 700000,
+        "receptionnee": 620000,
+        "distribuee": 590000
+      },
+      {
+        "nom": "Cedrus atlantica (Midelt)",
+        "besoinInitial": 536688,
+        "besoinAjuste": 547492,
+        "receptionnee": 460000,
+        "distribuee": 450000
+      }
+    ],
+    "notes": "Révision à la hausse pour lutte contre l'ensablement et protection des oasis.",
+    "source": "drrce_live",
+    "lastUpdated": "2026-12-24T13:16:01.306Z"
+  },
+  {
+    "id": "anef-2026-souss",
+    "annee": "2026",
+    "dranef": "Souss-Massa",
+    "besoinInitial": 1879342,
+    "besoinAjuste": 1649852,
+    "besoinNotifie": 1835968,
+    "qteReceptionnee": 1224097,
+    "qteDistribueeRegulier": 15612,
+    "qteDistribueeSubvention": 0,
+    "qteRestante": 1208485,
+    "status": "conforme",
+    "pepinieres": [
+      "Agadir",
+      "Taroudant",
+      "Tiznit"
+    ],
+    "essencesDetails": [
+      {
+        "nom": "Argania spinosa (Arganier)",
+        "besoinInitial": 800000,
+        "besoinAjuste": 800000,
+        "receptionnee": 710000,
+        "distribuee": 670000
+      },
+      {
+        "nom": "Ceratonia siliqua",
+        "besoinInitial": 300000,
+        "besoinAjuste": 300000,
+        "receptionnee": 250000,
+        "distribuee": 230000
+      },
+      {
+        "nom": "Acacia tortilis raddiana",
+        "besoinInitial": 166594,
+        "besoinAjuste": 166594,
+        "receptionnee": 130000,
+        "distribuee": 130000
+      }
+    ],
+    "source": "drrce_live",
+    "lastUpdated": "2026-12-24T13:16:01.306Z"
+  },
+  {
+    "id": "anef-2026-guelmim",
+    "annee": "2026",
+    "dranef": "Guelmim-Oued Noun",
+    "besoinInitial": 638676,
+    "besoinAjuste": 596676,
+    "besoinNotifie": 300000,
+    "qteReceptionnee": 196679,
+    "qteDistribueeRegulier": 0,
+    "qteDistribueeSubvention": 0,
+    "qteRestante": 196679,
+    "status": "conforme",
+    "pepinieres": [
+      "Guelmim",
+      "Tan-Tan"
+    ],
+    "essencesDetails": [
+      {
+        "nom": "Acacia gummifera",
+        "besoinInitial": 320000,
+        "besoinAjuste": 320000,
+        "receptionnee": 270000,
+        "distribuee": 255000
+      },
+      {
+        "nom": "Argania spinosa",
+        "besoinInitial": 180000,
+        "besoinAjuste": 180000,
+        "receptionnee": 140000,
+        "distribuee": 135000
+      },
+      {
+        "nom": "Tamarix",
+        "besoinInitial": 80000,
+        "besoinAjuste": 80000,
+        "receptionnee": 60000,
+        "distribuee": 55000
+      }
+    ],
+    "source": "drrce_live",
+    "lastUpdated": "2026-12-24T13:16:01.306Z"
+  },
+  {
+    "id": "anef-2026-laayoune",
+    "annee": "2026",
+    "dranef": "Laâyoune-Sakia El Hamra",
+    "besoinInitial": 1031686,
+    "besoinAjuste": 890618,
+    "besoinNotifie": 500000,
+    "qteReceptionnee": 28000,
+    "qteDistribueeRegulier": 0,
+    "qteDistribueeSubvention": 0,
+    "qteRestante": 28000,
+    "status": "conforme",
+    "pepinieres": [
+      "Foum El Oued",
+      "Laayoune"
+    ],
+    "essencesDetails": [
+      {
+        "nom": "Tamarix aphylla",
+        "besoinInitial": 350000,
+        "besoinAjuste": 350000,
+        "receptionnee": 290000,
+        "distribuee": 275000
+      },
+      {
+        "nom": "Acacia radiana",
+        "besoinInitial": 180000,
+        "besoinAjuste": 180000,
+        "receptionnee": 140000,
+        "distribuee": 130000
+      },
+      {
+        "nom": "Atriplex halimus",
+        "besoinInitial": 99861,
+        "besoinAjuste": 99861,
+        "receptionnee": 80000,
+        "distribuee": 75000
+      }
+    ],
+    "source": "drrce_live",
+    "lastUpdated": "2026-12-24T13:16:01.306Z"
+  },
+  {
+    "id": "anef-2026-dakhla",
+    "annee": "2026",
+    "dranef": "Dakhla-Oued Ed-Dahab",
+    "besoinInitial": 0,
+    "besoinAjuste": 0,
+    "besoinNotifie": 0,
+    "qteReceptionnee": 0,
+    "qteDistribueeRegulier": 0,
+    "qteDistribueeSubvention": 0,
+    "qteRestante": 0,
+    "status": "conforme",
+    "pepinieres": [
+      "Dakhla"
+    ],
+    "essencesDetails": [
+      {
+        "nom": "Tamarix articulata",
+        "besoinInitial": 160000,
+        "besoinAjuste": 160000,
+        "receptionnee": 130000,
+        "distribuee": 125000
+      },
+      {
+        "nom": "Acacia ehrenbergiana",
+        "besoinInitial": 120000,
+        "besoinAjuste": 120000,
+        "receptionnee": 90000,
+        "distribuee": 85000
+      }
+    ],
+    "source": "drrce_live",
+    "lastUpdated": "2026-12-24T13:16:01.306Z"
+  },
+  {
+    "id": "anef-2025-tanger",
+    "annee": "2025",
+    "dranef": "Tanger-Tétouan-Al Hoceïma",
+    "besoinInitial": 0,
+    "besoinAjuste": 0,
+    "besoinNotifie": 550000,
+    "qteReceptionnee": 0,
+    "qteDistribueeRegulier": 0,
+    "qteDistribueeSubvention": 0,
+    "qteRestante": 0,
+    "status": "conforme",
+    "source": "drrce_live",
+    "lastUpdated": "2026-12-24T13:16:01.306Z"
+  },
+  {
+    "id": "anef-2025-oriental",
+    "annee": "2025",
+    "dranef": "L'Oriental",
+    "besoinInitial": 3393873,
+    "besoinAjuste": 3224182,
+    "besoinNotifie": 889500,
+    "qteReceptionnee": 815029,
+    "qteDistribueeRegulier": 69330,
+    "qteDistribueeSubvention": 0,
+    "qteRestante": 745699,
+    "status": "conforme",
+    "source": "drrce_live",
+    "lastUpdated": "2026-12-24T13:16:01.306Z"
+  },
+  {
+    "id": "anef-2025-fes",
+    "annee": "2025",
+    "dranef": "Fès-Meknès",
+    "besoinInitial": 4054715,
+    "besoinAjuste": 3851982,
+    "besoinNotifie": 4250000,
+    "qteReceptionnee": 3678000,
+    "qteDistribueeRegulier": 0,
+    "qteDistribueeSubvention": 0,
+    "qteRestante": 3678000,
+    "status": "conforme",
+    "source": "drrce_live",
+    "lastUpdated": "2026-12-24T13:16:01.306Z"
+  },
+  {
+    "id": "anef-2025-rabat",
+    "annee": "2025",
+    "dranef": "Rabat-Salé-Kénitra",
+    "besoinInitial": 5187313,
+    "besoinAjuste": 5187313,
+    "besoinNotifie": 3158747,
+    "qteReceptionnee": 3565497,
+    "qteDistribueeRegulier": 0,
+    "qteDistribueeSubvention": 0,
+    "qteRestante": 3565497,
+    "status": "conforme",
+    "source": "drrce_live",
+    "lastUpdated": "2026-12-24T13:16:01.306Z"
+  },
+  {
+    "id": "anef-2025-benimellal",
+    "annee": "2025",
+    "dranef": "Béni Mellal-Khénifra",
+    "besoinInitial": 2548287,
+    "besoinAjuste": 2548287,
+    "besoinNotifie": 1748830,
+    "qteReceptionnee": 1354681,
+    "qteDistribueeRegulier": 0,
+    "qteDistribueeSubvention": 0,
+    "qteRestante": 1354681,
+    "status": "conforme",
+    "source": "drrce_live",
+    "lastUpdated": "2026-12-24T13:16:01.306Z"
+  },
+  {
+    "id": "anef-2025-casa",
+    "annee": "2025",
+    "dranef": "Grand Casablanca-Settat",
+    "besoinInitial": 942086,
+    "besoinAjuste": 942716,
+    "besoinNotifie": 375000,
+    "qteReceptionnee": 365450,
+    "qteDistribueeRegulier": 0,
+    "qteDistribueeSubvention": 0,
+    "qteRestante": 365450,
+    "status": "conforme",
+    "source": "drrce_live",
+    "lastUpdated": "2026-12-24T13:16:01.306Z"
+  },
+  {
+    "id": "anef-2025-marrakech",
+    "annee": "2025",
+    "dranef": "Marrakech-Safi",
+    "besoinInitial": 0,
+    "besoinAjuste": 0,
+    "besoinNotifie": 0,
+    "qteReceptionnee": 0,
+    "qteDistribueeRegulier": 0,
+    "qteDistribueeSubvention": 0,
+    "qteRestante": 0,
+    "status": "conforme",
+    "source": "drrce_live",
+    "lastUpdated": "2026-12-24T13:16:01.306Z"
+  },
+  {
+    "id": "anef-2025-draa",
+    "annee": "2025",
+    "dranef": "Drâa-Tafilalet",
+    "besoinInitial": 0,
+    "besoinAjuste": 0,
+    "besoinNotifie": 0,
+    "qteReceptionnee": 0,
+    "qteDistribueeRegulier": 0,
+    "qteDistribueeSubvention": 0,
+    "qteRestante": 0,
+    "status": "conforme",
+    "source": "drrce_live",
+    "lastUpdated": "2026-12-24T13:16:01.306Z"
+  },
+  {
+    "id": "anef-2025-souss",
+    "annee": "2025",
+    "dranef": "Souss-Massa",
+    "besoinInitial": 1471333,
+    "besoinAjuste": 1471333,
+    "besoinNotifie": 1580000,
+    "qteReceptionnee": 1534568,
+    "qteDistribueeRegulier": 4200,
+    "qteDistribueeSubvention": 0,
+    "qteRestante": 1530368,
+    "status": "conforme",
+    "source": "drrce_live",
+    "lastUpdated": "2026-12-24T13:16:01.306Z"
+  },
+  {
+    "id": "anef-2025-guelmim",
+    "annee": "2025",
+    "dranef": "Guelmim-Oued Noun",
+    "besoinInitial": 0,
+    "besoinAjuste": 0,
+    "besoinNotifie": 300000,
+    "qteReceptionnee": 300000,
+    "qteDistribueeRegulier": 0,
+    "qteDistribueeSubvention": 0,
+    "qteRestante": 300000,
+    "status": "conforme",
+    "source": "drrce_live",
+    "lastUpdated": "2026-12-24T13:16:01.306Z"
+  },
+  {
+    "id": "anef-2025-laayoune",
+    "annee": "2025",
+    "dranef": "Laâyoune-Sakia El Hamra",
+    "besoinInitial": 0,
+    "besoinAjuste": 0,
+    "besoinNotifie": 550000,
+    "qteReceptionnee": 310000,
+    "qteDistribueeRegulier": 0,
+    "qteDistribueeSubvention": 0,
+    "qteRestante": 310000,
+    "status": "conforme",
+    "source": "drrce_live",
+    "lastUpdated": "2026-12-24T13:16:01.306Z"
+  },
+  {
+    "id": "anef-2025-dakhla",
+    "annee": "2025",
+    "dranef": "Dakhla-Oued Ed-Dahab",
+    "besoinInitial": 0,
+    "besoinAjuste": 0,
+    "besoinNotifie": 0,
+    "qteReceptionnee": 0,
+    "qteDistribueeRegulier": 0,
+    "qteDistribueeSubvention": 0,
+    "qteRestante": 0,
+    "status": "conforme",
+    "source": "drrce_live",
+    "lastUpdated": "2026-12-24T13:16:01.306Z"
+  },
+  {
+    "id": "anef-2024-tanger",
+    "annee": "2024",
+    "dranef": "Tanger-Tétouan-Al Hoceïma",
+    "besoinInitial": 0,
+    "besoinAjuste": 0,
+    "besoinNotifie": 1032918,
+    "qteReceptionnee": 634867,
+    "qteDistribueeRegulier": 0,
+    "qteDistribueeSubvention": 0,
+    "qteRestante": 634867,
+    "status": "conforme",
+    "source": "drrce_live",
+    "lastUpdated": "2026-12-24T13:16:01.306Z"
+  },
+  {
+    "id": "anef-2024-fes",
+    "annee": "2024",
+    "dranef": "Fès-Meknès",
+    "besoinInitial": 2490568,
+    "besoinAjuste": 2490568,
+    "besoinNotifie": 6028644,
+    "qteReceptionnee": 5519851,
+    "qteDistribueeRegulier": 0,
+    "qteDistribueeSubvention": 0,
+    "qteRestante": 5519851,
+    "status": "conforme",
+    "source": "drrce_live",
+    "lastUpdated": "2026-12-24T13:16:01.306Z"
+  },
+  {
+    "id": "anef-2024-rabat",
+    "annee": "2024",
+    "dranef": "Rabat-Salé-Kénitra",
+    "besoinInitial": 1818773,
+    "besoinAjuste": 1818773,
+    "besoinNotifie": 4183086,
+    "qteReceptionnee": 3121710,
+    "qteDistribueeRegulier": 0,
+    "qteDistribueeSubvention": 0,
+    "qteRestante": 3121710,
+    "status": "conforme",
+    "source": "drrce_live",
+    "lastUpdated": "2026-12-24T13:16:01.306Z"
+  },
+  {
+    "id": "anef-2024-marrakech",
+    "annee": "2024",
+    "dranef": "Marrakech-Safi",
+    "besoinInitial": 0,
+    "besoinAjuste": 0,
+    "besoinNotifie": 2053005,
+    "qteReceptionnee": 1021401,
+    "qteDistribueeRegulier": 0,
+    "qteDistribueeSubvention": 0,
+    "qteRestante": 1021401,
+    "status": "conforme",
+    "source": "drrce_live",
+    "lastUpdated": "2026-12-24T13:16:01.306Z"
+  }
+]
