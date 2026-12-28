@@ -99,12 +99,40 @@ export interface StockPerequationSummary {
   campagnesDisponibles: string[];
 }
 
+export interface TcdLotRow {
+  id: string;
+  identifiantStock: string;
+  campagne: string;
+  type: string;
+  dranefOwner: string;
+  pepiniere: string;
+  essence: string;
+  marche: string;
+  qteNotifiee: number;
+  qteReceptionnee: number;
+  qteAlloueePF: number;
+  qteLivree: number;
+  restePerequation: number;
+  resteReception: number;
+  sommeRestante: number;
+  nbLignesPF: number;
+  lastActivityAt: string | null;
+}
+
+export interface TcdEssencesApiResponse {
+  success: boolean;
+  source: 'drrce_live' | 'cache';
+  lastUpdated: string;
+  tcdLots: TcdLotRow[];
+}
+
 export interface StockPerequationApiResponse {
   success: boolean;
   source: 'drrce_live' | 'cache';
   lastUpdated: string;
   dranefs: DranefPereqActivity[];
   lots: StockLotRow[];
+  tcdLots?: TcdLotRow[];
   interDranefFlows: InterDranefFlow[];
   summary: StockPerequationSummary;
 }

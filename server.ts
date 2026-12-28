@@ -2668,12 +2668,16 @@ async function buildStockPerequationActivityFromDrrce() {
 
       // Build clean Stock Lot rows: keep CP-2026 lots with physical stock or PF allocation,
       // plus any older-campaign lot mobilized in PF or with qteReserveeDefinitive > 0.
+      // Also build tcdLots containing ALL CP-2026 supply market lots (including qteReceptionnee === 0)
+      // plus mobilized older-campaign lots so "qté restante / réception" matches EspoCRM exactly.
       const lots: any[] = [];
+      const tcdLots: any[] = [];
       const interDranefFlows: any[] = [];
       const campagnesSet = new Set<string>();
       const interCedeByDranef: Record<string, number> = {};
 
       Object.values(stockMap).forEach((s: any) => {
+        const qNot = Number(s.qteNotifiee) || 0;
         const rec = Number(s.qteReceptionnee) || 0;
         const resEspo = Number(s.qteReservee) || 0;
         const resDef = Number(s.qteReserveeDefinitive) || 0;
@@ -2683,6 +2687,33 @@ async function buildStockPerequationActivityFromDrrce() {
         const camp = String(s.programmeName || '').replace(/^CP-/i, '').trim() || 'Inconnu';
 
         const isCurrentCamp = camp === '2026';
+        const isRelevantTcd = (isCurrentCamp && (qNot > 0 || rec > 0 || pfAlloue > 0 || resDef > 0)) || pfAlloue > 0 || resDef > 0;
+        if (isRelevantTcd) {
+          const pepTcd = pepMap[s.pepiniereId] || pepMap[s.pepiniereName];
+          const dranefTcd = canonicalizeDranef(pepTcd?.dRANEF || pepTcd?.dRANEFName || '');
+          const restePerequation = Math.max(0, rec - pfAlloue);
+          const resteReception = Math.max(0, qNot - rec);
+          tcdLots.push({
+            id: s.id,
+            identifiantStock: s.identifiantStock || s.code || s.name || s.id,
+            campagne: camp,
+            type: s.type || 'PR',
+            dranefOwner: dranefTcd,
+            pepiniere: s.pepiniereName || pepTcd?.name || 'Non spécifiée',
+            essence: s.essenceName || 'Essence forestière',
+            marche: s.cMarchePlantName || 'Sans marché',
+            qteNotifiee: qNot,
+            qteReceptionnee: rec,
+            qteAlloueePF: pfAlloue,
+            qteLivree: liv,
+            restePerequation,
+            resteReception,
+            sommeRestante: restePerequation + resteReception,
+            nbLignesPF: alloc ? alloc.nbLignes : 0,
+            lastActivityAt: alloc?.lastActivityAt || s.modifiedAt || null,
+          });
+        }
+
         const isRelevant = (isCurrentCamp && (rec > 0 || pfAlloue > 0 || resDef > 0)) || pfAlloue > 0 || resDef > 0;
         if (!isRelevant) return;
 
@@ -2852,6 +2883,7 @@ async function buildStockPerequationActivityFromDrrce() {
         lastUpdated: new Date().toISOString(),
         dranefs,
         lots,
+        tcdLots: tcdLots.sort((a, b) => a.essence.localeCompare(b.essence, 'fr') || b.qteNotifiee - a.qteNotifiee),
         interDranefFlows,
         summary: {
           totalDranefs: dranefs.length,
@@ -2915,6 +2947,46 @@ app.post('/api/drrce/stock-perequation/sync', async (_req: Request, res: Respons
     res.json(fresh);
   } catch (_err) {
     res.status(502).json({ success: false, message: 'Échec de synchronisation du stock Péréquation Définitive.' });
+  }
+});
+
+app.get('/api/drrce/tcd-essences', async (req: Request, res: Response) => {
+  const forceRefresh = req.query.refresh === 'true';
+  try {
+    const now = Date.now();
+    if (
+      !forceRefresh &&
+      cachedStockPereqData &&
+      Array.isArray(cachedStockPereqData.tcdLots) &&
+      now - lastStockPereqFetchMs < STOCK_PEREQ_CACHE_TTL_MS
+    ) {
+      res.json({
+        success: true,
+        source: cachedStockPereqData.source,
+        lastUpdated: cachedStockPereqData.lastUpdated,
+        tcdLots: cachedStockPereqData.tcdLots,
+      });
+      return;
+    }
+    const fresh = await buildStockPerequationActivityFromDrrce();
+    res.json({
+      success: true,
+      source: fresh.source,
+      lastUpdated: fresh.lastUpdated,
+      tcdLots: fresh.tcdLots || [],
+    });
+  } catch (_err) {
+    const cached = loadCachedStockPereq();
+    if (cached && Array.isArray(cached.tcdLots)) {
+      res.json({
+        success: true,
+        source: 'cache',
+        lastUpdated: cached.lastUpdated,
+        tcdLots: cached.tcdLots,
+      });
+      return;
+    }
+    res.status(502).json({ success: false, message: 'Impossible de charger les données TCD par essence.' });
   }
 });
 

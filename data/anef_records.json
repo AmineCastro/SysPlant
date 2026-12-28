@@ -47,7 +47,7 @@
       }
     ],
     "source": "drrce_live",
-    "lastUpdated": "2026-12-24T13:16:01.306Z"
+    "lastUpdated": "2026-12-28T15:17:05.529Z"
   },
   {
     "id": "anef-2026-oriental",
@@ -57,9 +57,9 @@
     "besoinAjuste": 2136926,
     "besoinNotifie": 2159140,
     "qteReceptionnee": 2042988,
-    "qteDistribueeRegulier": 148091,
+    "qteDistribueeRegulier": 245337,
     "qteDistribueeSubvention": 0,
-    "qteRestante": 1894897,
+    "qteRestante": 1797651,
     "status": "conforme",
     "pepinieres": [
       "Oujda",
@@ -90,7 +90,7 @@
       }
     ],
     "source": "drrce_live",
-    "lastUpdated": "2026-12-24T13:16:01.306Z"
+    "lastUpdated": "2026-12-28T15:17:05.529Z"
   },
   {
     "id": "anef-2026-fes",
@@ -140,7 +140,7 @@
       }
     ],
     "source": "drrce_live",
-    "lastUpdated": "2026-12-24T13:16:01.306Z"
+    "lastUpdated": "2026-12-28T15:17:05.529Z"
   },
   {
     "id": "anef-2026-rabat",
@@ -183,7 +183,7 @@
       }
     ],
     "source": "drrce_live",
-    "lastUpdated": "2026-12-24T13:16:01.306Z"
+    "lastUpdated": "2026-12-28T15:17:05.529Z"
   },
   {
     "id": "anef-2026-benimellal",
@@ -226,7 +226,7 @@
       }
     ],
     "source": "drrce_live",
-    "lastUpdated": "2026-12-24T13:16:01.306Z"
+    "lastUpdated": "2026-12-28T15:17:05.529Z"
   },
   {
     "id": "anef-2026-casa",
@@ -268,7 +268,7 @@
       }
     ],
     "source": "drrce_live",
-    "lastUpdated": "2026-12-24T13:16:01.306Z"
+    "lastUpdated": "2026-12-28T15:17:05.529Z"
   },
   {
     "id": "anef-2026-marrakech",
@@ -312,7 +312,7 @@
     ],
     "notes": "Ajustement consécutif aux arbitrages pluviométriques et hydriques 2026.",
     "source": "drrce_live",
-    "lastUpdated": "2026-12-24T13:16:01.306Z"
+    "lastUpdated": "2026-12-28T15:17:05.529Z"
   },
   {
     "id": "anef-2026-draa",
@@ -356,7 +356,7 @@
     ],
     "notes": "Révision à la hausse pour lutte contre l'ensablement et protection des oasis.",
     "source": "drrce_live",
-    "lastUpdated": "2026-12-24T13:16:01.306Z"
+    "lastUpdated": "2026-12-28T15:17:05.529Z"
   },
   {
     "id": "anef-2026-souss",
@@ -366,9 +366,9 @@
     "besoinAjuste": 1649852,
     "besoinNotifie": 1835968,
     "qteReceptionnee": 1224097,
-    "qteDistribueeRegulier": 15612,
+    "qteDistribueeRegulier": 45377,
     "qteDistribueeSubvention": 0,
-    "qteRestante": 1208485,
+    "qteRestante": 1178720,
     "status": "conforme",
     "pepinieres": [
       "Agadir",
@@ -399,7 +399,7 @@
       }
     ],
     "source": "drrce_live",
-    "lastUpdated": "2026-12-24T13:16:01.306Z"
+    "lastUpdated": "2026-12-28T15:17:05.529Z"
   },
   {
     "id": "anef-2026-guelmim",
@@ -441,7 +441,7 @@
       }
     ],
     "source": "drrce_live",
-    "lastUpdated": "2026-12-24T13:16:01.306Z"
+    "lastUpdated": "2026-12-28T15:17:05.529Z"
   },
   {
     "id": "anef-2026-laayoune",
@@ -483,7 +483,7 @@
       }
     ],
     "source": "drrce_live",
-    "lastUpdated": "2026-12-24T13:16:01.306Z"
+    "lastUpdated": "2026-12-28T15:17:05.529Z"
   },
   {
     "id": "anef-2026-dakhla",
@@ -517,7 +517,7 @@
       }
     ],
     "source": "drrce_live",
-    "lastUpdated": "2026-12-24T13:16:01.306Z"
+    "lastUpdated": "2026-12-28T15:17:05.529Z"
   },
   {
     "id": "anef-2025-tanger",
@@ -532,7 +532,7 @@
     "qteRestante": 0,
     "status": "conforme",
     "source": "drrce_live",
-    "lastUpdated": "2026-12-24T13:16:01.306Z"
+    "lastUpdated": "2026-12-28T15:17:05.529Z"
   },
   {
     "id": "anef-2025-oriental",
@@ -542,12 +542,12 @@
     "besoinAjuste": 3224182,
     "besoinNotifie": 889500,
     "qteReceptionnee": 815029,
-    "qteDistribueeRegulier": 69330,
+    "qteDistribueeRegulier": 73412,
     "qteDistribueeSubvention": 0,
-    "qteRestante": 745699,
+    "qteRestante": 741617,
     "status": "conforme",
     "source": "drrce_live",
-    "lastUpdated": "2026-12-24T13:16:01.306Z"
+    "lastUpdated": "2026-12-28T15:17:05.529Z"
   },
   {
     "id": "anef-2025-fes",
@@ -562,7 +562,7 @@
     "qteRestante": 3678000,
     "status": "conforme",
     "source": "drrce_live",
-    "lastUpdated": "2026-12-24T13:16:01.306Z"
+    "lastUpdated": "2026-12-28T15:17:05.529Z"
   },
   {
     "id": "anef-2025-rabat",
@@ -577,7 +577,7 @@
     "qteRestante": 3565497,
     "status": "conforme",
     "source": "drrce_live",
-    "lastUpdated": "2026-12-24T13:16:01.306Z"
+    "lastUpdated": "2026-12-28T15:17:05.529Z"
   },
   {
     "id": "anef-2025-benimellal",
@@ -592,7 +592,7 @@
     "qteRestante": 1354681,
     "status": "conforme",
     "source": "drrce_live",
-    "lastUpdated": "2026-12-24T13:16:01.306Z"
+    "lastUpdated": "2026-12-28T15:17:05.529Z"
   },
   {
     "id": "anef-2025-casa",
@@ -607,7 +607,7 @@
     "qteRestante": 365450,
     "status": "conforme",
     "source": "drrce_live",
-    "lastUpdated": "2026-12-24T13:16:01.306Z"
+    "lastUpdated": "2026-12-28T15:17:05.529Z"
   },
   {
     "id": "anef-2025-marrakech",
@@ -622,7 +622,7 @@
     "qteRestante": 0,
     "status": "conforme",
     "source": "drrce_live",
-    "lastUpdated": "2026-12-24T13:16:01.306Z"
+    "lastUpdated": "2026-12-28T15:17:05.529Z"
   },
   {
     "id": "anef-2025-draa",
@@ -637,7 +637,7 @@
     "qteRestante": 0,
     "status": "conforme",
     "source": "drrce_live",
-    "lastUpdated": "2026-12-24T13:16:01.306Z"
+    "lastUpdated": "2026-12-28T15:17:05.529Z"
   },
   {
     "id": "anef-2025-souss",
@@ -652,7 +652,7 @@
     "qteRestante": 1530368,
     "status": "conforme",
     "source": "drrce_live",
-    "lastUpdated": "2026-12-24T13:16:01.306Z"
+    "lastUpdated": "2026-12-28T15:17:05.529Z"
   },
   {
     "id": "anef-2025-guelmim",
@@ -667,7 +667,7 @@
     "qteRestante": 300000,
     "status": "conforme",
     "source": "drrce_live",
-    "lastUpdated": "2026-12-24T13:16:01.306Z"
+    "lastUpdated": "2026-12-28T15:17:05.529Z"
   },
   {
     "id": "anef-2025-laayoune",
@@ -682,7 +682,7 @@
     "qteRestante": 310000,
     "status": "conforme",
     "source": "drrce_live",
-    "lastUpdated": "2026-12-24T13:16:01.306Z"
+    "lastUpdated": "2026-12-28T15:17:05.529Z"
   },
   {
     "id": "anef-2025-dakhla",
@@ -697,7 +697,7 @@
     "qteRestante": 0,
     "status": "conforme",
     "source": "drrce_live",
-    "lastUpdated": "2026-12-24T13:16:01.306Z"
+    "lastUpdated": "2026-12-28T15:17:05.529Z"
   },
   {
     "id": "anef-2024-tanger",
@@ -712,7 +712,7 @@
     "qteRestante": 634867,
     "status": "conforme",
     "source": "drrce_live",
-    "lastUpdated": "2026-12-24T13:16:01.306Z"
+    "lastUpdated": "2026-12-28T15:17:05.529Z"
   },
   {
     "id": "anef-2024-fes",
@@ -727,7 +727,7 @@
     "qteRestante": 5519851,
     "status": "conforme",
     "source": "drrce_live",
-    "lastUpdated": "2026-12-24T13:16:01.306Z"
+    "lastUpdated": "2026-12-28T15:17:05.529Z"
   },
   {
     "id": "anef-2024-rabat",
@@ -742,7 +742,7 @@
     "qteRestante": 3121710,
     "status": "conforme",
     "source": "drrce_live",
-    "lastUpdated": "2026-12-24T13:16:01.306Z"
+    "lastUpdated": "2026-12-28T15:17:05.529Z"
   },
   {
     "id": "anef-2024-marrakech",
@@ -757,6 +757,6 @@
     "qteRestante": 1021401,
     "status": "conforme",
     "source": "drrce_live",
-    "lastUpdated": "2026-12-24T13:16:01.306Z"
+    "lastUpdated": "2026-12-28T15:17:05.529Z"
   }
 ]

@@ -7,6 +7,7 @@ import { StockPerequationModule } from './components/StockPerequationModule';
 import { Regarnis2Module } from './components/Regarnis2Module';
 import { TrackingBeBsModule } from './components/TrackingBeBsModule';
 import { CadenceTrendsModule } from './components/CadenceTrendsModule';
+import { TcdEssencesModule } from './components/TcdEssencesModule';
 import { DrrceApiStatus } from './types/dashboard';
 import {
   RefreshCw,
@@ -19,6 +20,7 @@ import {
   FileCheck2,
   Truck,
   Server,
+  TableProperties,
   Menu,
   X,
 } from 'lucide-react';
@@ -26,6 +28,7 @@ import {
 type AppTab =
   | 'perequation'
   | 'stock_pereq'
+  | 'tcd_essences'
   | 'regarnis2'
   | 'tracking_be_bs'
   | 'cadence_trends';
@@ -61,6 +64,14 @@ const NAV_ITEMS: {
     activeClass: 'bg-slate-900 text-white border-slate-900 font-semibold',
     activeIconClass: 'text-emerald-300',
     inactiveIconClass: 'text-slate-500',
+  },
+  {
+    id: 'tcd_essences',
+    label: 'TCD Essences',
+    Icon: TableProperties,
+    activeClass: 'bg-teal-50 text-teal-900 border-teal-200 font-semibold',
+    activeIconClass: 'text-teal-700',
+    inactiveIconClass: 'text-teal-600',
   },
   {
     id: 'regarnis2',
@@ -339,6 +350,10 @@ export default function App() {
 
         {activeTab === 'stock_pereq' && (
           <StockPerequationModule syncVersion={syncVersion} />
+        )}
+
+        {activeTab === 'tcd_essences' && (
+          <TcdEssencesModule syncVersion={syncVersion} />
         )}
 
         {activeTab === 'regarnis2' && (
