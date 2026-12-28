@@ -12,6 +12,10 @@ import {
   normalizeEssenceKey
 } from '../data/supplyMarkets2026';
 import { PerequationDetailModal } from './PerequationDetailModal';
+import { UnsatisfiedOptimizationView } from './UnsatisfiedOptimizationView';
+import { PerequationMapView } from './PerequationMapView';
+import { StockLotRow, StockPerequationApiResponse } from '../types/stockPerequation';
+import { isUnsatisfiedLine } from '../utils/perequationOptimizer';
 import * as XLSX from 'xlsx';
 import {
   Scale,
@@ -37,7 +41,7 @@ import {
   Sparkles,
   ArrowUpDown,
   Compass,
-  Navigation,
+  Map as MapIcon,
   GitCompare
 } from 'lucide-react';
 
@@ -62,9 +66,11 @@ export const PerequationModule: React.FC<PerequationModuleProps> = ({ onBackToDa
   const [searchQuery, setSearchQuery] = useState<string>('');
 
   // Primary view mode: default is 'details' (The 19-column national table)
-  const [viewMode, setViewMode] = useState<'details' | 'matrix' | 'essences' | 'confrontation' | 'distances'>('details');
+  const [viewMode, setViewMode] = useState<'details' | 'matrix' | 'essences' | 'confrontation' | 'optimisation' | 'carte'>('details');
   const [confrontationFilter, setConfrontationFilter] = useState<'all' | 'deficit' | 'surplus' | 'unmatched'>('all');
-  const [distanceFilter, setDistanceFilter] = useState<'all' | 'gt100' | 'suboptimal' | 'georef'>('all');
+  const [stockLots, setStockLots] = useState<StockLotRow[]>([]);
+  const [loadingStock, setLoadingStock] = useState<boolean>(false);
+  const [focusedMapLineId, setFocusedMapLineId] = useState<string | null>(null);
 
   // Pagination for detailed view
   const [currentPage, setCurrentPage] = useState<number>(1);
@@ -95,8 +101,28 @@ export const PerequationModule: React.FC<PerequationModuleProps> = ({ onBackToDa
     }
   };
 
+  const fetchStockLots = async (forceSync = false) => {
+    setLoadingStock(true);
+    try {
+      const res = await fetch(
+        forceSync ? '/api/drrce/stock-perequation/sync' : '/api/drrce/stock-perequation',
+        forceSync ? { method: 'POST' } : undefined
+      );
+      if (!res.ok) return;
+      const json: StockPerequationApiResponse = await res.json();
+      if (json && Array.isArray(json.lots)) {
+        setStockLots(json.lots);
+      }
+    } catch {
+      // Keep existing stock lots on transient failure
+    } finally {
+      setLoadingStock(false);
+    }
+  };
+
   useEffect(() => {
     loadPerequations(true);
+    fetchStockLots(false);
   }, [syncVersion]);
 
   // Trigger fresh live sync from EspoCRM
@@ -555,49 +581,15 @@ export const PerequationModule: React.FC<PerequationModuleProps> = ({ onBackToDa
     };
   }, [filteredLines, selectedCampagne, selectedDranef, selectedEssence, searchQuery, confrontationFilter]);
 
-  // SIG Distances (Polygon Centroids <-> Paramètres Pépinières)
-  const distancesAnalysis = useMemo(() => {
-    const withCentroid = filteredLines.filter((l) => l.centroidLat != null && l.centroidLng != null);
-    const withDist = filteredLines.filter((l) => l.distanceKm != null);
-    const avgDist =
-      withDist.length > 0
-        ? Math.round((withDist.reduce((s, l) => s + (l.distanceKm || 0), 0) / withDist.length) * 10) / 10
-        : 0;
-    const maxLine = withDist.reduce<PerequationLigne | null>(
-      (best, l) => (!best || (l.distanceKm || 0) > (best.distanceKm || 0) ? l : best),
-      null
-    );
-    const countGt100 = withDist.filter((l) => (l.distanceKm || 0) > 100).length;
-    const optimizableLines = withDist.filter(
-      (l) => l.nearestDistanceKm != null && (l.distanceKm || 0) - l.nearestDistanceKm >= 15
-    );
-
-    const rows = filteredLines
-      .filter((l) => {
-        if (distanceFilter === 'gt100') return l.distanceKm != null && l.distanceKm > 100;
-        if (distanceFilter === 'suboptimal')
-          return (
-            l.distanceKm != null &&
-            l.nearestDistanceKm != null &&
-            l.distanceKm - l.nearestDistanceKm >= 15
-          );
-        if (distanceFilter === 'georef') return l.centroidLat != null && l.distanceKm != null;
-        return true;
-      })
-      .sort((a, b) => (b.distanceKm ?? -1) - (a.distanceKm ?? -1));
-
-    return {
-      rows,
-      totalCount: filteredLines.length,
-      withCentroidCount: withCentroid.length,
-      withDistCount: withDist.length,
-      avgDist,
-      maxDist: maxLine?.distanceKm || 0,
-      maxDistPerimetre: maxLine?.nomPerimetre || '-',
-      countGt100,
-      optimizableCount: optimizableLines.length,
-    };
-  }, [filteredLines, distanceFilter]);
+  // Counts for Optimisation & Map tabs
+  const unsatisfiedCount = useMemo(
+    () => filteredLines.filter(isUnsatisfiedLine).length,
+    [filteredLines]
+  );
+  const georefCount = useMemo(
+    () => filteredLines.filter((l) => l.centroidLat != null && l.centroidLng != null).length,
+    [filteredLines]
+  );
 
   // Toggle sort handler
   const handleSort = (field: keyof PerequationLigne) => {
@@ -766,40 +758,6 @@ export const PerequationModule: React.FC<PerequationModuleProps> = ({ onBackToDa
     XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dranefSheet), 'Synthèse DRANEF');
     XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(marketsSheet), 'Marchés Fourniture 2026');
     XLSX.writeFile(wb, `ANEF_Confrontation_Besoins_Stocks_Marches_${new Date().toISOString().slice(0, 10)}.xlsx`);
-  };
-
-  // Export Distances SIG Centroides <-> Pepinieres
-  const handleExportDistancesExcel = () => {
-    if (!distancesAnalysis.rows.length) return;
-    const rows = distancesAnalysis.rows.map((l) => ({
-      'DRANEF': l.dranef,
-      'DPANEF': l.dpanef,
-      'N° Marché': l.numMarche,
-      'Périmètre': l.nomPerimetre,
-      'Code Action': l.codeAction,
-      'Essence': l.essence,
-      'Type': l.type,
-      'Besoin Plants': l.besoinInitial,
-      'EPSG Source': l.epsgCode || '-',
-      'Centroïde Lat (WGS84)': l.centroidLat ?? '',
-      'Centroïde Lng (WGS84)': l.centroidLng ?? '',
-      'Pépinière Affectée': l.pepiniereEnlevement || l.pepinierePrevue,
-      'Pépinière Paramètres': l.pepiniereMatchedName || '-',
-      'Pépinière Lat': l.pepiniereLat ?? '',
-      'Pépinière Lng': l.pepiniereLng ?? '',
-      'Distance Affectée (km)': l.distanceKm ?? '',
-      'Pépinière Plus Proche': l.nearestPepiniere || '-',
-      'DRANEF Plus Proche': l.nearestPepiniereDranef || '-',
-      'Distance Optimale (km)': l.nearestDistanceKm ?? '',
-      'Gain Distance Potentiel (km)':
-        l.distanceKm != null && l.nearestDistanceKm != null
-          ? Math.round((l.distanceKm - l.nearestDistanceKm) * 10) / 10
-          : '',
-    }));
-
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), 'Distances SIG Périmètres');
-    XLSX.writeFile(wb, `ANEF_SIG_Distances_Centroides_Pepinieres_${new Date().toISOString().slice(0, 10)}.xlsx`);
   };
 
   return (
@@ -1047,15 +1005,27 @@ export const PerequationModule: React.FC<PerequationModuleProps> = ({ onBackToDa
             </button>
 
             <button
-              onClick={() => setViewMode('distances')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold transition-colors ${
-                viewMode === 'distances'
+              onClick={() => setViewMode('optimisation')}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold transition-colors whitespace-nowrap shrink-0 ${
+                viewMode === 'optimisation'
                   ? 'bg-rose-500 text-white border border-rose-500 shadow-xs'
                   : 'text-slate-700 hover:text-rose-700 hover:bg-rose-50/70'
               }`}
             >
-              <Navigation className="w-3.5 h-3.5" />
-              <span>Distances SIG ({distancesAnalysis.withDistCount})</span>
+              <AlertTriangle className="w-3.5 h-3.5" />
+              <span>Non satisfaits &amp; Optimisation ({unsatisfiedCount})</span>
+            </button>
+
+            <button
+              onClick={() => setViewMode('carte')}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold transition-colors whitespace-nowrap shrink-0 ${
+                viewMode === 'carte'
+                  ? 'bg-rose-500 text-white border border-rose-500 shadow-xs'
+                  : 'text-slate-700 hover:text-rose-700 hover:bg-rose-50/70'
+              }`}
+            >
+              <MapIcon className="w-3.5 h-3.5" />
+              <span>Carte Périmètres &amp; Pépinières ({georefCount})</span>
             </button>
 
             <button
@@ -1465,18 +1435,6 @@ export const PerequationModule: React.FC<PerequationModuleProps> = ({ onBackToDa
                     </div>
                   </th>
 
-                  {/* Distance SIG (km) */}
-                  <th
-                    onClick={() => handleSort('distanceKm')}
-                    className="py-3 px-2 text-right cursor-pointer hover:bg-rose-100/70 transition-colors font-bold text-rose-900 bg-rose-50/60"
-                    title="Distance géodésique entre le centroïde du périmètre et la pépinière (Module Paramètres)"
-                  >
-                    <div className="flex items-center justify-end gap-1">
-                      <span>Dist. (km)</span>
-                      <ArrowUpDown className="w-3 h-3 text-rose-400" />
-                    </div>
-                  </th>
-
                   {/* Action Column */}
                   <th className="py-3 px-2 text-center text-slate-500">
                     Action
@@ -1487,7 +1445,7 @@ export const PerequationModule: React.FC<PerequationModuleProps> = ({ onBackToDa
               <tbody className="divide-y divide-slate-200 bg-white">
                 {paginatedLines.length === 0 ? (
                   <tr>
-                    <td colSpan={21} className="py-16 text-center text-slate-400">
+                    <td colSpan={20} className="py-16 text-center text-slate-400">
                       <div className="max-w-md mx-auto space-y-2">
                         <AlertTriangle className="w-8 h-8 text-amber-500 mx-auto" />
                         <p className="font-bold text-slate-700">Aucun périmètre trouvé</p>
@@ -1641,32 +1599,6 @@ export const PerequationModule: React.FC<PerequationModuleProps> = ({ onBackToDa
                           </span>
                         </td>
 
-                        {/* Distance SIG km */}
-                        <td
-                          className="py-2.5 px-2 text-right font-mono font-bold bg-rose-50/30"
-                          title={
-                            l.centroidLat != null && l.nearestPepiniere
-                              ? `Centroïde: ${l.centroidLat.toFixed(4)}, ${l.centroidLng?.toFixed(4)} (EPSG:${l.epsgCode || '?'}) · Plus proche: ${l.nearestPepiniere} (${l.nearestDistanceKm} km)`
-                              : 'Distance SIG'
-                          }
-                        >
-                          {l.distanceKm !== null && l.distanceKm !== undefined ? (
-                            <span
-                              className={`inline-block px-1.5 py-0.5 rounded text-[10px] font-black ${
-                                l.distanceKm > 150
-                                  ? 'bg-red-100 text-red-800 border border-red-300'
-                                  : l.distanceKm > 80
-                                  ? 'bg-amber-100 text-amber-900 border border-amber-300'
-                                  : 'bg-rose-50 text-rose-800 border border-rose-200'
-                              }`}
-                            >
-                              {l.distanceKm.toLocaleString('fr-FR')} km
-                            </span>
-                          ) : (
-                            <span className="text-slate-400">-</span>
-                          )}
-                        </td>
-
                         {/* Action: Detail Modal */}
                         <td className="py-2.5 px-2 text-center">
                           <button
@@ -1722,10 +1654,6 @@ export const PerequationModule: React.FC<PerequationModuleProps> = ({ onBackToDa
                   {/* Global Taux */}
                   <td className="py-3 px-2 text-center font-mono font-black text-rose-300">
                     {dynamicKPIs.tauxGlobal.toFixed(1)}%
-                  </td>
-                  {/* Avg Distance */}
-                  <td className="py-3 px-2 text-right font-mono font-bold text-rose-200">
-                    ~{distancesAnalysis.avgDist} km
                   </td>
                   <td className="py-3 px-2"></td>
                 </tr>
@@ -2268,229 +2196,32 @@ export const PerequationModule: React.FC<PerequationModuleProps> = ({ onBackToDa
         </div>
       )}
 
-      {/* VIEW 5: DISTANCES SIG (CENTROÏDES POLYGONES ↔ PÉPINIÈRES PARAMÈTRES) */}
-      {viewMode === 'distances' && (
-        <div className="space-y-4">
-          {/* KPIs Distances SIG */}
-          <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
-            <div className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
-                Couverture Centroïdes SIG
-              </span>
-              <div className="text-xl font-black text-slate-900 font-mono">
-                {distancesAnalysis.withCentroidCount} / {distancesAnalysis.totalCount}
-              </div>
-              <span className="text-[10px] text-slate-500">
-                {distancesAnalysis.withDistCount} distances calculées
-              </span>
-            </div>
+      {/* VIEW 5: PÉRIMÈTRES NON SATISFAITS & OPTIMISATION INTER-DRANEF */}
+      {viewMode === 'optimisation' && (
+        <UnsatisfiedOptimizationView
+          lines={filteredLines}
+          stockLots={stockLots}
+          pepinieresGeo={data?.pepinieresGeo || []}
+          loadingStock={loadingStock}
+          onRefreshStock={() => fetchStockLots(true)}
+          onFocusOnMap={(lineId) => {
+            setFocusedMapLineId(lineId);
+            setViewMode('carte');
+          }}
+        />
+      )}
 
-            <div className="bg-rose-50/60 p-3.5 rounded-xl border border-rose-200 shadow-xs">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-rose-800 block mb-1">
-                Distance Moyenne
-              </span>
-              <div className="text-xl font-black text-rose-900 font-mono">
-                {distancesAnalysis.avgDist.toLocaleString('fr-FR')} km
-              </div>
-              <span className="text-[10px] text-rose-700 font-medium">
-                Centroïde ↔ Pépinière affectée
-              </span>
-            </div>
-
-            <div className="bg-red-50/40 p-3.5 rounded-xl border border-red-200 shadow-xs">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-red-700 block mb-1">
-                Distance Maximale
-              </span>
-              <div className="text-xl font-black text-red-800 font-mono">
-                {distancesAnalysis.maxDist.toLocaleString('fr-FR')} km
-              </div>
-              <span className="text-[10px] text-red-700 truncate block" title={distancesAnalysis.maxDistPerimetre}>
-                {distancesAnalysis.maxDistPerimetre}
-              </span>
-            </div>
-
-            <div className="bg-amber-50/50 p-3.5 rounded-xl border border-amber-200 shadow-xs">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-amber-800 block mb-1">
-                Éloignement &gt; 100 km
-              </span>
-              <div className="text-xl font-black text-amber-900 font-mono">
-                {distancesAnalysis.countGt100}
-              </div>
-              <span className="text-[10px] text-amber-700">
-                Périmètres à fort coût logistique
-              </span>
-            </div>
-
-            <div className="bg-emerald-50/40 p-3.5 rounded-xl border border-emerald-200 shadow-xs">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 block mb-1">
-                Optimisables (&ge; 15 km gain)
-              </span>
-              <div className="text-xl font-black text-emerald-800 font-mono">
-                {distancesAnalysis.optimizableCount}
-              </div>
-              <span className="text-[10px] text-emerald-700">
-                Pépinière Paramètres plus proche
-              </span>
-            </div>
-          </div>
-
-          <div className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
-            <div className="px-5 py-3.5 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <Navigation className="w-4 h-4 text-rose-400" />
-                <span className="text-xs font-bold uppercase tracking-wider">
-                  Calcul Géospatial : Centroïdes Fiches d&apos;Action ↔ Pépinières Paramètres EspoCRM ({distancesAnalysis.rows.length})
-                </span>
-              </div>
-              <div className="flex flex-wrap items-center gap-2">
-                {[
-                  { id: 'all', label: 'Tous' },
-                  { id: 'georef', label: 'Avec Distance SIG' },
-                  { id: 'gt100', label: '> 100 km' },
-                  { id: 'suboptimal', label: 'Optimisables (≥ 15 km)' },
-                ].map((f) => (
-                  <button
-                    key={f.id}
-                    onClick={() => setDistanceFilter(f.id as any)}
-                    className={`px-2.5 py-1 rounded text-[11px] font-bold transition-colors ${
-                      distanceFilter === f.id
-                        ? 'bg-rose-500 text-white'
-                        : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-                    }`}
-                  >
-                    {f.label}
-                  </button>
-                ))}
-                <button
-                  onClick={handleExportDistancesExcel}
-                  className="px-3 py-1 rounded bg-rose-100 hover:bg-rose-200 text-rose-900 text-[11px] font-bold flex items-center gap-1"
-                >
-                  <FileSpreadsheet className="w-3.5 h-3.5 text-rose-600" />
-                  <span>Exporter Distances (.xlsx)</span>
-                </button>
-              </div>
-            </div>
-
-            <div className="overflow-x-auto max-h-[650px] overflow-y-auto">
-              <table className="w-full text-left border-collapse text-xs">
-                <thead className="sticky top-0 z-10 bg-slate-100 shadow-xs">
-                  <tr className="border-b border-slate-300 text-slate-700 font-extrabold text-[10px] uppercase tracking-wider">
-                    <th className="py-3 px-3">DRANEF / DPANEF</th>
-                    <th className="py-3 px-3">Périmètre &amp; Code Action</th>
-                    <th className="py-3 px-3">Essence</th>
-                    <th className="py-3 px-3">Centroïde Polygone (WGS84 / EPSG)</th>
-                    <th className="py-3 px-3">Pépinière Affectée (Coords)</th>
-                    <th className="py-3 px-3 text-right bg-rose-100/60 text-rose-900">Distance Affectée</th>
-                    <th className="py-3 px-3">Pépinière la Plus Proche</th>
-                    <th className="py-3 px-3 text-right">Distance Optimale</th>
-                    <th className="py-3 px-3 text-right">Écart Gain</th>
-                    <th className="py-3 px-2 text-center">Détail</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-200">
-                  {distancesAnalysis.rows.map((l) => {
-                    const gain =
-                      l.distanceKm != null && l.nearestDistanceKm != null
-                        ? Math.round((l.distanceKm - l.nearestDistanceKm) * 10) / 10
-                        : null;
-                    return (
-                      <tr key={l.id} className="hover:bg-rose-50/30 transition-colors">
-                        <td className="py-2.5 px-3">
-                          <div className="font-bold text-slate-900">{l.dranef}</div>
-                          <div className="text-[10px] text-slate-500">{l.dpanef}</div>
-                        </td>
-                        <td className="py-2.5 px-3">
-                          <div className="font-bold text-slate-900 max-w-xs truncate" title={l.nomPerimetre}>
-                            {l.nomPerimetre}
-                          </div>
-                          <div className="text-[10px] font-mono text-slate-500">
-                            {l.codeAction} · {l.besoinInitial.toLocaleString('fr-FR')} pl.
-                          </div>
-                        </td>
-                        <td className="py-2.5 px-3 italic font-semibold text-rose-900">{l.essence}</td>
-                        <td className="py-2.5 px-3 font-mono text-[10px] text-slate-700">
-                          {l.centroidLat != null && l.centroidLng != null ? (
-                            <div>
-                              <span className="font-bold text-slate-900">
-                                {l.centroidLat.toFixed(4)}°, {l.centroidLng.toFixed(4)}°
-                              </span>
-                              <span className="block text-[9px] text-slate-500">EPSG:{l.epsgCode || '?'}</span>
-                            </div>
-                          ) : (
-                            <span className="text-slate-400">Sans géométrie</span>
-                          )}
-                        </td>
-                        <td className="py-2.5 px-3">
-                          <div className="font-bold text-rose-800">
-                            {l.pepiniereEnlevement || l.pepinierePrevue}
-                          </div>
-                          {l.pepiniereLat != null && l.pepiniereLng != null ? (
-                            <span className="font-mono text-[10px] text-slate-500">
-                              {l.pepiniereMatchedName}: {l.pepiniereLat.toFixed(4)}°, {l.pepiniereLng.toFixed(4)}°
-                            </span>
-                          ) : (
-                            <span className="text-[10px] text-slate-400">Coords Paramètres manquantes</span>
-                          )}
-                        </td>
-                        <td className="py-2.5 px-3 text-right font-mono font-black bg-rose-50/40">
-                          {l.distanceKm != null ? (
-                            <span
-                              className={`px-2 py-0.5 rounded text-[11px] ${
-                                l.distanceKm > 150
-                                  ? 'bg-red-100 text-red-800 border border-red-300'
-                                  : l.distanceKm > 100
-                                  ? 'bg-amber-100 text-amber-900 border border-amber-300'
-                                  : 'bg-rose-100 text-rose-800 border border-rose-200'
-                              }`}
-                            >
-                              {l.distanceKm.toLocaleString('fr-FR')} km
-                            </span>
-                          ) : (
-                            <span className="text-slate-400">-</span>
-                          )}
-                        </td>
-                        <td className="py-2.5 px-3">
-                          {l.nearestPepiniere ? (
-                            <div>
-                              <span className="font-bold text-slate-900">{l.nearestPepiniere}</span>
-                              <span className="block text-[10px] text-slate-500">{l.nearestPepiniereDranef}</span>
-                            </div>
-                          ) : (
-                            <span className="text-slate-400">-</span>
-                          )}
-                        </td>
-                        <td className="py-2.5 px-3 text-right font-mono font-bold text-emerald-700">
-                          {l.nearestDistanceKm != null ? `${l.nearestDistanceKm.toLocaleString('fr-FR')} km` : '-'}
-                        </td>
-                        <td className="py-2.5 px-3 text-right font-mono text-[11px]">
-                          {gain !== null && gain >= 15 ? (
-                            <span className="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold">
-                              -{gain.toLocaleString('fr-FR')} km
-                            </span>
-                          ) : (
-                            <span className="text-slate-400">Optimale</span>
-                          )}
-                        </td>
-                        <td className="py-2.5 px-2 text-center">
-                          <button
-                            onClick={() => {
-                              setSelectedLigne(l);
-                              setIsDetailModalOpen(true);
-                            }}
-                            className="p-1 rounded text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
-                            title="Voir fiche SIG"
-                          >
-                            <Eye className="w-4 h-4" />
-                          </button>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
+      {/* VIEW 6: CARTE CARTOGRAPHIQUE PÉRIMÈTRES, DPANEF & PÉPINIÈRES */}
+      {viewMode === 'carte' && (
+        <PerequationMapView
+          lines={filteredLines}
+          stockLots={stockLots}
+          pepinieresGeo={data?.pepinieresGeo || []}
+          loadingStock={loadingStock}
+          onRefreshStock={() => fetchStockLots(true)}
+          focusedLineId={focusedMapLineId}
+          onClearFocus={() => setFocusedMapLineId(null)}
+        />
       )}
 
       {/* Modal Detail */}

@@ -1,8 +1,66 @@
 {
   "success": true,
   "source": "drrce_live",
-  "lastUpdated": "2026-12-24T13:16:03.656Z",
+  "lastUpdated": "2026-12-28T11:08:59.675Z",
   "dranefs": [
+    {
+      "dranef": "L'Oriental",
+      "dossierId": "6ac8f4255890d7d59",
+      "dossierCode": "PF00028",
+      "dossierEtat": "validé",
+      "campagne": "2026",
+      "workStatus": "actif_valide",
+      "lignesTotal": 82,
+      "lignesAllouees": 75,
+      "besoinPF": 2240469,
+      "qteManquantePF": 204330,
+      "tauxCouvertureBesoin": 86,
+      "stockReceptionne": 2042988,
+      "stockAllouePropre": 1620807,
+      "stockAlloueInterRecu": 305802,
+      "stockAlloueInterCede": 0,
+      "totalAllouePF": 1926609,
+      "qteReserveeDefinitive": 1231914,
+      "qteLivree": 227061,
+      "stockRestantAvantEpuisement": 422181,
+      "tauxConsommationStock": 79.3,
+      "lotsTotal": 17,
+      "lotsEpuises": 2,
+      "lotsCritiques": 3,
+      "lotsEnCours": 8,
+      "lotsIntacts": 4,
+      "lotsMobilisesAnterieurs": 2,
+      "lastActivityAt": "2026-12-25 09:54:54"
+    },
+    {
+      "dranef": "Béni Mellal-Khénifra",
+      "dossierId": "6ab29d3547fca63c7",
+      "dossierCode": "PF00006",
+      "dossierEtat": "validé",
+      "campagne": "2026",
+      "workStatus": "actif_valide",
+      "lignesTotal": 90,
+      "lignesAllouees": 59,
+      "besoinPF": 2171858,
+      "qteManquantePF": 756869,
+      "tauxCouvertureBesoin": 59.5,
+      "stockReceptionne": 1550000,
+      "stockAllouePropre": 1292897,
+      "stockAlloueInterRecu": 0,
+      "stockAlloueInterCede": 0,
+      "totalAllouePF": 1292897,
+      "qteReserveeDefinitive": 0,
+      "qteLivree": 0,
+      "stockRestantAvantEpuisement": 257103,
+      "tauxConsommationStock": 83.4,
+      "lotsTotal": 8,
+      "lotsEpuises": 0,
+      "lotsCritiques": 4,
+      "lotsEnCours": 3,
+      "lotsIntacts": 1,
+      "lotsMobilisesAnterieurs": 0,
+      "lastActivityAt": "2026-12-24 20:00:38"
+    },
     {
       "dranef": "Fès-Meknès",
       "dossierId": "6ac915afa54239f5c",
@@ -33,35 +91,6 @@
       "lastActivityAt": "2026-12-24 13:14:36"
     },
     {
-      "dranef": "Drâa-Tafilalet",
-      "dossierId": "6ad61ea55016882c4",
-      "dossierCode": "PF00034",
-      "dossierEtat": "validé",
-      "campagne": "2026",
-      "workStatus": "actif_valide",
-      "lignesTotal": 79,
-      "lignesAllouees": 49,
-      "besoinPF": 2184673,
-      "qteManquantePF": 965673,
-      "tauxCouvertureBesoin": 55.8,
-      "stockReceptionne": 1219000,
-      "stockAllouePropre": 1219000,
-      "stockAlloueInterRecu": 0,
-      "stockAlloueInterCede": 0,
-      "totalAllouePF": 1219000,
-      "qteReserveeDefinitive": 0,
-      "qteLivree": 0,
-      "stockRestantAvantEpuisement": 0,
-      "tauxConsommationStock": 100,
-      "lotsTotal": 5,
-      "lotsEpuises": 5,
-      "lotsCritiques": 0,
-      "lotsEnCours": 0,
-      "lotsIntacts": 0,
-      "lotsMobilisesAnterieurs": 0,
-      "lastActivityAt": "2026-12-23 14:37:09"
-    },
-    {
       "dranef": "Souss-Massa",
       "dossierId": "6ad2122dbf4c78048",
       "dossierCode": "PF00032",
@@ -78,8 +107,8 @@
       "stockAlloueInterRecu": 0,
       "stockAlloueInterCede": 0,
       "totalAllouePF": 1143547,
-      "qteReserveeDefinitive": 256890,
-      "qteLivree": 19812,
+      "qteReserveeDefinitive": 300532,
+      "qteLivree": 35945,
       "stockRestantAvantEpuisement": 80550,
       "tauxConsommationStock": 93.4,
       "lotsTotal": 10,
@@ -89,6 +118,35 @@
       "lotsIntacts": 1,
       "lotsMobilisesAnterieurs": 0,
       "lastActivityAt": "2026-12-23 15:14:38"
+    },
+    {
+      "dranef": "Marrakech-Safi",
+      "dossierId": "6acf9c912d4d3a483",
+      "dossierCode": "PF00031",
+      "dossierEtat": "validé",
+      "campagne": "2026",
+      "workStatus": "actif_valide",
+      "lignesTotal": 65,
+      "lignesAllouees": 58,
+      "besoinPF": 1163419,
+      "qteManquantePF": 231581,
+      "tauxCouvertureBesoin": 80.1,
+      "stockReceptionne": 1500108,
+      "stockAllouePropre": 931838,
+      "stockAlloueInterRecu": 0,
+      "stockAlloueInterCede": 0,
+      "totalAllouePF": 931838,
+      "qteReserveeDefinitive": 0,
+      "qteLivree": 0,
+      "stockRestantAvantEpuisement": 568270,
+      "tauxConsommationStock": 62.1,
+      "lotsTotal": 17,
+      "lotsEpuises": 3,
+      "lotsCritiques": 0,
+      "lotsEnCours": 9,
+      "lotsIntacts": 5,
+      "lotsMobilisesAnterieurs": 0,
+      "lastActivityAt": "2026-12-25 09:34:03"
     },
     {
       "dranef": "Tanger-Tétouan-Al Hoceïma",
@@ -149,91 +207,33 @@
       "lastActivityAt": "2026-12-23 13:59:57"
     },
     {
-      "dranef": "L'Oriental",
-      "dossierId": "6ac8f4255890d7d59",
-      "dossierCode": "PF00028",
+      "dranef": "Drâa-Tafilalet",
+      "dossierId": "6ad61ea55016882c4",
+      "dossierCode": "PF00034",
       "dossierEtat": "draft",
       "campagne": "2026",
       "workStatus": "actif_en_cours",
-      "lignesTotal": 82,
-      "lignesAllouees": 75,
-      "besoinPF": 2240469,
-      "qteManquantePF": 204330,
-      "tauxCouvertureBesoin": 86,
-      "stockReceptionne": 2042988,
-      "stockAllouePropre": 1620807,
-      "stockAlloueInterRecu": 305802,
+      "lignesTotal": 73,
+      "lignesAllouees": 44,
+      "besoinPF": 2147923,
+      "qteManquantePF": 958443,
+      "tauxCouvertureBesoin": 55.4,
+      "stockReceptionne": 1219000,
+      "stockAllouePropre": 1189480,
+      "stockAlloueInterRecu": 0,
       "stockAlloueInterCede": 0,
-      "totalAllouePF": 1926609,
-      "qteReserveeDefinitive": 1211025,
-      "qteLivree": 160341,
-      "stockRestantAvantEpuisement": 422181,
-      "tauxConsommationStock": 79.3,
-      "lotsTotal": 17,
+      "totalAllouePF": 1189480,
+      "qteReserveeDefinitive": 0,
+      "qteLivree": 0,
+      "stockRestantAvantEpuisement": 29520,
+      "tauxConsommationStock": 97.6,
+      "lotsTotal": 5,
       "lotsEpuises": 2,
-      "lotsCritiques": 3,
-      "lotsEnCours": 8,
-      "lotsIntacts": 4,
-      "lotsMobilisesAnterieurs": 2,
-      "lastActivityAt": "2026-12-23 11:07:23"
-    },
-    {
-      "dranef": "Béni Mellal-Khénifra",
-      "dossierId": "6ab29d3547fca63c7",
-      "dossierCode": "PF00006",
-      "dossierEtat": "draft",
-      "campagne": "2026",
-      "workStatus": "actif_en_cours",
-      "lignesTotal": 90,
-      "lignesAllouees": 50,
-      "besoinPF": 2171858,
-      "qteManquantePF": 1190116,
-      "tauxCouvertureBesoin": 45.2,
-      "stockReceptionne": 1550000,
-      "stockAllouePropre": 981742,
-      "stockAlloueInterRecu": 0,
-      "stockAlloueInterCede": 0,
-      "totalAllouePF": 981742,
-      "qteReserveeDefinitive": 0,
-      "qteLivree": 0,
-      "stockRestantAvantEpuisement": 568258,
-      "tauxConsommationStock": 63.3,
-      "lotsTotal": 8,
-      "lotsEpuises": 1,
       "lotsCritiques": 2,
-      "lotsEnCours": 5,
-      "lotsIntacts": 0,
+      "lotsEnCours": 0,
+      "lotsIntacts": 1,
       "lotsMobilisesAnterieurs": 0,
-      "lastActivityAt": "2026-12-23 19:46:14"
-    },
-    {
-      "dranef": "Marrakech-Safi",
-      "dossierId": "6acf9c912d4d3a483",
-      "dossierCode": "PF00031",
-      "dossierEtat": "draft",
-      "campagne": "2026",
-      "workStatus": "actif_en_cours",
-      "lignesTotal": 74,
-      "lignesAllouees": 58,
-      "besoinPF": 1322152,
-      "qteManquantePF": 390314,
-      "tauxCouvertureBesoin": 70.5,
-      "stockReceptionne": 1500108,
-      "stockAllouePropre": 931838,
-      "stockAlloueInterRecu": 0,
-      "stockAlloueInterCede": 0,
-      "totalAllouePF": 931838,
-      "qteReserveeDefinitive": 0,
-      "qteLivree": 0,
-      "stockRestantAvantEpuisement": 568270,
-      "tauxConsommationStock": 62.1,
-      "lotsTotal": 17,
-      "lotsEpuises": 3,
-      "lotsCritiques": 0,
-      "lotsEnCours": 9,
-      "lotsIntacts": 5,
-      "lotsMobilisesAnterieurs": 0,
-      "lastActivityAt": "2026-12-24 11:34:09"
+      "lastActivityAt": "2026-12-28 11:08:19"
     },
     {
       "dranef": "Grand Casablanca-Settat",
@@ -241,28 +241,28 @@
       "dossierCode": "PF00035",
       "dossierEtat": "draft",
       "campagne": "2026",
-      "workStatus": "demarrage_minimal",
+      "workStatus": "actif_en_cours",
       "lignesTotal": 62,
-      "lignesAllouees": 1,
+      "lignesAllouees": 33,
       "besoinPF": 1426331,
-      "qteManquantePF": 1425218,
-      "tauxCouvertureBesoin": 0.1,
+      "qteManquantePF": 912105,
+      "tauxCouvertureBesoin": 36.1,
       "stockReceptionne": 1142202,
-      "stockAllouePropre": 1113,
+      "stockAllouePropre": 514226,
       "stockAlloueInterRecu": 0,
       "stockAlloueInterCede": 0,
-      "totalAllouePF": 1113,
+      "totalAllouePF": 514226,
       "qteReserveeDefinitive": 0,
       "qteLivree": 0,
-      "stockRestantAvantEpuisement": 1141089,
-      "tauxConsommationStock": 0.1,
+      "stockRestantAvantEpuisement": 627976,
+      "tauxConsommationStock": 45,
       "lotsTotal": 16,
-      "lotsEpuises": 0,
-      "lotsCritiques": 0,
-      "lotsEnCours": 1,
-      "lotsIntacts": 15,
+      "lotsEpuises": 6,
+      "lotsCritiques": 1,
+      "lotsEnCours": 7,
+      "lotsIntacts": 2,
       "lotsMobilisesAnterieurs": 0,
-      "lastActivityAt": "2026-12-23 15:48:36"
+      "lastActivityAt": "2026-12-28 10:29:28"
     },
     {
       "dranef": "Rabat-Salé-Kénitra",
@@ -376,7 +376,7 @@
         "L'Oriental"
       ],
       "isInterDranef": true,
-      "lastActivityAt": "2026-12-23 11:07:23"
+      "lastActivityAt": "2026-12-24 16:00:43"
     },
     {
       "id": "b49fa2bfcdac11f1a",
@@ -401,7 +401,7 @@
         "L'Oriental"
       ],
       "isInterDranef": true,
-      "lastActivityAt": "2026-12-23 11:07:23"
+      "lastActivityAt": "2026-12-24 16:00:43"
     },
     {
       "id": "323a05a4e54111f1a",
@@ -426,7 +426,7 @@
         "L'Oriental"
       ],
       "isInterDranef": true,
-      "lastActivityAt": "2026-12-23 11:07:23"
+      "lastActivityAt": "2026-12-24 16:00:43"
     },
     {
       "id": "b49f9ab9cdac11f1a",
@@ -452,7 +452,7 @@
         "L'Oriental"
       ],
       "isInterDranef": true,
-      "lastActivityAt": "2026-12-24 13:14:22"
+      "lastActivityAt": "2026-12-24 16:00:44"
     },
     {
       "id": "b49f6750cdac11f1a",
@@ -468,7 +468,7 @@
       "qteAlloueePF": 681996,
       "qteReserveeEspo": 681996,
       "qteReserveeDefinitive": 36194,
-      "qteLivree": 12012,
+      "qteLivree": 25389,
       "stockRestant": 3885,
       "tauxConsommation": 99.4,
       "lotStatus": "critique",
@@ -490,19 +490,19 @@
       "marche": "01/DRANEF-DT/2026",
       "qteNotifiee": 610000,
       "qteReceptionnee": 610000,
-      "qteAlloueePF": 610000,
+      "qteAlloueePF": 598975,
       "qteReserveeEspo": 610000,
       "qteReserveeDefinitive": 0,
       "qteLivree": 0,
-      "stockRestant": 0,
-      "tauxConsommation": 100,
-      "lotStatus": "epuise",
-      "nbLignesPF": 20,
+      "stockRestant": 11025,
+      "tauxConsommation": 98.2,
+      "lotStatus": "critique",
+      "nbLignesPF": 18,
       "beneficiaires": [
         "Drâa-Tafilalet"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-23 14:36:57"
+      "lastActivityAt": "2026-12-28 11:08:19"
     },
     {
       "id": "b4a015b0cdac11f1a",
@@ -527,7 +527,7 @@
         "Marrakech-Safi"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-24 11:34:09"
+      "lastActivityAt": "2026-12-24 15:18:44"
     },
     {
       "id": "b4a074eacdac11f1a",
@@ -543,7 +543,7 @@
       "qteAlloueePF": 393537,
       "qteReserveeEspo": 393537,
       "qteReserveeDefinitive": 393537,
-      "qteLivree": 33504,
+      "qteLivree": 56448,
       "stockRestant": 6463,
       "tauxConsommation": 98.4,
       "lotStatus": "critique",
@@ -552,7 +552,32 @@
         "L'Oriental"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-23 11:07:23"
+      "lastActivityAt": "2026-12-24 16:00:44"
+    },
+    {
+      "id": "202cb421f87811f1a",
+      "identifiantStock": "Cu.Ar-BMK-Az-01/2024/DRANEF-BMK-PR-2026",
+      "campagne": "2026",
+      "type": "PR",
+      "dranefOwner": "Béni Mellal-Khénifra",
+      "pepiniere": "AZILAL",
+      "essence": "Cupressus arizonica",
+      "marche": "01/2024/DRANEF-BMK",
+      "qteNotifiee": 460000,
+      "qteReceptionnee": 460000,
+      "qteAlloueePF": 386118,
+      "qteReserveeEspo": 386118,
+      "qteReserveeDefinitive": 0,
+      "qteLivree": 0,
+      "stockRestant": 73882,
+      "tauxConsommation": 83.9,
+      "lotStatus": "en_cours",
+      "nbLignesPF": 19,
+      "beneficiaires": [
+        "Béni Mellal-Khénifra"
+      ],
+      "isInterDranef": false,
+      "lastActivityAt": "2026-12-24 20:00:38"
     },
     {
       "id": "b49f4060cdac11f1a",
@@ -567,8 +592,8 @@
       "qteReceptionnee": 319732,
       "qteAlloueePF": 319732,
       "qteReserveeEspo": 319732,
-      "qteReserveeDefinitive": 141158,
-      "qteLivree": 7800,
+      "qteReserveeDefinitive": 162979,
+      "qteLivree": 9178,
       "stockRestant": 0,
       "tauxConsommation": 100,
       "lotStatus": "epuise",
@@ -580,29 +605,54 @@
       "lastActivityAt": "2026-12-23 15:14:14"
     },
     {
-      "id": "b49fd763cdac11f1a",
-      "identifiantStock": "P.H-DT-M-01/DRANEF-DT/2026-PR-2026",
+      "id": "b49fdca7cdac11f1a",
+      "identifiantStock": "E.S-BMK-OZ-02/2026/DRANEF-BMK-PR-2026",
       "campagne": "2026",
       "type": "PR",
-      "dranefOwner": "Drâa-Tafilalet",
-      "pepiniere": "MIDELT",
-      "essence": "Pinus halepensis",
-      "marche": "01/DRANEF-DT/2026",
-      "qteNotifiee": 300000,
-      "qteReceptionnee": 300000,
-      "qteAlloueePF": 300000,
-      "qteReserveeEspo": 300000,
+      "dranefOwner": "Béni Mellal-Khénifra",
+      "pepiniere": "OUED ZEM",
+      "essence": "Eucalyptus sideroxylon",
+      "marche": "02/2026/DRANEF-BMK",
+      "qteNotifiee": 362000,
+      "qteReceptionnee": 362000,
+      "qteAlloueePF": 316304,
+      "qteReserveeEspo": 316304,
       "qteReserveeDefinitive": 0,
       "qteLivree": 0,
-      "stockRestant": 0,
-      "tauxConsommation": 100,
-      "lotStatus": "epuise",
-      "nbLignesPF": 18,
+      "stockRestant": 45696,
+      "tauxConsommation": 87.4,
+      "lotStatus": "critique",
+      "nbLignesPF": 9,
       "beneficiaires": [
-        "Drâa-Tafilalet"
+        "Béni Mellal-Khénifra"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-23 14:36:57"
+      "lastActivityAt": "2026-12-24 20:00:38"
+    },
+    {
+      "id": "b49fdac3cdac11f1a",
+      "identifiantStock": "E.Ru-BMK-OZ-02/2026/DRANEF-BMK-PR-2026",
+      "campagne": "2026",
+      "type": "PR",
+      "dranefOwner": "Béni Mellal-Khénifra",
+      "pepiniere": "OUED ZEM",
+      "essence": "Eucalyptus rudis",
+      "marche": "02/2026/DRANEF-BMK",
+      "qteNotifiee": 360000,
+      "qteReceptionnee": 360000,
+      "qteAlloueePF": 316304,
+      "qteReserveeEspo": 316304,
+      "qteReserveeDefinitive": 0,
+      "qteLivree": 0,
+      "stockRestant": 43696,
+      "tauxConsommation": 87.9,
+      "lotStatus": "critique",
+      "nbLignesPF": 9,
+      "beneficiaires": [
+        "Béni Mellal-Khénifra"
+      ],
+      "isInterDranef": false,
+      "lastActivityAt": "2026-12-24 20:00:38"
     },
     {
       "id": "b4a0556ccdac11f1a",
@@ -617,8 +667,8 @@
       "qteReceptionnee": 453117,
       "qteAlloueePF": 290639,
       "qteReserveeEspo": 290639,
-      "qteReserveeDefinitive": 97512,
-      "qteLivree": 13194,
+      "qteReserveeDefinitive": 159597,
+      "qteLivree": 37381,
       "stockRestant": 162478,
       "tauxConsommation": 64.1,
       "lotStatus": "en_cours",
@@ -627,7 +677,32 @@
         "L'Oriental"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-23 11:07:23"
+      "lastActivityAt": "2026-12-24 16:00:44"
+    },
+    {
+      "id": "b49fd763cdac11f1a",
+      "identifiantStock": "P.H-DT-M-01/DRANEF-DT/2026-PR-2026",
+      "campagne": "2026",
+      "type": "PR",
+      "dranefOwner": "Drâa-Tafilalet",
+      "pepiniere": "MIDELT",
+      "essence": "Pinus halepensis",
+      "marche": "01/DRANEF-DT/2026",
+      "qteNotifiee": 300000,
+      "qteReceptionnee": 300000,
+      "qteAlloueePF": 287505,
+      "qteReserveeEspo": 300000,
+      "qteReserveeDefinitive": 0,
+      "qteLivree": 0,
+      "stockRestant": 12495,
+      "tauxConsommation": 95.8,
+      "lotStatus": "critique",
+      "nbLignesPF": 16,
+      "beneficiaires": [
+        "Drâa-Tafilalet"
+      ],
+      "isInterDranef": false,
+      "lastActivityAt": "2026-12-28 11:08:19"
     },
     {
       "id": "b4a00519cdac11f1a",
@@ -667,8 +742,8 @@
       "qteReceptionnee": 286218,
       "qteAlloueePF": 274212,
       "qteReserveeEspo": 274212,
-      "qteReserveeDefinitive": 265848,
-      "qteLivree": 4083,
+      "qteReserveeDefinitive": 232340,
+      "qteLivree": 6590,
       "stockRestant": 12006,
       "tauxConsommation": 95.8,
       "lotStatus": "critique",
@@ -677,57 +752,7 @@
         "L'Oriental"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-23 11:07:23"
-    },
-    {
-      "id": "b49fdca7cdac11f1a",
-      "identifiantStock": "E.S-BMK-OZ-02/2026/DRANEF-BMK-PR-2026",
-      "campagne": "2026",
-      "type": "PR",
-      "dranefOwner": "Béni Mellal-Khénifra",
-      "pepiniere": "OUED ZEM",
-      "essence": "Eucalyptus sideroxylon",
-      "marche": "02/2026/DRANEF-BMK",
-      "qteNotifiee": 362000,
-      "qteReceptionnee": 362000,
-      "qteAlloueePF": 267086,
-      "qteReserveeEspo": 267086,
-      "qteReserveeDefinitive": 0,
-      "qteLivree": 0,
-      "stockRestant": 94914,
-      "tauxConsommation": 73.8,
-      "lotStatus": "en_cours",
-      "nbLignesPF": 8,
-      "beneficiaires": [
-        "Béni Mellal-Khénifra"
-      ],
-      "isInterDranef": false,
-      "lastActivityAt": "2026-12-23 19:46:13"
-    },
-    {
-      "id": "b49fdac3cdac11f1a",
-      "identifiantStock": "E.Ru-BMK-OZ-02/2026/DRANEF-BMK-PR-2026",
-      "campagne": "2026",
-      "type": "PR",
-      "dranefOwner": "Béni Mellal-Khénifra",
-      "pepiniere": "OUED ZEM",
-      "essence": "Eucalyptus rudis",
-      "marche": "02/2026/DRANEF-BMK",
-      "qteNotifiee": 360000,
-      "qteReceptionnee": 360000,
-      "qteAlloueePF": 267086,
-      "qteReserveeEspo": 267086,
-      "qteReserveeDefinitive": 0,
-      "qteLivree": 0,
-      "stockRestant": 92914,
-      "tauxConsommation": 74.2,
-      "lotStatus": "en_cours",
-      "nbLignesPF": 8,
-      "beneficiaires": [
-        "Béni Mellal-Khénifra"
-      ],
-      "isInterDranef": false,
-      "lastActivityAt": "2026-12-23 19:46:13"
+      "lastActivityAt": "2026-12-24 16:00:44"
     },
     {
       "id": "b4a021e6cdac11f1a",
@@ -752,7 +777,7 @@
         "Drâa-Tafilalet"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-23 14:36:57"
+      "lastActivityAt": "2026-12-28 11:08:19"
     },
     {
       "id": "b49fb87ccdac11f1a",
@@ -792,7 +817,7 @@
       "qteReceptionnee": 250000,
       "qteAlloueePF": 244440,
       "qteReserveeEspo": 244440,
-      "qteReserveeDefinitive": 196665,
+      "qteReserveeDefinitive": 190333,
       "qteLivree": 5760,
       "stockRestant": 5560,
       "tauxConsommation": 97.8,
@@ -802,7 +827,7 @@
         "L'Oriental"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-23 11:07:23"
+      "lastActivityAt": "2026-12-24 16:00:44"
     },
     {
       "id": "e4d7d9bffd5011f1a",
@@ -842,7 +867,7 @@
       "qteReceptionnee": 240000,
       "qteAlloueePF": 198983,
       "qteReserveeEspo": 198983,
-      "qteReserveeDefinitive": 121905,
+      "qteReserveeDefinitive": 119681,
       "qteLivree": 24500,
       "stockRestant": 41017,
       "tauxConsommation": 82.9,
@@ -852,7 +877,7 @@
         "L'Oriental"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-23 11:07:23"
+      "lastActivityAt": "2026-12-24 16:00:44"
     },
     {
       "id": "b4a058dacdac11f1a",
@@ -868,7 +893,7 @@
       "qteAlloueePF": 182489,
       "qteReserveeEspo": 182489,
       "qteReserveeDefinitive": 105000,
-      "qteLivree": 79300,
+      "qteLivree": 92300,
       "stockRestant": 56511,
       "tauxConsommation": 76.4,
       "lotStatus": "en_cours",
@@ -877,32 +902,7 @@
         "L'Oriental"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-23 11:07:23"
-    },
-    {
-      "id": "202cb421f87811f1a",
-      "identifiantStock": "Cu.Ar-BMK-Az-01/2024/DRANEF-BMK-PR-2026",
-      "campagne": "2026",
-      "type": "PR",
-      "dranefOwner": "Béni Mellal-Khénifra",
-      "pepiniere": "AZILAL",
-      "essence": "Cupressus arizonica",
-      "marche": "01/2024/DRANEF-BMK",
-      "qteNotifiee": 460000,
-      "qteReceptionnee": 460000,
-      "qteAlloueePF": 179136,
-      "qteReserveeEspo": 179136,
-      "qteReserveeDefinitive": 0,
-      "qteLivree": 0,
-      "stockRestant": 280864,
-      "tauxConsommation": 38.9,
-      "lotStatus": "en_cours",
-      "nbLignesPF": 12,
-      "beneficiaires": [
-        "Béni Mellal-Khénifra"
-      ],
-      "isInterDranef": false,
-      "lastActivityAt": "2026-12-23 19:46:13"
+      "lastActivityAt": "2026-12-24 16:00:44"
     },
     {
       "id": "b4a0001bcdac11f1a",
@@ -930,6 +930,56 @@
       "lastActivityAt": "2026-12-24 13:14:22"
     },
     {
+      "id": "b49f8e7fcdac11f1a",
+      "identifiantStock": "E.T-CS-MBA-01/2026/DRANEF-CS-PR-2026",
+      "campagne": "2026",
+      "type": "PR",
+      "dranefOwner": "Grand Casablanca-Settat",
+      "pepiniere": "MACHRAÂ BEN ABBOU",
+      "essence": "Eucalyptus torquata",
+      "marche": "01/2026/DRANEF-CS",
+      "qteNotifiee": 370000,
+      "qteReceptionnee": 147472,
+      "qteAlloueePF": 147472,
+      "qteReserveeEspo": 147472,
+      "qteReserveeDefinitive": 0,
+      "qteLivree": 0,
+      "stockRestant": 0,
+      "tauxConsommation": 100,
+      "lotStatus": "epuise",
+      "nbLignesPF": 4,
+      "beneficiaires": [
+        "Grand Casablanca-Settat"
+      ],
+      "isInterDranef": false,
+      "lastActivityAt": "2026-12-28 10:29:28"
+    },
+    {
+      "id": "b49f8aaecdac11f1a",
+      "identifiantStock": "A.G-CS-MBA-01/2026/DRANEF-CS-PR-2026",
+      "campagne": "2026",
+      "type": "PR",
+      "dranefOwner": "Grand Casablanca-Settat",
+      "pepiniere": "MACHRAÂ BEN ABBOU",
+      "essence": "Acacia gummifera",
+      "marche": "01/2026/DRANEF-CS",
+      "qteNotifiee": 268000,
+      "qteReceptionnee": 136394,
+      "qteAlloueePF": 136394,
+      "qteReserveeEspo": 136394,
+      "qteReserveeDefinitive": 0,
+      "qteLivree": 0,
+      "stockRestant": 0,
+      "tauxConsommation": 100,
+      "lotStatus": "epuise",
+      "nbLignesPF": 5,
+      "beneficiaires": [
+        "Grand Casablanca-Settat"
+      ],
+      "isInterDranef": false,
+      "lastActivityAt": "2026-12-28 10:29:28"
+    },
+    {
       "id": "b49fcb8ecdac11f1a",
       "identifiantStock": "P.H-MS-P-01/2026/DRANEF-MS-PR-2026",
       "campagne": "2026",
@@ -952,7 +1002,32 @@
         "Marrakech-Safi"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-24 11:34:08"
+      "lastActivityAt": "2026-12-24 15:18:44"
+    },
+    {
+      "id": "202cb8e2f87811f1a",
+      "identifiantStock": "P.H-BMK-Az-01/2024/DRANEF-BMK-PR-2026",
+      "campagne": "2026",
+      "type": "PR",
+      "dranefOwner": "Béni Mellal-Khénifra",
+      "pepiniere": "AZILAL",
+      "essence": "Pinus halepensis",
+      "marche": "01/2024/DRANEF-BMK",
+      "qteNotifiee": 150000,
+      "qteReceptionnee": 150000,
+      "qteAlloueePF": 116707,
+      "qteReserveeEspo": 116707,
+      "qteReserveeDefinitive": 0,
+      "qteLivree": 0,
+      "stockRestant": 33293,
+      "tauxConsommation": 77.8,
+      "lotStatus": "en_cours",
+      "nbLignesPF": 9,
+      "beneficiaires": [
+        "Béni Mellal-Khénifra"
+      ],
+      "isInterDranef": false,
+      "lastActivityAt": "2026-12-24 20:00:38"
     },
     {
       "id": "b4a0036dcdac11f1a",
@@ -1027,7 +1102,7 @@
         "Marrakech-Safi"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-24 11:34:08"
+      "lastActivityAt": "2026-12-24 15:18:44"
     },
     {
       "id": "b4a0cc7dcdac11f1a",
@@ -1067,8 +1142,8 @@
       "qteReceptionnee": 100591,
       "qteAlloueePF": 100591,
       "qteReserveeEspo": 100591,
-      "qteReserveeDefinitive": 60440,
-      "qteLivree": 0,
+      "qteReserveeDefinitive": 82261,
+      "qteLivree": 1378,
       "stockRestant": 0,
       "tauxConsommation": 100,
       "lotStatus": "epuise",
@@ -1105,6 +1180,31 @@
       "lastActivityAt": "2026-12-24 13:14:22"
     },
     {
+      "id": "b49f8c6ccdac11f1a",
+      "identifiantStock": "E.Go-CS-MBA-01/2026/DRANEF-CS-PR-2026",
+      "campagne": "2026",
+      "type": "PR",
+      "dranefOwner": "Grand Casablanca-Settat",
+      "pepiniere": "MACHRAÂ BEN ABBOU",
+      "essence": "Eucalyptus gomphocephalla",
+      "marche": "01/2026/DRANEF-CS",
+      "qteNotifiee": 114000,
+      "qteReceptionnee": 96000,
+      "qteAlloueePF": 96000,
+      "qteReserveeEspo": 96000,
+      "qteReserveeDefinitive": 0,
+      "qteLivree": 0,
+      "stockRestant": 0,
+      "tauxConsommation": 100,
+      "lotStatus": "epuise",
+      "nbLignesPF": 5,
+      "beneficiaires": [
+        "Grand Casablanca-Settat"
+      ],
+      "isInterDranef": false,
+      "lastActivityAt": "2026-12-28 10:29:28"
+    },
+    {
       "id": "b4a02f47cdac11f1a",
       "identifiantStock": "T.A-FM-T-03/2026/DRANEF-FM-PR-2026",
       "campagne": "2026",
@@ -1130,31 +1230,6 @@
       "lastActivityAt": "2026-12-24 13:14:22"
     },
     {
-      "id": "202cbbf9f87811f1a",
-      "identifiantStock": "T.A-BMK-Az-01/2024/DRANEF-BMK-PR-2026",
-      "campagne": "2026",
-      "type": "PR",
-      "dranefOwner": "Béni Mellal-Khénifra",
-      "pepiniere": "AZILAL",
-      "essence": "Tetraclinis articulata",
-      "marche": "01/2024/DRANEF-BMK",
-      "qteNotifiee": 138000,
-      "qteReceptionnee": 83825,
-      "qteAlloueePF": 83825,
-      "qteReserveeEspo": 83825,
-      "qteReserveeDefinitive": 0,
-      "qteLivree": 0,
-      "stockRestant": 0,
-      "tauxConsommation": 100,
-      "lotStatus": "epuise",
-      "nbLignesPF": 9,
-      "beneficiaires": [
-        "Béni Mellal-Khénifra"
-      ],
-      "isInterDranef": false,
-      "lastActivityAt": "2026-12-23 19:46:14"
-    },
-    {
       "id": "b49fc5e1cdac11f1a",
       "identifiantStock": "Cu.At-MS-P-01/2026/DRANEF-MS-PR-2026",
       "campagne": "2026",
@@ -1177,32 +1252,32 @@
         "Marrakech-Safi"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-24 11:34:08"
+      "lastActivityAt": "2026-12-24 15:18:44"
     },
     {
-      "id": "202cb8e2f87811f1a",
-      "identifiantStock": "P.H-BMK-Az-01/2024/DRANEF-BMK-PR-2026",
+      "id": "202cbbf9f87811f1a",
+      "identifiantStock": "T.A-BMK-Az-01/2024/DRANEF-BMK-PR-2026",
       "campagne": "2026",
       "type": "PR",
       "dranefOwner": "Béni Mellal-Khénifra",
       "pepiniere": "AZILAL",
-      "essence": "Pinus halepensis",
+      "essence": "Tetraclinis articulata",
       "marche": "01/2024/DRANEF-BMK",
-      "qteNotifiee": 150000,
-      "qteReceptionnee": 150000,
-      "qteAlloueePF": 74583,
-      "qteReserveeEspo": 74583,
+      "qteNotifiee": 138000,
+      "qteReceptionnee": 83825,
+      "qteAlloueePF": 78938,
+      "qteReserveeEspo": 78938,
       "qteReserveeDefinitive": 0,
       "qteLivree": 0,
-      "stockRestant": 75417,
-      "tauxConsommation": 49.7,
-      "lotStatus": "en_cours",
-      "nbLignesPF": 7,
+      "stockRestant": 4887,
+      "tauxConsommation": 94.2,
+      "lotStatus": "critique",
+      "nbLignesPF": 8,
       "beneficiaires": [
         "Béni Mellal-Khénifra"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-23 19:46:14"
+      "lastActivityAt": "2026-12-24 20:00:38"
     },
     {
       "id": "b4a0caa5cdac11f1a",
@@ -1277,7 +1352,7 @@
         "Marrakech-Safi"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-24 11:34:07"
+      "lastActivityAt": "2026-12-24 15:18:41"
     },
     {
       "id": "202cba8cf87811f1a",
@@ -1302,7 +1377,7 @@
         "Béni Mellal-Khénifra"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-23 19:46:13"
+      "lastActivityAt": "2026-12-24 20:00:38"
     },
     {
       "id": "b4a02410cdac11f1a",
@@ -1327,7 +1402,7 @@
         "Drâa-Tafilalet"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-23 14:36:56"
+      "lastActivityAt": "2026-12-28 11:08:18"
     },
     {
       "id": "0f91bd36f3c911f1a",
@@ -1402,7 +1477,7 @@
         "Marrakech-Safi"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-24 11:34:08"
+      "lastActivityAt": "2026-12-24 15:18:43"
     },
     {
       "id": "b49fd025cdac11f1a",
@@ -1427,7 +1502,7 @@
         "Marrakech-Safi"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-24 11:34:09"
+      "lastActivityAt": "2026-12-24 15:18:44"
     },
     {
       "id": "b4a03af4cdac11f1a",
@@ -1477,32 +1552,32 @@
         "Marrakech-Safi"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-24 11:34:08"
+      "lastActivityAt": "2026-12-24 15:18:44"
     },
     {
-      "id": "b49fd9e4cdac11f1a",
-      "identifiantStock": "A.Cya-BMK-OZ-02/2026/DRANEF-BMK-PR-2026",
+      "id": "b49f91a4cdac11f1a",
+      "identifiantStock": "P.H-CS-MBA-01/2026/DRANEF-CS-PR-2026",
       "campagne": "2026",
       "type": "PR",
-      "dranefOwner": "Béni Mellal-Khénifra",
-      "pepiniere": "OUED ZEM",
-      "essence": "Acacia cyanophylla",
-      "marche": "02/2026/DRANEF-BMK",
-      "qteNotifiee": 32000,
-      "qteReceptionnee": 32000,
-      "qteAlloueePF": 31500,
-      "qteReserveeEspo": 31500,
+      "dranefOwner": "Grand Casablanca-Settat",
+      "pepiniere": "MACHRAÂ BEN ABBOU",
+      "essence": "Pinus halepensis",
+      "marche": "01/2026/DRANEF-CS",
+      "qteNotifiee": 110000,
+      "qteReceptionnee": 110000,
+      "qteAlloueePF": 29676,
+      "qteReserveeEspo": 29676,
       "qteReserveeDefinitive": 0,
       "qteLivree": 0,
-      "stockRestant": 500,
-      "tauxConsommation": 98.4,
-      "lotStatus": "critique",
-      "nbLignesPF": 1,
+      "stockRestant": 80324,
+      "tauxConsommation": 27,
+      "lotStatus": "en_cours",
+      "nbLignesPF": 2,
       "beneficiaires": [
-        "Béni Mellal-Khénifra"
+        "Grand Casablanca-Settat"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-23 19:46:09"
+      "lastActivityAt": "2026-12-28 10:29:27"
     },
     {
       "id": "b4a0c906cdac11f1a",
@@ -1542,7 +1617,7 @@
       "qteReceptionnee": 30000,
       "qteAlloueePF": 24937,
       "qteReserveeEspo": 24937,
-      "qteReserveeDefinitive": 24937,
+      "qteReserveeDefinitive": 23298,
       "qteLivree": 0,
       "stockRestant": 5063,
       "tauxConsommation": 83.1,
@@ -1552,7 +1627,7 @@
         "L'Oriental"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-23 11:07:23"
+      "lastActivityAt": "2026-12-24 16:00:43"
     },
     {
       "id": "b4a00a70cdac11f1a",
@@ -1602,7 +1677,7 @@
         "Béni Mellal-Khénifra"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-23 19:46:13"
+      "lastActivityAt": "2026-12-24 20:00:38"
     },
     {
       "id": "b4a0089bcdac11f1a",
@@ -1652,7 +1727,7 @@
         "Marrakech-Safi"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-24 11:34:08"
+      "lastActivityAt": "2026-12-24 15:18:44"
     },
     {
       "id": "b49f6a2fcdac11f1a",
@@ -1680,6 +1755,81 @@
       "lastActivityAt": "2026-12-23 15:14:13"
     },
     {
+      "id": "b49fe6b5cdac11f1a",
+      "identifiantStock": "Arb.S-CS-AT-02/2026/DRANEF-CS-PR-2026",
+      "campagne": "2026",
+      "type": "PR",
+      "dranefOwner": "Grand Casablanca-Settat",
+      "pepiniere": "AIN TIZGHA",
+      "essence": "Argania spinosa",
+      "marche": "02/2026/DRANEF-CS",
+      "qteNotifiee": 180000,
+      "qteReceptionnee": 18000,
+      "qteAlloueePF": 18000,
+      "qteReserveeEspo": 18000,
+      "qteReserveeDefinitive": 0,
+      "qteLivree": 0,
+      "stockRestant": 0,
+      "tauxConsommation": 100,
+      "lotStatus": "epuise",
+      "nbLignesPF": 3,
+      "beneficiaires": [
+        "Grand Casablanca-Settat"
+      ],
+      "isInterDranef": false,
+      "lastActivityAt": "2026-12-28 10:29:27"
+    },
+    {
+      "id": "b49ff45ccdac11f1a",
+      "identifiantStock": "A.Cya-CS-AT-02/2026/DRANEF-CS-PR-2026",
+      "campagne": "2026",
+      "type": "PR",
+      "dranefOwner": "Grand Casablanca-Settat",
+      "pepiniere": "AIN TIZGHA",
+      "essence": "Acacia cyanophylla",
+      "marche": "02/2026/DRANEF-CS",
+      "qteNotifiee": 70000,
+      "qteReceptionnee": 64400,
+      "qteAlloueePF": 17394,
+      "qteReserveeEspo": 17394,
+      "qteReserveeDefinitive": 0,
+      "qteLivree": 0,
+      "stockRestant": 47006,
+      "tauxConsommation": 27,
+      "lotStatus": "en_cours",
+      "nbLignesPF": 2,
+      "beneficiaires": [
+        "Grand Casablanca-Settat"
+      ],
+      "isInterDranef": false,
+      "lastActivityAt": "2026-12-28 10:29:27"
+    },
+    {
+      "id": "b49f9634cdac11f1a",
+      "identifiantStock": "T.A-CS-MBA-01/2026/DRANEF-CS-PR-2026",
+      "campagne": "2026",
+      "type": "PR",
+      "dranefOwner": "Grand Casablanca-Settat",
+      "pepiniere": "MACHRAÂ BEN ABBOU",
+      "essence": "Tetraclinis articulata",
+      "marche": "01/2026/DRANEF-CS",
+      "qteNotifiee": 202000,
+      "qteReceptionnee": 174097,
+      "qteAlloueePF": 17390,
+      "qteReserveeEspo": 17390,
+      "qteReserveeDefinitive": 0,
+      "qteLivree": 0,
+      "stockRestant": 156707,
+      "tauxConsommation": 10,
+      "lotStatus": "en_cours",
+      "nbLignesPF": 2,
+      "beneficiaires": [
+        "Grand Casablanca-Settat"
+      ],
+      "isInterDranef": false,
+      "lastActivityAt": "2026-12-28 10:29:28"
+    },
+    {
       "id": "c1e87f7ffd4511f1a",
       "identifiantStock": "P.P(m)-MS-P-01/2026/DRANEF-MS-PR-2026",
       "campagne": "2026",
@@ -1702,7 +1852,57 @@
         "Marrakech-Safi"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-24 11:34:08"
+      "lastActivityAt": "2026-12-24 15:18:43"
+    },
+    {
+      "id": "b49fef36cdac11f1a",
+      "identifiantStock": "Cer.S-CS-AT-02/2026/DRANEF-CS-PR-2026",
+      "campagne": "2026",
+      "type": "PR",
+      "dranefOwner": "Grand Casablanca-Settat",
+      "pepiniere": "AIN TIZGHA",
+      "essence": "Ceratonia siliqua",
+      "marche": "02/2026/DRANEF-CS",
+      "qteNotifiee": 31000,
+      "qteReceptionnee": 29760,
+      "qteAlloueePF": 12463,
+      "qteReserveeEspo": 12463,
+      "qteReserveeDefinitive": 0,
+      "qteLivree": 0,
+      "stockRestant": 17297,
+      "tauxConsommation": 41.9,
+      "lotStatus": "en_cours",
+      "nbLignesPF": 3,
+      "beneficiaires": [
+        "Grand Casablanca-Settat"
+      ],
+      "isInterDranef": false,
+      "lastActivityAt": "2026-12-28 10:29:27"
+    },
+    {
+      "id": "b49f92d7cdac11f1a",
+      "identifiantStock": "Sch.M-CS-MBA-01/2026/DRANEF-CS-PR-2026",
+      "campagne": "2026",
+      "type": "PR",
+      "dranefOwner": "Grand Casablanca-Settat",
+      "pepiniere": "MACHRAÂ BEN ABBOU",
+      "essence": "Schinus molle",
+      "marche": "01/2026/DRANEF-CS",
+      "qteNotifiee": 14600,
+      "qteReceptionnee": 12537,
+      "qteAlloueePF": 11019,
+      "qteReserveeEspo": 11019,
+      "qteReserveeDefinitive": 0,
+      "qteLivree": 0,
+      "stockRestant": 1518,
+      "tauxConsommation": 87.9,
+      "lotStatus": "critique",
+      "nbLignesPF": 1,
+      "beneficiaires": [
+        "Grand Casablanca-Settat"
+      ],
+      "isInterDranef": false,
+      "lastActivityAt": "2026-12-28 10:29:27"
     },
     {
       "id": "f80e4174f8a411f1a",
@@ -1742,8 +1942,8 @@
       "qteReceptionnee": 54028,
       "qteAlloueePF": 10031,
       "qteReserveeEspo": 10031,
-      "qteReserveeDefinitive": 4082,
-      "qteLivree": 0,
+      "qteReserveeDefinitive": 6589,
+      "qteLivree": 4082,
       "stockRestant": 43997,
       "tauxConsommation": 18.6,
       "lotStatus": "en_cours",
@@ -1752,7 +1952,32 @@
         "L'Oriental"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-23 11:07:23"
+      "lastActivityAt": "2026-12-24 16:00:43"
+    },
+    {
+      "id": "1218def2ddba11f1a",
+      "identifiantStock": "Cer.S-CS-MBA-01/2026/DRANEF-CS-PR-2026",
+      "campagne": "2026",
+      "type": "PR",
+      "dranefOwner": "Grand Casablanca-Settat",
+      "pepiniere": "MACHRAÂ BEN ABBOU",
+      "essence": "Ceratonia siliqua",
+      "marche": "01/2026/DRANEF-CS",
+      "qteNotifiee": 10000,
+      "qteReceptionnee": 10000,
+      "qteAlloueePF": 10000,
+      "qteReserveeEspo": 10000,
+      "qteReserveeDefinitive": 0,
+      "qteLivree": 0,
+      "stockRestant": 0,
+      "tauxConsommation": 100,
+      "lotStatus": "epuise",
+      "nbLignesPF": 1,
+      "beneficiaires": [
+        "Grand Casablanca-Settat"
+      ],
+      "isInterDranef": false,
+      "lastActivityAt": "2026-12-28 10:29:27"
     },
     {
       "id": "b4a02a0acdac11f1a",
@@ -1802,7 +2027,7 @@
         "Marrakech-Safi"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-24 11:34:08"
+      "lastActivityAt": "2026-12-24 15:18:43"
     },
     {
       "id": "b49f570bcdac11f1a",
@@ -1855,29 +2080,54 @@
       "lastActivityAt": "2026-12-23 15:14:14"
     },
     {
-      "id": "b49fd378cdac11f1a",
-      "identifiantStock": "Cu.At-DT-M-01/DRANEF-DT/2026-PR-2026",
+      "id": "b49ff076cdac11f1a",
+      "identifiantStock": "Sch.M-CS-AT-02/2026/DRANEF-CS-PR-2026",
       "campagne": "2026",
       "type": "PR",
-      "dranefOwner": "Drâa-Tafilalet",
-      "pepiniere": "MIDELT",
-      "essence": "Cupressus atlantica",
-      "marche": "01/DRANEF-DT/2026",
-      "qteNotifiee": 90000,
-      "qteReceptionnee": 6000,
-      "qteAlloueePF": 6000,
-      "qteReserveeEspo": 6000,
+      "dranefOwner": "Grand Casablanca-Settat",
+      "pepiniere": "AIN TIZGHA",
+      "essence": "Schinus molle",
+      "marche": "02/2026/DRANEF-CS",
+      "qteNotifiee": 18000,
+      "qteReceptionnee": 17206,
+      "qteAlloueePF": 6562,
+      "qteReserveeEspo": 6562,
       "qteReserveeDefinitive": 0,
       "qteLivree": 0,
-      "stockRestant": 0,
-      "tauxConsommation": 100,
-      "lotStatus": "epuise",
+      "stockRestant": 10644,
+      "tauxConsommation": 38.1,
+      "lotStatus": "en_cours",
       "nbLignesPF": 1,
       "beneficiaires": [
-        "Drâa-Tafilalet"
+        "Grand Casablanca-Settat"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-23 14:36:56"
+      "lastActivityAt": "2026-12-28 10:29:26"
+    },
+    {
+      "id": "b49ff230cdac11f1a",
+      "identifiantStock": "Tam.A-CS-AT-02/2026/DRANEF-CS-PR-2026",
+      "campagne": "2026",
+      "type": "PR",
+      "dranefOwner": "Grand Casablanca-Settat",
+      "pepiniere": "AIN TIZGHA",
+      "essence": "Tamarix aphylla",
+      "marche": "02/2026/DRANEF-CS",
+      "qteNotifiee": 9000,
+      "qteReceptionnee": 8497,
+      "qteAlloueePF": 6562,
+      "qteReserveeEspo": 6562,
+      "qteReserveeDefinitive": 0,
+      "qteLivree": 0,
+      "stockRestant": 1935,
+      "tauxConsommation": 77.2,
+      "lotStatus": "en_cours",
+      "nbLignesPF": 1,
+      "beneficiaires": [
+        "Grand Casablanca-Settat"
+      ],
+      "isInterDranef": false,
+      "lastActivityAt": "2026-12-28 10:29:27"
     },
     {
       "id": "b49f650fcdac11f1a",
@@ -1930,6 +2180,31 @@
       "lastActivityAt": "2026-12-23 13:59:57"
     },
     {
+      "id": "b49fec3dcdac11f1a",
+      "identifiantStock": "T.A-CS-AT-02/2026/DRANEF-CS-PR-2026",
+      "campagne": "2026",
+      "type": "PR",
+      "dranefOwner": "Grand Casablanca-Settat",
+      "pepiniere": "AIN TIZGHA",
+      "essence": "Tetraclinis articulata",
+      "marche": "02/2026/DRANEF-CS",
+      "qteNotifiee": 108000,
+      "qteReceptionnee": 105840,
+      "qteAlloueePF": 4394,
+      "qteReserveeEspo": 4394,
+      "qteReserveeDefinitive": 0,
+      "qteLivree": 0,
+      "stockRestant": 101446,
+      "tauxConsommation": 4.2,
+      "lotStatus": "en_cours",
+      "nbLignesPF": 2,
+      "beneficiaires": [
+        "Grand Casablanca-Settat"
+      ],
+      "isInterDranef": false,
+      "lastActivityAt": "2026-12-28 10:29:27"
+    },
+    {
       "id": "b4a0139acdac11f1a",
       "identifiantStock": "A.Cyc-MS-Ong-02/2026/DRANEF-MS-PR-2026",
       "campagne": "2026",
@@ -1952,32 +2227,32 @@
         "Marrakech-Safi"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-24 11:34:08"
+      "lastActivityAt": "2026-12-24 15:18:43"
     },
     {
-      "id": "b49fec3dcdac11f1a",
-      "identifiantStock": "T.A-CS-AT-02/2026/DRANEF-CS-PR-2026",
+      "id": "b49fed64cdac11f1a",
+      "identifiantStock": "A.H-CS-AT-02/2026/DRANEF-CS-PR-2026",
       "campagne": "2026",
       "type": "PR",
       "dranefOwner": "Grand Casablanca-Settat",
       "pepiniere": "AIN TIZGHA",
-      "essence": "Tetraclinis articulata",
+      "essence": "Acacia horrida",
       "marche": "02/2026/DRANEF-CS",
-      "qteNotifiee": 108000,
-      "qteReceptionnee": 105840,
-      "qteAlloueePF": 1113,
-      "qteReserveeEspo": 1113,
+      "qteNotifiee": 9000,
+      "qteReceptionnee": 900,
+      "qteAlloueePF": 900,
+      "qteReserveeEspo": 900,
       "qteReserveeDefinitive": 0,
       "qteLivree": 0,
-      "stockRestant": 104727,
-      "tauxConsommation": 1.1,
-      "lotStatus": "en_cours",
+      "stockRestant": 0,
+      "tauxConsommation": 100,
+      "lotStatus": "epuise",
       "nbLignesPF": 1,
       "beneficiaires": [
         "Grand Casablanca-Settat"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-23 15:48:36"
+      "lastActivityAt": "2026-12-28 10:29:27"
     },
     {
       "id": "6ffd4b88fa0411f1a",
@@ -2002,7 +2277,7 @@
         "L'Oriental"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-23 11:07:22"
+      "lastActivityAt": "2026-12-24 16:00:43"
     },
     {
       "id": "b49f690ccdac11f1a",
@@ -2077,7 +2352,7 @@
         "L'Oriental"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-23 11:07:22"
+      "lastActivityAt": "2026-12-24 16:00:43"
     },
     {
       "id": "6ffd49dcfa0411f1a",
@@ -2102,7 +2377,7 @@
         "L'Oriental"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-23 11:07:22"
+      "lastActivityAt": "2026-12-24 16:00:43"
     },
     {
       "id": "6ffd4b0cfa0411f1a",
@@ -2127,7 +2402,7 @@
         "L'Oriental"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-23 11:07:22"
+      "lastActivityAt": "2026-12-24 16:00:43"
     },
     {
       "id": "6ffd45befa0411f1a",
@@ -2152,30 +2427,7 @@
         "L'Oriental"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-23 11:07:22"
-    },
-    {
-      "id": "b49f9634cdac11f1a",
-      "identifiantStock": "T.A-CS-MBA-01/2026/DRANEF-CS-PR-2026",
-      "campagne": "2026",
-      "type": "PR",
-      "dranefOwner": "Grand Casablanca-Settat",
-      "pepiniere": "MACHRAÂ BEN ABBOU",
-      "essence": "Tetraclinis articulata",
-      "marche": "01/2026/DRANEF-CS",
-      "qteNotifiee": 202000,
-      "qteReceptionnee": 174097,
-      "qteAlloueePF": 0,
-      "qteReserveeEspo": 0,
-      "qteReserveeDefinitive": 0,
-      "qteLivree": 0,
-      "stockRestant": 174097,
-      "tauxConsommation": 0,
-      "lotStatus": "intact",
-      "nbLignesPF": 0,
-      "beneficiaires": [],
-      "isInterDranef": false,
-      "lastActivityAt": "2026-10-22 00:08:27"
+      "lastActivityAt": "2026-12-24 16:00:43"
     },
     {
       "id": "b49fe8bccdac11f1a",
@@ -2201,98 +2453,6 @@
       "lastActivityAt": "2026-10-22 00:08:27"
     },
     {
-      "id": "b49f8e7fcdac11f1a",
-      "identifiantStock": "E.T-CS-MBA-01/2026/DRANEF-CS-PR-2026",
-      "campagne": "2026",
-      "type": "PR",
-      "dranefOwner": "Grand Casablanca-Settat",
-      "pepiniere": "MACHRAÂ BEN ABBOU",
-      "essence": "Eucalyptus torquata",
-      "marche": "01/2026/DRANEF-CS",
-      "qteNotifiee": 370000,
-      "qteReceptionnee": 147472,
-      "qteAlloueePF": 0,
-      "qteReserveeEspo": 0,
-      "qteReserveeDefinitive": 0,
-      "qteLivree": 0,
-      "stockRestant": 147472,
-      "tauxConsommation": 0,
-      "lotStatus": "intact",
-      "nbLignesPF": 0,
-      "beneficiaires": [],
-      "isInterDranef": false,
-      "lastActivityAt": "2026-10-22 00:08:27"
-    },
-    {
-      "id": "b49f8aaecdac11f1a",
-      "identifiantStock": "A.G-CS-MBA-01/2026/DRANEF-CS-PR-2026",
-      "campagne": "2026",
-      "type": "PR",
-      "dranefOwner": "Grand Casablanca-Settat",
-      "pepiniere": "MACHRAÂ BEN ABBOU",
-      "essence": "Acacia gummifera",
-      "marche": "01/2026/DRANEF-CS",
-      "qteNotifiee": 268000,
-      "qteReceptionnee": 136394,
-      "qteAlloueePF": 0,
-      "qteReserveeEspo": 0,
-      "qteReserveeDefinitive": 0,
-      "qteLivree": 0,
-      "stockRestant": 136394,
-      "tauxConsommation": 0,
-      "lotStatus": "intact",
-      "nbLignesPF": 0,
-      "beneficiaires": [],
-      "isInterDranef": false,
-      "lastActivityAt": "2026-10-22 00:08:27"
-    },
-    {
-      "id": "b49f91a4cdac11f1a",
-      "identifiantStock": "P.H-CS-MBA-01/2026/DRANEF-CS-PR-2026",
-      "campagne": "2026",
-      "type": "PR",
-      "dranefOwner": "Grand Casablanca-Settat",
-      "pepiniere": "MACHRAÂ BEN ABBOU",
-      "essence": "Pinus halepensis",
-      "marche": "01/2026/DRANEF-CS",
-      "qteNotifiee": 110000,
-      "qteReceptionnee": 110000,
-      "qteAlloueePF": 0,
-      "qteReserveeEspo": 0,
-      "qteReserveeDefinitive": 0,
-      "qteLivree": 0,
-      "stockRestant": 110000,
-      "tauxConsommation": 0,
-      "lotStatus": "intact",
-      "nbLignesPF": 0,
-      "beneficiaires": [],
-      "isInterDranef": false,
-      "lastActivityAt": "2026-10-22 00:08:27"
-    },
-    {
-      "id": "b49f8c6ccdac11f1a",
-      "identifiantStock": "E.Go-CS-MBA-01/2026/DRANEF-CS-PR-2026",
-      "campagne": "2026",
-      "type": "PR",
-      "dranefOwner": "Grand Casablanca-Settat",
-      "pepiniere": "MACHRAÂ BEN ABBOU",
-      "essence": "Eucalyptus gomphocephalla",
-      "marche": "01/2026/DRANEF-CS",
-      "qteNotifiee": 114000,
-      "qteReceptionnee": 96000,
-      "qteAlloueePF": 0,
-      "qteReserveeEspo": 0,
-      "qteReserveeDefinitive": 0,
-      "qteLivree": 0,
-      "stockRestant": 96000,
-      "tauxConsommation": 0,
-      "lotStatus": "intact",
-      "nbLignesPF": 0,
-      "beneficiaires": [],
-      "isInterDranef": false,
-      "lastActivityAt": "2026-10-22 00:08:27"
-    },
-    {
       "id": "b4a0196bcdac11f1a",
       "identifiantStock": "E.Go-MS-Ong-02/2026/DRANEF-MS-PR-2026",
       "campagne": "2026",
@@ -2308,29 +2468,6 @@
       "qteReserveeDefinitive": 0,
       "qteLivree": 0,
       "stockRestant": 67500,
-      "tauxConsommation": 0,
-      "lotStatus": "intact",
-      "nbLignesPF": 0,
-      "beneficiaires": [],
-      "isInterDranef": false,
-      "lastActivityAt": "2026-10-22 00:08:27"
-    },
-    {
-      "id": "b49ff45ccdac11f1a",
-      "identifiantStock": "A.Cya-CS-AT-02/2026/DRANEF-CS-PR-2026",
-      "campagne": "2026",
-      "type": "PR",
-      "dranefOwner": "Grand Casablanca-Settat",
-      "pepiniere": "AIN TIZGHA",
-      "essence": "Acacia cyanophylla",
-      "marche": "02/2026/DRANEF-CS",
-      "qteNotifiee": 70000,
-      "qteReceptionnee": 64400,
-      "qteAlloueePF": 0,
-      "qteReserveeEspo": 0,
-      "qteReserveeDefinitive": 0,
-      "qteLivree": 0,
-      "stockRestant": 64400,
       "tauxConsommation": 0,
       "lotStatus": "intact",
       "nbLignesPF": 0,
@@ -2431,21 +2568,21 @@
       "lastActivityAt": "2026-12-21 15:12:10"
     },
     {
-      "id": "b49fef36cdac11f1a",
-      "identifiantStock": "Cer.S-CS-AT-02/2026/DRANEF-CS-PR-2026",
+      "id": "b49fd9e4cdac11f1a",
+      "identifiantStock": "A.Cya-BMK-OZ-02/2026/DRANEF-BMK-PR-2026",
       "campagne": "2026",
       "type": "PR",
-      "dranefOwner": "Grand Casablanca-Settat",
-      "pepiniere": "AIN TIZGHA",
-      "essence": "Ceratonia siliqua",
-      "marche": "02/2026/DRANEF-CS",
-      "qteNotifiee": 31000,
-      "qteReceptionnee": 29760,
+      "dranefOwner": "Béni Mellal-Khénifra",
+      "pepiniere": "OUED ZEM",
+      "essence": "Acacia cyanophylla",
+      "marche": "02/2026/DRANEF-BMK",
+      "qteNotifiee": 32000,
+      "qteReceptionnee": 32000,
       "qteAlloueePF": 0,
       "qteReserveeEspo": 0,
       "qteReserveeDefinitive": 0,
       "qteLivree": 0,
-      "stockRestant": 29760,
+      "stockRestant": 32000,
       "tauxConsommation": 0,
       "lotStatus": "intact",
       "nbLignesPF": 0,
@@ -2592,29 +2729,6 @@
       "lastActivityAt": "2026-12-08 11:54:53"
     },
     {
-      "id": "b49fe6b5cdac11f1a",
-      "identifiantStock": "Arb.S-CS-AT-02/2026/DRANEF-CS-PR-2026",
-      "campagne": "2026",
-      "type": "PR",
-      "dranefOwner": "Grand Casablanca-Settat",
-      "pepiniere": "AIN TIZGHA",
-      "essence": "Argania spinosa",
-      "marche": "02/2026/DRANEF-CS",
-      "qteNotifiee": 180000,
-      "qteReceptionnee": 18000,
-      "qteAlloueePF": 0,
-      "qteReserveeEspo": 0,
-      "qteReserveeDefinitive": 0,
-      "qteLivree": 0,
-      "stockRestant": 18000,
-      "tauxConsommation": 0,
-      "lotStatus": "intact",
-      "nbLignesPF": 0,
-      "beneficiaires": [],
-      "isInterDranef": false,
-      "lastActivityAt": "2026-10-22 00:08:27"
-    },
-    {
       "id": "b49fbb66cdac11f1a",
       "identifiantStock": "A.H-MS-P-01/2026/DRANEF-MS-PR-2026",
       "campagne": "2026",
@@ -2661,52 +2775,6 @@
       "lastActivityAt": "2026-12-21 15:12:10"
     },
     {
-      "id": "b49ff076cdac11f1a",
-      "identifiantStock": "Sch.M-CS-AT-02/2026/DRANEF-CS-PR-2026",
-      "campagne": "2026",
-      "type": "PR",
-      "dranefOwner": "Grand Casablanca-Settat",
-      "pepiniere": "AIN TIZGHA",
-      "essence": "Schinus molle",
-      "marche": "02/2026/DRANEF-CS",
-      "qteNotifiee": 18000,
-      "qteReceptionnee": 17206,
-      "qteAlloueePF": 0,
-      "qteReserveeEspo": 0,
-      "qteReserveeDefinitive": 0,
-      "qteLivree": 0,
-      "stockRestant": 17206,
-      "tauxConsommation": 0,
-      "lotStatus": "intact",
-      "nbLignesPF": 0,
-      "beneficiaires": [],
-      "isInterDranef": false,
-      "lastActivityAt": "2026-10-22 00:08:27"
-    },
-    {
-      "id": "b49f92d7cdac11f1a",
-      "identifiantStock": "Sch.M-CS-MBA-01/2026/DRANEF-CS-PR-2026",
-      "campagne": "2026",
-      "type": "PR",
-      "dranefOwner": "Grand Casablanca-Settat",
-      "pepiniere": "MACHRAÂ BEN ABBOU",
-      "essence": "Schinus molle",
-      "marche": "01/2026/DRANEF-CS",
-      "qteNotifiee": 14600,
-      "qteReceptionnee": 12537,
-      "qteAlloueePF": 0,
-      "qteReserveeEspo": 0,
-      "qteReserveeDefinitive": 0,
-      "qteLivree": 0,
-      "stockRestant": 12537,
-      "tauxConsommation": 0,
-      "lotStatus": "intact",
-      "nbLignesPF": 0,
-      "beneficiaires": [],
-      "isInterDranef": false,
-      "lastActivityAt": "2026-10-22 00:08:27"
-    },
-    {
       "id": "b4a0178fcdac11f1a",
       "identifiantStock": "Cer.S-MS-Ong-02/2026/DRANEF-MS-PR-2026",
       "campagne": "2026",
@@ -2722,52 +2790,6 @@
       "qteReserveeDefinitive": 0,
       "qteLivree": 0,
       "stockRestant": 10500,
-      "tauxConsommation": 0,
-      "lotStatus": "intact",
-      "nbLignesPF": 0,
-      "beneficiaires": [],
-      "isInterDranef": false,
-      "lastActivityAt": "2026-10-22 00:08:27"
-    },
-    {
-      "id": "1218def2ddba11f1a",
-      "identifiantStock": "Cer.S-CS-MBA-01/2026/DRANEF-CS-PR-2026",
-      "campagne": "2026",
-      "type": "PR",
-      "dranefOwner": "Grand Casablanca-Settat",
-      "pepiniere": "MACHRAÂ BEN ABBOU",
-      "essence": "Ceratonia siliqua",
-      "marche": "01/2026/DRANEF-CS",
-      "qteNotifiee": 10000,
-      "qteReceptionnee": 10000,
-      "qteAlloueePF": 0,
-      "qteReserveeEspo": 0,
-      "qteReserveeDefinitive": 0,
-      "qteLivree": 0,
-      "stockRestant": 10000,
-      "tauxConsommation": 0,
-      "lotStatus": "intact",
-      "nbLignesPF": 0,
-      "beneficiaires": [],
-      "isInterDranef": false,
-      "lastActivityAt": "2026-11-11 10:24:26"
-    },
-    {
-      "id": "b49ff230cdac11f1a",
-      "identifiantStock": "Tam.A-CS-AT-02/2026/DRANEF-CS-PR-2026",
-      "campagne": "2026",
-      "type": "PR",
-      "dranefOwner": "Grand Casablanca-Settat",
-      "pepiniere": "AIN TIZGHA",
-      "essence": "Tamarix aphylla",
-      "marche": "02/2026/DRANEF-CS",
-      "qteNotifiee": 9000,
-      "qteReceptionnee": 8497,
-      "qteAlloueePF": 0,
-      "qteReserveeEspo": 0,
-      "qteReserveeDefinitive": 0,
-      "qteLivree": 0,
-      "stockRestant": 8497,
       "tauxConsommation": 0,
       "lotStatus": "intact",
       "nbLignesPF": 0,
@@ -2845,6 +2867,29 @@
       "lastActivityAt": "2026-10-22 00:08:27"
     },
     {
+      "id": "b49fd378cdac11f1a",
+      "identifiantStock": "Cu.At-DT-M-01/DRANEF-DT/2026-PR-2026",
+      "campagne": "2026",
+      "type": "PR",
+      "dranefOwner": "Drâa-Tafilalet",
+      "pepiniere": "MIDELT",
+      "essence": "Cupressus atlantica",
+      "marche": "01/DRANEF-DT/2026",
+      "qteNotifiee": 90000,
+      "qteReceptionnee": 6000,
+      "qteAlloueePF": 0,
+      "qteReserveeEspo": 6000,
+      "qteReserveeDefinitive": 0,
+      "qteLivree": 0,
+      "stockRestant": 6000,
+      "tauxConsommation": 0,
+      "lotStatus": "intact",
+      "nbLignesPF": 0,
+      "beneficiaires": [],
+      "isInterDranef": false,
+      "lastActivityAt": "2026-10-22 00:08:27"
+    },
+    {
       "id": "b4a026c5cdac11f1a",
       "identifiantStock": "C.A-FM-T-03/2026/DRANEF-FM-PR-2026",
       "campagne": "2026",
@@ -2912,29 +2957,6 @@
       "beneficiaires": [],
       "isInterDranef": false,
       "lastActivityAt": "2026-10-27 11:27:00"
-    },
-    {
-      "id": "b49fed64cdac11f1a",
-      "identifiantStock": "A.H-CS-AT-02/2026/DRANEF-CS-PR-2026",
-      "campagne": "2026",
-      "type": "PR",
-      "dranefOwner": "Grand Casablanca-Settat",
-      "pepiniere": "AIN TIZGHA",
-      "essence": "Acacia horrida",
-      "marche": "02/2026/DRANEF-CS",
-      "qteNotifiee": 9000,
-      "qteReceptionnee": 900,
-      "qteAlloueePF": 0,
-      "qteReserveeEspo": 0,
-      "qteReserveeDefinitive": 0,
-      "qteLivree": 0,
-      "stockRestant": 900,
-      "tauxConsommation": 0,
-      "lotStatus": "intact",
-      "nbLignesPF": 0,
-      "beneficiaires": [],
-      "isInterDranef": false,
-      "lastActivityAt": "2026-10-22 00:08:27"
     }
   ],
   "interDranefFlows": [
@@ -2952,7 +2974,7 @@
       "stockRestantLot": 7000,
       "qteReserveeDefinitiveLot": 108000,
       "nbLignes": 1,
-      "lastActivityAt": "2026-12-23 11:07:23"
+      "lastActivityAt": "2026-12-24 16:00:43"
     },
     {
       "stockId": "b49fa2bfcdac11f1a",
@@ -2968,7 +2990,7 @@
       "stockRestantLot": 96882,
       "qteReserveeDefinitiveLot": 105000,
       "nbLignes": 2,
-      "lastActivityAt": "2026-12-23 11:07:23"
+      "lastActivityAt": "2026-12-24 16:00:43"
     },
     {
       "stockId": "323a05a4e54111f1a",
@@ -2984,7 +3006,7 @@
       "stockRestantLot": 18800,
       "qteReserveeDefinitiveLot": 60000,
       "nbLignes": 1,
-      "lastActivityAt": "2026-12-23 11:07:23"
+      "lastActivityAt": "2026-12-24 16:00:43"
     },
     {
       "stockId": "b49f9ab9cdac11f1a",
@@ -3000,28 +3022,28 @@
       "stockRestantLot": 22648,
       "qteReserveeDefinitiveLot": 32000,
       "nbLignes": 3,
-      "lastActivityAt": "2026-12-23 11:07:23"
+      "lastActivityAt": "2026-12-24 16:00:44"
     }
   ],
   "summary": {
     "totalDranefs": 12,
     "dranefsActives": 9,
-    "dranefsValidees": 5,
-    "dranefsEnCours": 3,
-    "dranefsMinimales": 1,
+    "dranefsValidees": 7,
+    "dranefsEnCours": 2,
+    "dranefsMinimales": 0,
     "dranefsNonDemarrees": 3,
     "totalStockReceptionne": 12195680,
-    "totalAllouePF": 7992861,
+    "totalAllouePF": 8787609,
     "totalAlloueInterDranef": 305802,
-    "totalReserveeDefinitive": 2124629,
-    "totalLivree": 237233,
-    "totalStockRestant": 4202819,
-    "tauxConsommationGlobal": 65.5,
+    "totalReserveeDefinitive": 2189160,
+    "totalLivree": 320086,
+    "totalStockRestant": 3408071,
+    "tauxConsommationGlobal": 72.1,
     "totalLots": 106,
-    "lotsEpuises": 19,
-    "lotsCritiques": 9,
-    "lotsEnCours": 44,
-    "lotsIntacts": 34,
+    "lotsEpuises": 21,
+    "lotsCritiques": 14,
+    "lotsEnCours": 48,
+    "lotsIntacts": 23,
     "campagnesDisponibles": [
       "2026",
       "2025"
