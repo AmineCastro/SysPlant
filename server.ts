@@ -2335,6 +2335,490 @@ app.post('/api/drrce/tracking-be-bs/sync', async (_req: Request, res: Response) 
   }
 });
 
+// ============================================================================
+// NURSERY MANAGERS COMPLIANCE SCORING (BY OWNER DRANEF & NURSERY)
+// ============================================================================
+let cachedNurseryScoring: any = null;
+let lastNurseryScoringFetchMs = 0;
+let inFlightNurseryScoringPromise: Promise<any> | null = null;
+const NURSERY_SCORING_CACHE_TTL_MS = 30000;
+
+function computeScoringLevel(score: number): 'exemplaire' | 'satisfaisant' | 'a_ameliorer' | 'critique' {
+  if (score >= 85) return 'exemplaire';
+  if (score >= 70) return 'satisfaisant';
+  if (score >= 50) return 'a_ameliorer';
+  return 'critique';
+}
+
+function normPepKey(val: string | null | undefined): string {
+  return String(val || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+async function buildNurseryScoringFromDrrce() {
+  if (inFlightNurseryScoringPromise) return inFlightNurseryScoringPromise;
+
+  inFlightNurseryScoringPromise = (async () => {
+    try {
+      const [beListRaw, bsListRaw, bslListRaw, pepsRaw] = await Promise.all([
+        fetchAllDrrce('/api/v1/CBonEnlevement', 12000),
+        fetchAllDrrce('/api/v1/CBonSortie', 12000),
+        fetchAllDrrce('/api/v1/CBonSortieLigne', 12000),
+        fetchAllDrrce('/api/v1/Pepiniere', 10000),
+      ]);
+
+      const activeBeList = (Array.isArray(beListRaw) ? beListRaw : []).filter((b: any) => !b.deleted);
+      const activeBsList = (Array.isArray(bsListRaw) ? bsListRaw : []).filter((b: any) => !b.deleted);
+      const activeBslList = (Array.isArray(bslListRaw) ? bslListRaw : []).filter((l: any) => !l.deleted);
+      const activePeps = (Array.isArray(pepsRaw) ? pepsRaw : []).filter((p: any) => !p.deleted);
+
+      // Build nursery owner lookup (maps nursery id / normalized name -> true owner DRANEF & canonical name)
+      const pepById = new Map<string, any>();
+      const pepByName = new Map<string, any>();
+      activePeps.forEach((p: any) => {
+        if (p.id) pepById.set(String(p.id), p);
+        const nk = normPepKey(p.name);
+        if (nk) pepByName.set(nk, p);
+      });
+
+      const beById = new Map<string, any>();
+      const beByCode = new Map<string, any>();
+      activeBeList.forEach((be: any) => {
+        beById.set(String(be.id), be);
+        const ck = String(be.code || be.name || '').trim().toUpperCase();
+        if (ck) beByCode.set(ck, be);
+      });
+
+      const bslByBsId = new Map<string, any[]>();
+      activeBslList.forEach((l: any) => {
+        if (!l.cBonSortieId) return;
+        const key = String(l.cBonSortieId);
+        const arr = bslByBsId.get(key) || [];
+        arr.push(l);
+        bslByBsId.set(key, arr);
+      });
+
+      // Fetch attachment metadata (createdAt) for signed BS attachments so we can verify upload chronology
+      const attIds = Array.from(
+        new Set(activeBsList.map((bs: any) => (bs.pieceJointeId ? String(bs.pieceJointeId) : '')).filter(Boolean))
+      );
+      const attMetaEntries = await fetchWithConcurrency(attIds, 8, async (attId: string) => {
+        const res = await fetchDrrce(`/api/v1/Attachment/${encodeURIComponent(attId)}`, 8000);
+        return {
+          id: attId,
+          createdAt:
+            res.status === 200 && res.data && typeof res.data === 'object' && res.data.createdAt
+              ? String(res.data.createdAt)
+              : null,
+        };
+      });
+      const attCreatedAtMap = new Map<string, string | null>();
+      attMetaEntries.forEach((e) => attCreatedAtMap.set(e.id, e.createdAt));
+
+      // Build base BS records
+      const baseBsItems = activeBsList.map((bs: any) => {
+        const directBe = bs.cBonEnlevementId ? beById.get(String(bs.cBonEnlevementId)) : null;
+        const codeKey = String(bs.numBonEnlevement || bs.cBonEnlevementName || '').trim().toUpperCase();
+        const parentBe = directBe || (codeKey ? beByCode.get(codeKey) : null) || null;
+
+        const pepObj =
+          (bs.pepiniereId ? pepById.get(String(bs.pepiniereId)) : null) ||
+          pepByName.get(normPepKey(bs.pepiniereName || bs.pepinieres || parentBe?.pepiniere || '')) ||
+          null;
+
+        const pepiniere = String(pepObj?.name || bs.pepiniereName || bs.pepinieres || parentBe?.pepiniere || 'Non renseignée').trim();
+        const dranefDestinataire = canonicalizeDranef(parentBe?.dRANEFName || parentBe?.dranef || '');
+        const rawOwnerDranef = pepObj?.dRANEF || pepObj?.dRANEFName || '';
+        const dranefOwner = rawOwnerDranef ? canonicalizeDranef(rawOwnerDranef) : dranefDestinataire || 'Non renseignée';
+
+        const bsLines = bslByBsId.get(String(bs.id)) || [];
+        const totalQteSortie = bsLines.reduce((s, l) => s + (Number(l.qteSortie) || 0), 0);
+        const totalQteRecue = bsLines.reduce((s, l) => s + (Number(l.qteRecue) || 0), 0);
+        const lignesQteSortieRenseignee = bsLines.filter((l) => (Number(l.qteSortie) || 0) > 0).length;
+        const lignesQteRecueRenseignee = bsLines.filter((l) => (Number(l.qteRecue) || 0) > 0).length;
+
+        const hasPieceJointe = Boolean(bs.pieceJointeId);
+        const pieceJointeId = hasPieceJointe ? String(bs.pieceJointeId) : null;
+        const pieceJointeCreatedAt = pieceJointeId ? attCreatedAtMap.get(pieceJointeId) || null : null;
+
+        const beId = parentBe ? String(parentBe.id) : String(bs.cBonEnlevementId || '');
+        const beCode = parentBe
+          ? String(parentBe.code || parentBe.name || '')
+          : String(bs.cBonEnlevementName || bs.numBonEnlevement || '—');
+
+        const respRaw = String(bs.responsable || bs.createdByName || 'Non renseigné').trim();
+        const createdBy = String(bs.createdByName || '—').trim();
+
+        return {
+          id: String(bs.id),
+          code: String(bs.code || bs.name || 'BS'),
+          etat: String(bs.etat || 'Non renseigné'),
+          date: String(bs.date || bs.createdAt || ''),
+          createdAt: String(bs.createdAt || bs.date || ''),
+          modifiedAt: String(bs.modifiedAt || bs.createdAt || ''),
+          bonEnlevementId: beId,
+          bonEnlevementCode: beCode,
+          dranefOwner: dranefOwner || 'Non renseignée',
+          dranefDestinataire: dranefDestinataire || 'Non renseignée',
+          dpanefDestinataire: String(parentBe?.dpanef || '—'),
+          pepiniere,
+          responsable: respRaw || 'Non renseigné',
+          createdBy,
+          isInterDranef:
+            Boolean(dranefOwner && dranefDestinataire) &&
+            dranefOwner !== 'Autre' &&
+            dranefDestinataire !== 'Autre' &&
+            dranefOwner !== dranefDestinataire,
+          rankInBe: 1,
+          totalInBe: 1,
+          hasPieceJointe,
+          pieceJointeId,
+          pieceJointeName: hasPieceJointe ? String(bs.pieceJointeName || 'Pièce jointe BS') : null,
+          pieceJointeCreatedAt,
+          totalQteSortie,
+          totalQteRecue,
+          lignesTotal: bsLines.length,
+          lignesQteSortieRenseignee,
+          lignesQteRecueRenseignee,
+          hasQteSortie: totalQteSortie > 0,
+          hasQteRecue: totalQteRecue > 0,
+          sequentialStatus: 'na_first' as 'na_first' | 'ok' | 'missing_prev_pj' | 'late_prev_pj',
+          prevBsCode: null as string | null,
+          prevBsHasPj: null as boolean | null,
+          prevBsPjUploadedAt: null as string | null,
+        };
+      });
+
+      // Group BS by parent BE to audit the sequential rule:
+      // A 2nd/Nth BS of the same BE must ONLY be issued AFTER uploading the signed PJ of the previous BS.
+      const bsByBeKey = new Map<string, typeof baseBsItems>();
+      baseBsItems.forEach((item) => {
+        const key = item.bonEnlevementId || item.bonEnlevementCode;
+        if (!key || key === '—') return;
+        const arr = bsByBeKey.get(key) || [];
+        arr.push(item);
+        bsByBeKey.set(key, arr);
+      });
+
+      const sequentialChecks: any[] = [];
+      let nbMultiBsBes = 0;
+
+      bsByBeKey.forEach((arr) => {
+        // Order strictly chronologically by creation timestamp (fallback to date then code)
+        arr.sort((a, b) => {
+          const ta = parseDateMs(a.createdAt || a.date) || 0;
+          const tb = parseDateMs(b.createdAt || b.date) || 0;
+          if (ta !== tb) return ta - tb;
+          return a.code.localeCompare(b.code);
+        });
+        arr.forEach((item, idx) => {
+          item.rankInBe = idx + 1;
+          item.totalInBe = arr.length;
+        });
+
+        if (arr.length < 2) return;
+        nbMultiBsBes++;
+
+        for (let i = 1; i < arr.length; i++) {
+          const prev = arr[i - 1];
+          const curr = arr[i];
+          const currCreatedMs = parseDateMs(curr.createdAt || curr.date);
+          const prevPjMs = prev.pieceJointeCreatedAt ? parseDateMs(prev.pieceJointeCreatedAt) : null;
+
+          let status: 'ok' | 'missing_prev_pj' | 'late_prev_pj' = 'ok';
+          let delayHoursAfterCurrCreation: number | null = null;
+          let diagnostic = '';
+
+          if (!prev.hasPieceJointe) {
+            status = 'missing_prev_pj';
+            diagnostic = `${curr.code} édité alors que le BS précédent (${prev.code}) n'a toujours pas de pièce jointe signée.`;
+          } else if (prevPjMs !== null && currCreatedMs !== null && prevPjMs > currCreatedMs) {
+            status = 'late_prev_pj';
+            delayHoursAfterCurrCreation = Math.round(((prevPjMs - currCreatedMs) / (1000 * 60 * 60)) * 10) / 10;
+            diagnostic = `${curr.code} édité avant le dépôt de la PJ signée de ${prev.code} (déposée ${delayHoursAfterCurrCreation} h plus tard).`;
+          } else {
+            status = 'ok';
+            if (prevPjMs !== null && currCreatedMs !== null) {
+              const beforeH = Math.round(((currCreatedMs - prevPjMs) / (1000 * 60 * 60)) * 10) / 10;
+              diagnostic = `Conforme : PJ signée de ${prev.code} déposée ${beforeH} h avant l'édition de ${curr.code}.`;
+            } else {
+              diagnostic = `Conforme : ${prev.code} dispose de sa pièce jointe signée.`;
+            }
+          }
+
+          curr.sequentialStatus = status;
+          curr.prevBsCode = prev.code;
+          curr.prevBsHasPj = prev.hasPieceJointe;
+          curr.prevBsPjUploadedAt = prev.pieceJointeCreatedAt;
+
+          sequentialChecks.push({
+            beId: curr.bonEnlevementId,
+            beCode: curr.bonEnlevementCode,
+            dranefDestinataire: curr.dranefDestinataire,
+            prevBsId: prev.id,
+            prevBsCode: prev.code,
+            prevBsPepiniere: prev.pepiniere,
+            prevBsDranefOwner: prev.dranefOwner,
+            prevBsResponsable: prev.responsable,
+            prevBsCreatedAt: prev.createdAt || prev.date,
+            prevBsHasPj: prev.hasPieceJointe,
+            prevBsPjCreatedAt: prev.pieceJointeCreatedAt,
+            currBsId: curr.id,
+            currBsCode: curr.code,
+            currBsPepiniere: curr.pepiniere,
+            currBsDranefOwner: curr.dranefOwner,
+            currBsResponsable: curr.responsable,
+            currBsCreatedAt: curr.createdAt || curr.date,
+            isCrossNursery: normPepKey(prev.pepiniere) !== normPepKey(curr.pepiniere),
+            status,
+            delayHoursAfterCurrCreation,
+            diagnostic,
+          });
+        }
+      });
+
+      // Group metrics by owner DRANEF + Nursery
+      const pepGroups = new Map<string, { dranef: string; pepiniere: string; items: typeof baseBsItems }>();
+      baseBsItems.forEach((item) => {
+        const key = `${item.dranefOwner}::${item.pepiniere}`;
+        if (!pepGroups.has(key)) {
+          pepGroups.set(key, { dranef: item.dranefOwner, pepiniere: item.pepiniere, items: [] });
+        }
+        pepGroups.get(key)!.items.push(item);
+      });
+
+      const pepRows = Array.from(pepGroups.entries()).map(([key, g]) => {
+        const items = [...g.items].sort((a, b) => (b.createdAt || b.date).localeCompare(a.createdAt || a.date));
+        const bsTotal = items.length;
+        const bsWithPj = items.filter((i) => i.hasPieceJointe).length;
+        const bsWithoutPj = bsTotal - bsWithPj;
+        const tauxPj = bsTotal > 0 ? Math.round((bsWithPj / bsTotal) * 1000) / 10 : 0;
+
+        // Attribute sequential pair checks to the nursery editing currBs (the one responsible for waiting before issuing BS_k)
+        const pepChecks = sequentialChecks.filter(
+          (c) => c.currBsDranefOwner === g.dranef && c.currBsPepiniere === g.pepiniere
+        );
+        const seqPairsTotal = pepChecks.length;
+        const seqPairsOk = pepChecks.filter((c) => c.status === 'ok').length;
+        const seqViolationsMissingPj = pepChecks.filter((c) => c.status === 'missing_prev_pj').length;
+        const seqViolationsLatePj = pepChecks.filter((c) => c.status === 'late_prev_pj').length;
+        const seqViolationsTotal = seqViolationsMissingPj + seqViolationsLatePj;
+        const tauxSequentiel = seqPairsTotal > 0 ? Math.round((seqPairsOk / seqPairsTotal) * 1000) / 10 : null;
+
+        const bsWithQteSortie = items.filter((i) => i.hasQteSortie).length;
+        const bsWithoutQteSortie = bsTotal - bsWithQteSortie;
+        const bsWithQteRecue = items.filter((i) => i.hasQteRecue).length;
+        const bsWithoutQteRecue = bsTotal - bsWithQteRecue;
+        const tauxQteSortie = bsTotal > 0 ? Math.round((bsWithQteSortie / bsTotal) * 1000) / 10 : 0;
+        const tauxQteRecue = bsTotal > 0 ? Math.round((bsWithQteRecue / bsTotal) * 1000) / 10 : 0;
+        // Quantity score out of 20: 12 pts for qteSortie filled, 8 pts for qteRecue filled
+        const scoreQteRaw = (tauxQteSortie / 100) * 12 + (tauxQteRecue / 100) * 8;
+        const tauxQteComposite = Math.round((scoreQteRaw / 20) * 1000) / 10;
+
+        // Weighted total score out of 100 (normalize cleanly when sequential rule is N/A)
+        const scorePjRaw = (tauxPj / 100) * 45;
+        let scoreSeq: number | null = null;
+        let scoreTotal = 0;
+        if (tauxSequentiel !== null) {
+          const scoreSeqRaw = (tauxSequentiel / 100) * 35;
+          scoreSeq = Math.round(scoreSeqRaw * 10) / 10;
+          scoreTotal = Math.round(scorePjRaw + scoreSeqRaw + scoreQteRaw);
+        } else {
+          // Only PJ (45) + Qte (20) are applicable -> normalize to /100
+          scoreTotal = Math.round(((scorePjRaw + scoreQteRaw) / 65) * 100);
+        }
+        scoreTotal = Math.max(0, Math.min(100, scoreTotal));
+
+        const responsables = Array.from(new Set(items.map((i) => i.responsable).filter((r) => r && r !== '—')));
+        const beCount = new Set(items.map((i) => i.bonEnlevementId || i.bonEnlevementCode).filter(Boolean)).size;
+
+        return {
+          key,
+          dranef: g.dranef,
+          pepiniere: g.pepiniere,
+          responsables,
+          bsTotal,
+          bsWithPj,
+          bsWithoutPj,
+          tauxPj,
+          seqPairsTotal,
+          seqPairsOk,
+          seqViolationsMissingPj,
+          seqViolationsLatePj,
+          seqViolationsTotal,
+          tauxSequentiel,
+          bsWithQteSortie,
+          bsWithoutQteSortie,
+          bsWithQteRecue,
+          bsWithoutQteRecue,
+          tauxQteSortie,
+          tauxQteRecue,
+          tauxQteComposite,
+          totalQteSortie: items.reduce((s, i) => s + i.totalQteSortie, 0),
+          totalQteRecue: items.reduce((s, i) => s + i.totalQteRecue, 0),
+          scorePj: Math.round(scorePjRaw * 10) / 10,
+          scoreSeq,
+          scoreQte: Math.round(scoreQteRaw * 10) / 10,
+          scoreTotal,
+          level: computeScoringLevel(scoreTotal),
+          beCount,
+          lastBsDate: items[0]?.date || items[0]?.createdAt || null,
+          bonsSortie: items,
+          violations: pepChecks.filter((c) => c.status !== 'ok'),
+        };
+      });
+
+      pepRows.sort((a, b) => a.scoreTotal - b.scoreTotal || b.bsTotal - a.bsTotal);
+
+      // Group by owner DRANEF
+      const dranefGroups = new Map<string, typeof pepRows>();
+      pepRows.forEach((p) => {
+        const arr = dranefGroups.get(p.dranef) || [];
+        arr.push(p);
+        dranefGroups.set(p.dranef, arr);
+      });
+
+      const dranefs = Array.from(dranefGroups.entries())
+        .map(([dranef, rows]) => {
+          const bsTotal = rows.reduce((s, r) => s + r.bsTotal, 0);
+          const bsWithPj = rows.reduce((s, r) => s + r.bsWithPj, 0);
+          const bsWithoutPj = bsTotal - bsWithPj;
+          const tauxPj = bsTotal > 0 ? Math.round((bsWithPj / bsTotal) * 1000) / 10 : 0;
+          const seqPairsTotal = rows.reduce((s, r) => s + r.seqPairsTotal, 0);
+          const seqPairsOk = rows.reduce((s, r) => s + r.seqPairsOk, 0);
+          const seqViolationsMissingPj = rows.reduce((s, r) => s + r.seqViolationsMissingPj, 0);
+          const seqViolationsLatePj = rows.reduce((s, r) => s + r.seqViolationsLatePj, 0);
+          const seqViolationsTotal = seqViolationsMissingPj + seqViolationsLatePj;
+          const tauxSequentiel = seqPairsTotal > 0 ? Math.round((seqPairsOk / seqPairsTotal) * 1000) / 10 : null;
+          const bsWithQteSortie = rows.reduce((s, r) => s + r.bsWithQteSortie, 0);
+          const bsWithQteRecue = rows.reduce((s, r) => s + r.bsWithQteRecue, 0);
+          const tauxQteSortie = bsTotal > 0 ? Math.round((bsWithQteSortie / bsTotal) * 1000) / 10 : 0;
+          const tauxQteRecue = bsTotal > 0 ? Math.round((bsWithQteRecue / bsTotal) * 1000) / 10 : 0;
+          // Weighted average by BS count
+          const scoreMoyen =
+            bsTotal > 0 ? Math.round(rows.reduce((s, r) => s + r.scoreTotal * r.bsTotal, 0) / bsTotal) : 0;
+
+          return {
+            dranef,
+            nbPepinieres: rows.length,
+            nbCritiques: rows.filter((r) => r.level === 'critique').length,
+            nbAameliorer: rows.filter((r) => r.level === 'a_ameliorer').length,
+            nbSatisfaisants: rows.filter((r) => r.level === 'satisfaisant').length,
+            nbExemplaires: rows.filter((r) => r.level === 'exemplaire').length,
+            bsTotal,
+            bsWithPj,
+            bsWithoutPj,
+            tauxPj,
+            seqPairsTotal,
+            seqPairsOk,
+            seqViolationsMissingPj,
+            seqViolationsLatePj,
+            seqViolationsTotal,
+            tauxSequentiel,
+            bsWithQteSortie,
+            bsWithQteRecue,
+            tauxQteSortie,
+            tauxQteRecue,
+            totalQteSortie: rows.reduce((s, r) => s + r.totalQteSortie, 0),
+            totalQteRecue: rows.reduce((s, r) => s + r.totalQteRecue, 0),
+            scoreMoyen,
+            level: computeScoringLevel(scoreMoyen),
+            pepinieres: [...rows].sort((a, b) => a.scoreTotal - b.scoreTotal || b.bsTotal - a.bsTotal),
+          };
+        })
+        .sort((a, b) => a.scoreMoyen - b.scoreMoyen || b.bsTotal - a.bsTotal);
+
+      const totalBs = baseBsItems.length;
+      const bsWithPj = baseBsItems.filter((i) => i.hasPieceJointe).length;
+      const seqPairsTotal = sequentialChecks.length;
+      const seqPairsOk = sequentialChecks.filter((c) => c.status === 'ok').length;
+      const seqViolationsMissingPj = sequentialChecks.filter((c) => c.status === 'missing_prev_pj').length;
+      const seqViolationsLatePj = sequentialChecks.filter((c) => c.status === 'late_prev_pj').length;
+      const bsWithQteSortie = baseBsItems.filter((i) => i.hasQteSortie).length;
+      const bsWithQteRecue = baseBsItems.filter((i) => i.hasQteRecue).length;
+      const scoreMoyenGlobal =
+        totalBs > 0 ? Math.round(pepRows.reduce((s, r) => s + r.scoreTotal * r.bsTotal, 0) / totalBs) : 0;
+
+      const payload = {
+        success: true,
+        source: 'drrce_live',
+        lastUpdated: new Date().toISOString(),
+        summary: {
+          totalDranefs: dranefs.length,
+          totalPepinieres: pepRows.length,
+          totalBs,
+          bsWithPj,
+          bsWithoutPj: totalBs - bsWithPj,
+          tauxPjGlobal: totalBs > 0 ? Math.round((bsWithPj / totalBs) * 1000) / 10 : 0,
+          seqPairsTotal,
+          seqPairsOk,
+          seqViolationsMissingPj,
+          seqViolationsLatePj,
+          seqViolationsTotal: seqViolationsMissingPj + seqViolationsLatePj,
+          tauxSequentielGlobal: seqPairsTotal > 0 ? Math.round((seqPairsOk / seqPairsTotal) * 1000) / 10 : null,
+          bsWithQteSortie,
+          bsWithQteRecue,
+          tauxQteSortieGlobal: totalBs > 0 ? Math.round((bsWithQteSortie / totalBs) * 1000) / 10 : 0,
+          tauxQteRecueGlobal: totalBs > 0 ? Math.round((bsWithQteRecue / totalBs) * 1000) / 10 : 0,
+          totalQteSortie: baseBsItems.reduce((s, i) => s + i.totalQteSortie, 0),
+          totalQteRecue: baseBsItems.reduce((s, i) => s + i.totalQteRecue, 0),
+          scoreMoyenGlobal,
+          nbCritiques: pepRows.filter((r) => r.level === 'critique').length,
+          nbAameliorer: pepRows.filter((r) => r.level === 'a_ameliorer').length,
+          nbSatisfaisants: pepRows.filter((r) => r.level === 'satisfaisant').length,
+          nbExemplaires: pepRows.filter((r) => r.level === 'exemplaire').length,
+          nbMultiBsBes,
+        },
+        dranefs,
+        pepinieres: pepRows,
+        sequentialChecks: sequentialChecks.sort((a, b) => {
+          const rank = (s: string) => (s === 'missing_prev_pj' ? 0 : s === 'late_prev_pj' ? 1 : 2);
+          return rank(a.status) - rank(b.status) || b.currBsCreatedAt.localeCompare(a.currBsCreatedAt);
+        }),
+      };
+
+      cachedNurseryScoring = payload;
+      lastNurseryScoringFetchMs = Date.now();
+      return payload;
+    } finally {
+      inFlightNurseryScoringPromise = null;
+    }
+  })();
+
+  return inFlightNurseryScoringPromise;
+}
+
+app.get('/api/drrce/nursery-scoring', async (req: Request, res: Response) => {
+  const forceRefresh = req.query.refresh === 'true' || req.query.refresh === '1';
+  try {
+    if (!forceRefresh && cachedNurseryScoring && Date.now() - lastNurseryScoringFetchMs < NURSERY_SCORING_CACHE_TTL_MS) {
+      res.json(cachedNurseryScoring);
+      return;
+    }
+    const fresh = await buildNurseryScoringFromDrrce();
+    res.json(fresh);
+  } catch (_err) {
+    if (cachedNurseryScoring) {
+      res.json({ ...cachedNurseryScoring, source: 'cache' });
+      return;
+    }
+    res.status(502).json({ success: false, message: 'Impossible de calculer le scoring des responsables de pépinière.' });
+  }
+});
+
+app.post('/api/drrce/nursery-scoring/sync', async (_req: Request, res: Response) => {
+  try {
+    const fresh = await buildNurseryScoringFromDrrce();
+    res.json(fresh);
+  } catch (_err) {
+    res.status(502).json({ success: false, message: 'Échec de synchronisation du scoring des pépinières.' });
+  }
+});
+
 // Secure proxy to preview or download an EspoCRM Attachment without exposing credentials
 app.get('/api/drrce/attachment/:id', async (req: Request, res: Response) => {
   const rawId = String(req.params.id || '').trim();

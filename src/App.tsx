@@ -8,6 +8,7 @@ import { Regarnis2Module } from './components/Regarnis2Module';
 import { TrackingBeBsModule } from './components/TrackingBeBsModule';
 import { CadenceTrendsModule } from './components/CadenceTrendsModule';
 import { TcdEssencesModule } from './components/TcdEssencesModule';
+import { NurseryScoringModule } from './components/NurseryScoringModule';
 import { DrrceApiStatus } from './types/dashboard';
 import {
   RefreshCw,
@@ -21,6 +22,7 @@ import {
   Truck,
   Server,
   TableProperties,
+  Award,
   Menu,
   X,
 } from 'lucide-react';
@@ -29,6 +31,7 @@ type AppTab =
   | 'perequation'
   | 'stock_pereq'
   | 'tcd_essences'
+  | 'nursery_scoring'
   | 'regarnis2'
   | 'tracking_be_bs'
   | 'cadence_trends';
@@ -48,6 +51,14 @@ const NAV_ITEMS: {
     activeClass: 'bg-slate-900 text-white border-slate-900 font-semibold',
     activeIconClass: 'text-slate-200',
     inactiveIconClass: 'text-slate-500',
+  },
+  {
+    id: 'nursery_scoring',
+    label: 'Scoring Pépinières',
+    Icon: Award,
+    activeClass: 'bg-indigo-50 text-indigo-900 border-indigo-200 font-semibold',
+    activeIconClass: 'text-indigo-700',
+    inactiveIconClass: 'text-indigo-600',
   },
   {
     id: 'perequation',
@@ -354,6 +365,10 @@ export default function App() {
 
         {activeTab === 'tcd_essences' && (
           <TcdEssencesModule syncVersion={syncVersion} />
+        )}
+
+        {activeTab === 'nursery_scoring' && (
+          <NurseryScoringModule syncVersion={syncVersion} />
         )}
 
         {activeTab === 'regarnis2' && (
