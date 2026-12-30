@@ -3,8 +3,8 @@ import { RefreshCw, FileSpreadsheet, Table, Scale } from 'lucide-react';
 import { DrrceApiStatus } from '../types/dashboard';
 
 interface HeaderProps {
-  activeTab: 'table' | 'perequation' | 'stock_pereq' | 'regarnis2' | 'tracking_be_bs' | 'cadence_trends' | 'analytics' | 'sync' | 'spec' | 'audit';
-  setActiveTab: (tab: 'table' | 'perequation' | 'stock_pereq' | 'regarnis2' | 'tracking_be_bs' | 'cadence_trends' | 'analytics' | 'sync' | 'spec' | 'audit') => void;
+  activeTab: 'table' | 'perequation' | 'stock_pereq' | 'regarnis2' | 'tracking_be_bs' | 'analytics' | 'sync' | 'spec' | 'audit';
+  setActiveTab: (tab: 'table' | 'perequation' | 'stock_pereq' | 'regarnis2' | 'tracking_be_bs' | 'analytics' | 'sync' | 'spec' | 'audit') => void;
   onExportExcel: () => void;
   drrceStatus: DrrceApiStatus | null;
   onRefreshSync: () => void;

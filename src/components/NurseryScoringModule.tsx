@@ -23,13 +23,21 @@ import {
   ScoringLevel,
   SequentialPairCheck,
 } from '../types/nurseryScoring';
+import { MultiSelectFilter, MultiSelectOption } from './MultiSelectFilter';
 
 interface NurseryScoringModuleProps {
   syncVersion?: number;
 }
 
 type ViewMode = 'by_dranef' | 'ranking' | 'sequential';
-type LevelFilter = 'all' | ScoringLevel;
+type SeqStatus = 'missing_prev_pj' | 'late_prev_pj' | 'ok';
+
+const LEVEL_OPTIONS: MultiSelectOption[] = [
+  { value: 'exemplaire', label: 'Exemplaire (≥ 85)' },
+  { value: 'satisfaisant', label: 'Satisfaisant (70–84)' },
+  { value: 'a_ameliorer', label: 'À améliorer (50–69)' },
+  { value: 'critique', label: 'Critique (< 50)' },
+];
 
 function fmt(n: number | null | undefined): string {
   return (Number(n) || 0).toLocaleString('fr-FR');
@@ -93,12 +101,12 @@ export const NurseryScoringModule: React.FC<NurseryScoringModuleProps> = ({ sync
   const [error, setError] = useState<string | null>(null);
 
   const [viewMode, setViewMode] = useState<ViewMode>('by_dranef');
-  const [dranefFilter, setDranefFilter] = useState<string>('all');
-  const [respFilter, setRespFilter] = useState<string>('all');
-  const [levelFilter, setLevelFilter] = useState<LevelFilter>('all');
+  const [selectedDranefs, setSelectedDranefs] = useState<string[]>([]);
+  const [selectedResps, setSelectedResps] = useState<string[]>([]);
+  const [selectedLevels, setSelectedLevels] = useState<string[]>([]);
   const [onlyAnomalies, setOnlyAnomalies] = useState<boolean>(false);
   const [search, setSearch] = useState<string>('');
-  const [seqFilter, setSeqFilter] = useState<'all' | 'violations' | 'missing_prev_pj' | 'late_prev_pj' | 'ok'>('all');
+  const [selectedSeqStatuses, setSelectedSeqStatuses] = useState<SeqStatus[]>([]);
   const [rankingSort, setRankingSort] = useState<'asc' | 'desc'>('desc');
 
   const [expandedDranefs, setExpandedDranefs] = useState<Record<string, boolean>>({});
@@ -133,25 +141,31 @@ export const NurseryScoringModule: React.FC<NurseryScoringModuleProps> = ({ sync
     loadData(false);
   }, [syncVersion]);
 
-  const dranefOptions = useMemo(
-    () => (data?.dranefs || []).map((d) => d.dranef).sort((a, b) => a.localeCompare(b, 'fr')),
+  const dranefOptions = useMemo<MultiSelectOption[]>(
+    () =>
+      (data?.dranefs || [])
+        .map((d) => d.dranef)
+        .sort((a, b) => a.localeCompare(b, 'fr'))
+        .map((dr) => ({ value: dr, label: dr })),
     [data]
   );
 
-  const respOptions = useMemo(() => {
+  const respOptions = useMemo<MultiSelectOption[]>(() => {
     const s = new Set<string>();
     for (const p of data?.pepinieres || []) {
       for (const r of p.responsables) s.add(r);
     }
-    return Array.from(s).sort((a, b) => a.localeCompare(b, 'fr'));
+    return Array.from(s)
+      .sort((a, b) => a.localeCompare(b, 'fr'))
+      .map((r) => ({ value: r, label: r }));
   }, [data]);
 
   const filteredPepinieres = useMemo(() => {
     const q = search.trim().toLowerCase();
     return (data?.pepinieres || []).filter((p) => {
-      if (dranefFilter !== 'all' && p.dranef !== dranefFilter) return false;
-      if (respFilter !== 'all' && !p.responsables.includes(respFilter)) return false;
-      if (levelFilter !== 'all' && p.level !== levelFilter) return false;
+      if (selectedDranefs.length > 0 && !selectedDranefs.includes(p.dranef)) return false;
+      if (selectedResps.length > 0 && !p.responsables.some((r) => selectedResps.includes(r))) return false;
+      if (selectedLevels.length > 0 && !selectedLevels.includes(p.level)) return false;
       if (
         onlyAnomalies &&
         p.bsWithoutPj === 0 &&
@@ -167,7 +181,7 @@ export const NurseryScoringModule: React.FC<NurseryScoringModuleProps> = ({ sync
       }
       return true;
     });
-  }, [data, dranefFilter, respFilter, levelFilter, onlyAnomalies, search]);
+  }, [data, selectedDranefs, selectedResps, selectedLevels, onlyAnomalies, search]);
 
   const filteredDranefs = useMemo(() => {
     const map = new Map<string, NurseryScoringRow[]>();
@@ -231,37 +245,51 @@ export const NurseryScoringModule: React.FC<NurseryScoringModuleProps> = ({ sync
   const filteredSequentialChecks = useMemo<SequentialPairCheck[]>(() => {
     const q = search.trim().toLowerCase();
     return (data?.sequentialChecks || []).filter((c) => {
-      if (dranefFilter !== 'all' && c.currBsDranefOwner !== dranefFilter && c.prevBsDranefOwner !== dranefFilter) {
+      if (
+        selectedDranefs.length > 0 &&
+        !selectedDranefs.includes(c.currBsDranefOwner) &&
+        !selectedDranefs.includes(c.prevBsDranefOwner)
+      ) {
         return false;
       }
-      if (respFilter !== 'all' && c.currBsResponsable !== respFilter && c.prevBsResponsable !== respFilter) {
+      if (
+        selectedResps.length > 0 &&
+        !selectedResps.includes(c.currBsResponsable) &&
+        !selectedResps.includes(c.prevBsResponsable)
+      ) {
         return false;
       }
-      if (seqFilter === 'violations' && c.status === 'ok') return false;
-      if (seqFilter === 'missing_prev_pj' && c.status !== 'missing_prev_pj') return false;
-      if (seqFilter === 'late_prev_pj' && c.status !== 'late_prev_pj') return false;
-      if (seqFilter === 'ok' && c.status !== 'ok') return false;
+      if (selectedSeqStatuses.length > 0 && !selectedSeqStatuses.includes(c.status as SeqStatus)) {
+        return false;
+      }
       if (q) {
         const hay = `${c.beCode} ${c.prevBsCode} ${c.currBsCode} ${c.prevBsPepiniere} ${c.currBsPepiniere} ${c.prevBsResponsable} ${c.currBsResponsable} ${c.currBsDranefOwner}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
-  }, [data, dranefFilter, respFilter, seqFilter, search]);
+  }, [data, selectedDranefs, selectedResps, selectedSeqStatuses, search]);
+
+  const toggleSeqStatus = (status: SeqStatus) => {
+    setSelectedSeqStatuses((prev) =>
+      prev.includes(status) ? prev.filter((s) => s !== status) : [...prev, status]
+    );
+  };
 
   const hasFilters =
-    dranefFilter !== 'all' ||
-    respFilter !== 'all' ||
-    levelFilter !== 'all' ||
+    selectedDranefs.length > 0 ||
+    selectedResps.length > 0 ||
+    selectedLevels.length > 0 ||
+    selectedSeqStatuses.length > 0 ||
     onlyAnomalies ||
     search.trim() !== '';
 
   const resetFilters = () => {
-    setDranefFilter('all');
-    setRespFilter('all');
-    setLevelFilter('all');
+    setSelectedDranefs([]);
+    setSelectedResps([]);
+    setSelectedLevels([]);
     setOnlyAnomalies(false);
-    setSeqFilter('all');
+    setSelectedSeqStatuses([]);
     setSearch('');
   };
 
@@ -591,54 +619,31 @@ export const NurseryScoringModule: React.FC<NurseryScoringModuleProps> = ({ sync
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-          <div>
-            <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
-              DRANEF propriétaire
-            </label>
-            <select
-              value={dranefFilter}
-              onChange={(e) => setDranefFilter(e.target.value)}
-              className="w-full px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-hidden focus:border-slate-500"
-            >
-              <option value="all">Toutes ({dranefOptions.length})</option>
-              {dranefOptions.map((dr) => (
-                <option key={dr} value={dr}>{dr}</option>
-              ))}
-            </select>
-          </div>
+          <MultiSelectFilter
+            label="DRANEF propriétaire"
+            options={dranefOptions}
+            selected={selectedDranefs}
+            onChange={setSelectedDranefs}
+            allLabel="Toutes"
+            searchPlaceholder="Rechercher une DRANEF..."
+          />
 
-          <div>
-            <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
-              Responsable pépinière
-            </label>
-            <select
-              value={respFilter}
-              onChange={(e) => setRespFilter(e.target.value)}
-              className="w-full px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-hidden focus:border-slate-500"
-            >
-              <option value="all">Tous ({respOptions.length})</option>
-              {respOptions.map((r) => (
-                <option key={r} value={r}>{r}</option>
-              ))}
-            </select>
-          </div>
+          <MultiSelectFilter
+            label="Responsable pépinière"
+            options={respOptions}
+            selected={selectedResps}
+            onChange={setSelectedResps}
+            allLabel="Tous"
+            searchPlaceholder="Rechercher un responsable..."
+          />
 
-          <div>
-            <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
-              Niveau de scoring
-            </label>
-            <select
-              value={levelFilter}
-              onChange={(e) => setLevelFilter(e.target.value as LevelFilter)}
-              className="w-full px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-hidden focus:border-slate-500"
-            >
-              <option value="all">Tous les niveaux</option>
-              <option value="exemplaire">Exemplaire (≥ 85)</option>
-              <option value="satisfaisant">Satisfaisant (70–84)</option>
-              <option value="a_ameliorer">À améliorer (50–69)</option>
-              <option value="critique">Critique (&lt; 50)</option>
-            </select>
-          </div>
+          <MultiSelectFilter
+            label="Niveau de scoring"
+            options={LEVEL_OPTIONS}
+            selected={selectedLevels}
+            onChange={setSelectedLevels}
+            allLabel="Tous les niveaux"
+          />
 
           <div>
             <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
@@ -924,19 +929,43 @@ export const NurseryScoringModule: React.FC<NurseryScoringModuleProps> = ({ sync
               Audit chronologique : 2ᵉ BS (et suivants) du même BE ({filteredSequentialChecks.length} paires)
             </span>
             <div className="flex flex-wrap items-center gap-1.5">
-              {[
-                { id: 'all', label: 'Toutes' },
-                { id: 'violations', label: 'Violations' },
-                { id: 'missing_prev_pj', label: 'PJ préc. manquante' },
-                { id: 'late_prev_pj', label: 'PJ déposée après' },
-                { id: 'ok', label: 'Conformes' },
-              ].map((btn) => (
+              <button
+                type="button"
+                onClick={() => setSelectedSeqStatuses([])}
+                className={`px-2.5 py-1 rounded text-[11px] font-bold transition-colors whitespace-nowrap ${
+                  selectedSeqStatuses.length === 0 ? 'bg-rose-500 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                }`}
+              >
+                Toutes
+              </button>
+              <button
+                type="button"
+                onClick={() => setSelectedSeqStatuses(['missing_prev_pj', 'late_prev_pj'])}
+                className={`px-2.5 py-1 rounded text-[11px] font-bold transition-colors whitespace-nowrap ${
+                  selectedSeqStatuses.length === 2 &&
+                  selectedSeqStatuses.includes('missing_prev_pj') &&
+                  selectedSeqStatuses.includes('late_prev_pj')
+                    ? 'bg-rose-500 text-white'
+                    : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                }`}
+              >
+                Violations
+              </button>
+              {(
+                [
+                  { id: 'missing_prev_pj' as SeqStatus, label: 'PJ préc. manquante' },
+                  { id: 'late_prev_pj' as SeqStatus, label: 'PJ déposée après' },
+                  { id: 'ok' as SeqStatus, label: 'Conformes' },
+                ]
+              ).map((btn) => (
                 <button
                   key={btn.id}
                   type="button"
-                  onClick={() => setSeqFilter(btn.id as any)}
+                  onClick={() => toggleSeqStatus(btn.id)}
                   className={`px-2.5 py-1 rounded text-[11px] font-bold transition-colors whitespace-nowrap ${
-                    seqFilter === btn.id ? 'bg-rose-500 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                    selectedSeqStatuses.includes(btn.id)
+                      ? 'bg-rose-500 text-white'
+                      : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
                   }`}
                 >
                   {btn.label}

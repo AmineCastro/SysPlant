@@ -19,6 +19,7 @@ import {
   runPerequationOptimization,
   OptimizedPerimeterPlan,
 } from '../utils/perequationOptimizer';
+import { MultiSelectFilter, MultiSelectOption } from './MultiSelectFilter';
 
 interface UnsatisfiedOptimizationViewProps {
   lines: PerequationLigne[];
@@ -30,7 +31,11 @@ interface UnsatisfiedOptimizationViewProps {
 }
 
 type SubView = 'plans' | 'lots' | 'dranefs';
-type CoverageFilter = 'all' | 'full' | 'partial' | 'none';
+
+const ETAT_OPTIONS: MultiSelectOption[] = [
+  { value: 'insatisfait', label: 'Insatisfait uniquement' },
+  { value: 'partiel', label: 'Satisfait partiellement' },
+];
 
 function fmt(n: number | null | undefined): string {
   return (Number(n) || 0).toLocaleString('fr-FR');
@@ -47,10 +52,10 @@ export const UnsatisfiedOptimizationView: React.FC<UnsatisfiedOptimizationViewPr
   const [scope, setScope] = useState<OptimizationScope>('inter_dranef');
   const [strategy, setStrategy] = useState<OptimizationStrategy>('nearest');
   const [subView, setSubView] = useState<SubView>('plans');
-  const [coverageFilter, setCoverageFilter] = useState<CoverageFilter>('all');
-  const [etatFilter, setEtatFilter] = useState<'all' | 'insatisfait' | 'partiel'>('all');
-  const [dranefFilter, setDranefFilter] = useState<string>('all');
-  const [essenceFilter, setEssenceFilter] = useState<string>('all');
+  const [selectedCoverages, setSelectedCoverages] = useState<string[]>([]);
+  const [selectedEtats, setSelectedEtats] = useState<string[]>([]);
+  const [selectedDranefs, setSelectedDranefs] = useState<string[]>([]);
+  const [selectedEssences, setSelectedEssences] = useState<string[]>([]);
   const [search, setSearch] = useState<string>('');
   const [lotOnlyUsed, setLotOnlyUsed] = useState<boolean>(false);
 
@@ -59,22 +64,39 @@ export const UnsatisfiedOptimizationView: React.FC<UnsatisfiedOptimizationViewPr
     [lines, stockLots, pepinieresGeo, scope, strategy]
   );
 
-  const dranefOptions = useMemo(
-    () => Array.from(new Set(result.plans.map((p) => p.line.dranef))).sort(),
+  const dranefOptions = useMemo<MultiSelectOption[]>(
+    () =>
+      Array.from(new Set(result.plans.map((p) => p.line.dranef)))
+        .sort()
+        .map((v) => ({ value: v, label: v })),
     [result.plans]
   );
-  const essenceOptions = useMemo(
-    () => Array.from(new Set(result.plans.map((p) => p.line.essence))).sort(),
+  const essenceOptions = useMemo<MultiSelectOption[]>(
+    () =>
+      Array.from(new Set(result.plans.map((p) => p.line.essence)))
+        .sort()
+        .map((v) => ({ value: v, label: v, italic: true })),
     [result.plans]
+  );
+  const coverageOptions = useMemo<MultiSelectOption[]>(
+    () => [
+      { value: 'full', label: `Couvert 100% (${result.totals.nbFull})` },
+      { value: 'partial', label: `Couverture partielle (${result.totals.nbPartial})` },
+      { value: 'none', label: `Sans stock dispo (${result.totals.nbNone})` },
+    ],
+    [result.totals]
   );
 
   const filteredPlans = useMemo(() => {
     return result.plans.filter((p) => {
-      if (coverageFilter !== 'all' && p.status !== coverageFilter) return false;
-      if (etatFilter === 'insatisfait' && !/insatisfait/i.test(p.line.etat || '')) return false;
-      if (etatFilter === 'partiel' && !/partiel/i.test(p.line.etat || '')) return false;
-      if (dranefFilter !== 'all' && p.line.dranef !== dranefFilter) return false;
-      if (essenceFilter !== 'all' && p.line.essence !== essenceFilter) return false;
+      if (selectedCoverages.length > 0 && !selectedCoverages.includes(p.status)) return false;
+      if (selectedEtats.length > 0) {
+        const isPart = /partiel/i.test(p.line.etat || '');
+        const etatKey = isPart ? 'partiel' : 'insatisfait';
+        if (!selectedEtats.includes(etatKey)) return false;
+      }
+      if (selectedDranefs.length > 0 && !selectedDranefs.includes(p.line.dranef)) return false;
+      if (selectedEssences.length > 0 && !selectedEssences.includes(p.line.essence)) return false;
       if (search.trim()) {
         const q = search.toLowerCase();
         const hitStep = p.steps.some(
@@ -95,7 +117,7 @@ export const UnsatisfiedOptimizationView: React.FC<UnsatisfiedOptimizationViewPr
       }
       return true;
     });
-  }, [result.plans, coverageFilter, etatFilter, dranefFilter, essenceFilter, search]);
+  }, [result.plans, selectedCoverages, selectedEtats, selectedDranefs, selectedEssences, search]);
 
   const filteredTotals = useMemo(() => {
     const deficit = filteredPlans.reduce((s, p) => s + p.deficit, 0);
@@ -112,7 +134,7 @@ export const UnsatisfiedOptimizationView: React.FC<UnsatisfiedOptimizationViewPr
   const filteredLotUsages = useMemo(() => {
     return result.lotUsages.filter((u) => {
       if (lotOnlyUsed && u.qtyProposed <= 0) return false;
-      if (essenceFilter !== 'all' && u.lot.essence !== essenceFilter) return false;
+      if (selectedEssences.length > 0 && !selectedEssences.includes(u.lot.essence)) return false;
       if (search.trim()) {
         const q = search.toLowerCase();
         return (
@@ -125,7 +147,7 @@ export const UnsatisfiedOptimizationView: React.FC<UnsatisfiedOptimizationViewPr
       }
       return true;
     });
-  }, [result.lotUsages, lotOnlyUsed, essenceFilter, search]);
+  }, [result.lotUsages, lotOnlyUsed, selectedEssences, search]);
 
   const handleExportExcel = () => {
     const wb = XLSX.utils.book_new();
@@ -445,54 +467,41 @@ export const UnsatisfiedOptimizationView: React.FC<UnsatisfiedOptimizationViewPr
 
           {subView === 'plans' && (
             <>
-              <select
-                value={dranefFilter}
-                onChange={(e) => setDranefFilter(e.target.value)}
-                className="py-1.5 px-2.5 text-xs bg-white border border-slate-200 rounded-lg text-slate-800"
-              >
-                <option value="all">DRANEF demandeur : Toutes</option>
-                {dranefOptions.map((d) => (
-                  <option key={d} value={d}>
-                    {d}
-                  </option>
-                ))}
-              </select>
+              <MultiSelectFilter
+                options={dranefOptions}
+                selected={selectedDranefs}
+                onChange={setSelectedDranefs}
+                allLabel="DRANEF demandeur : Toutes"
+                searchPlaceholder="Rechercher une DRANEF..."
+                className="min-w-[195px]"
+              />
 
-              <select
-                value={etatFilter}
-                onChange={(e) => setEtatFilter(e.target.value as any)}
-                className="py-1.5 px-2.5 text-xs bg-white border border-slate-200 rounded-lg text-slate-800"
-              >
-                <option value="all">État initial : Tous</option>
-                <option value="insatisfait">Insatisfait uniquement</option>
-                <option value="partiel">Satisfait partiellement</option>
-              </select>
+              <MultiSelectFilter
+                options={ETAT_OPTIONS}
+                selected={selectedEtats}
+                onChange={setSelectedEtats}
+                allLabel="État initial : Tous"
+                className="min-w-[165px]"
+              />
 
-              <select
-                value={coverageFilter}
-                onChange={(e) => setCoverageFilter(e.target.value as CoverageFilter)}
-                className="py-1.5 px-2.5 text-xs bg-white border border-slate-200 rounded-lg text-slate-800"
-              >
-                <option value="all">Optimisation : Tous</option>
-                <option value="full">Couvert 100% ({result.totals.nbFull})</option>
-                <option value="partial">Couverture partielle ({result.totals.nbPartial})</option>
-                <option value="none">Sans stock dispo ({result.totals.nbNone})</option>
-              </select>
+              <MultiSelectFilter
+                options={coverageOptions}
+                selected={selectedCoverages}
+                onChange={setSelectedCoverages}
+                allLabel="Optimisation : Tous"
+                className="min-w-[175px]"
+              />
             </>
           )}
 
-          <select
-            value={essenceFilter}
-            onChange={(e) => setEssenceFilter(e.target.value)}
-            className="py-1.5 px-2.5 text-xs bg-white border border-slate-200 rounded-lg text-slate-800 max-w-[200px]"
-          >
-            <option value="all">Essence : Toutes</option>
-            {essenceOptions.map((es) => (
-              <option key={es} value={es}>
-                {es}
-              </option>
-            ))}
-          </select>
+          <MultiSelectFilter
+            options={essenceOptions}
+            selected={selectedEssences}
+            onChange={setSelectedEssences}
+            allLabel="Essence : Toutes"
+            searchPlaceholder="Rechercher une essence..."
+            className="min-w-[180px]"
+          />
 
           {subView === 'lots' && (
             <button
@@ -693,7 +702,7 @@ export const UnsatisfiedOptimizationView: React.FC<UnsatisfiedOptimizationViewPr
                   <tr
                     key={r.dranef}
                     onClick={() => {
-                      setDranefFilter(r.dranef);
+                      setSelectedDranefs([r.dranef]);
                       setSubView('plans');
                     }}
                     className={`cursor-pointer hover:bg-rose-50/40 ${

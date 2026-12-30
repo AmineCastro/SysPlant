@@ -16,6 +16,7 @@ import { UnsatisfiedOptimizationView } from './UnsatisfiedOptimizationView';
 import { PerequationMapView } from './PerequationMapView';
 import { StockLotRow, StockPerequationApiResponse } from '../types/stockPerequation';
 import { isUnsatisfiedLine } from '../utils/perequationOptimizer';
+import { MultiSelectFilter, MultiSelectOption } from './MultiSelectFilter';
 import * as XLSX from 'xlsx';
 import {
   Scale,
@@ -57,12 +58,12 @@ export const PerequationModule: React.FC<PerequationModuleProps> = ({ onBackToDa
   const [error, setError] = useState<string | null>(null);
 
   // Filters state: default to official active campaign 2026 to prevent duplicate campaign mixing
-  const [selectedCampagne, setSelectedCampagne] = useState<string>('2026');
-  const [selectedDranef, setSelectedDranef] = useState<string>('all');
-  const [selectedDpanef, setSelectedDpanef] = useState<string>('all');
+  const [selectedCampagnes, setSelectedCampagnes] = useState<string[]>(['2026']);
+  const [selectedDranefs, setSelectedDranefs] = useState<string[]>([]);
+  const [selectedDpanefs, setSelectedDpanefs] = useState<string[]>([]);
   const [selectedType, setSelectedType] = useState<string>('all');
-  const [selectedStatut, setSelectedStatut] = useState<string>('all');
-  const [selectedEssence, setSelectedEssence] = useState<string>('all');
+  const [selectedStatuts, setSelectedStatuts] = useState<string[]>([]);
+  const [selectedEssences, setSelectedEssences] = useState<string[]>([]);
   const [searchQuery, setSearchQuery] = useState<string>('');
 
   // Primary view mode: default is 'details' (The 19-column national table)
@@ -143,33 +144,33 @@ export const PerequationModule: React.FC<PerequationModuleProps> = ({ onBackToDa
   // Distinct lists for filter dropdowns
   const availableDranefs = useMemo(() => {
     if (!data?.lines) return [];
-    const source = selectedCampagne === 'all'
+    const source = selectedCampagnes.length === 0
       ? data.lines
-      : data.lines.filter((l) => l.campagne === selectedCampagne);
+      : data.lines.filter((l) => selectedCampagnes.includes(l.campagne));
     const set = new Set(source.map((l) => l.dranef).filter(Boolean));
     return Array.from(set).sort();
-  }, [data, selectedCampagne]);
+  }, [data, selectedCampagnes]);
 
   const availableDpanefs = useMemo(() => {
     if (!data?.lines) return [];
-    let source = selectedCampagne === 'all'
+    let source = selectedCampagnes.length === 0
       ? data.lines
-      : data.lines.filter((l) => l.campagne === selectedCampagne);
-    if (selectedDranef !== 'all') {
-      source = source.filter((l) => l.dranef === selectedDranef);
+      : data.lines.filter((l) => selectedCampagnes.includes(l.campagne));
+    if (selectedDranefs.length > 0) {
+      source = source.filter((l) => selectedDranefs.includes(l.dranef));
     }
     const set = new Set(source.map((l) => l.dpanef).filter((d) => d && d !== '-'));
     return Array.from(set).sort();
-  }, [data, selectedCampagne, selectedDranef]);
+  }, [data, selectedCampagnes, selectedDranefs]);
 
   const availableEssences = useMemo(() => {
     if (!data?.lines) return [];
-    const source = selectedCampagne === 'all'
+    const source = selectedCampagnes.length === 0
       ? data.lines
-      : data.lines.filter((l) => l.campagne === selectedCampagne);
+      : data.lines.filter((l) => selectedCampagnes.includes(l.campagne));
     const set = new Set(source.map((l) => l.essence).filter(Boolean));
     return Array.from(set).sort();
-  }, [data, selectedCampagne]);
+  }, [data, selectedCampagnes]);
 
   const availableCampagnes = useMemo(() => {
     if (!data?.lines) return [];
@@ -177,12 +178,42 @@ export const PerequationModule: React.FC<PerequationModuleProps> = ({ onBackToDa
     return Array.from(set).sort((a, b) => b.localeCompare(a));
   }, [data]);
 
-  // Count by Type for quick chips (respecting selectedCampagne)
+  const dranefMultiOptions = useMemo<MultiSelectOption[]>(
+    () => availableDranefs.map((d) => ({ value: d, label: d })),
+    [availableDranefs]
+  );
+  const dpanefMultiOptions = useMemo<MultiSelectOption[]>(
+    () => availableDpanefs.map((d) => ({ value: d, label: d })),
+    [availableDpanefs]
+  );
+  const campagneMultiOptions = useMemo<MultiSelectOption[]>(
+    () => {
+      const vals = Array.from(new Set([...availableCampagnes, '2026', '2025'])).sort((a, b) =>
+        b.localeCompare(a)
+      );
+      return vals.map((c) => ({
+        value: c,
+        label: c === '2026' ? 'Campagne 2026 (Officielle)' : c === '2025' ? 'Campagne 2025 (Antérieure)' : `Campagne ${c}`,
+      }));
+    },
+    [availableCampagnes]
+  );
+  const essenceMultiOptions = useMemo<MultiSelectOption[]>(
+    () => availableEssences.map((es) => ({ value: es, label: es, italic: true })),
+    [availableEssences]
+  );
+  const statutMultiOptions: MultiSelectOption[] = [
+    { value: 'Satisfait', label: 'Satisfait (100% alloué)' },
+    { value: 'Partiellement satisfait', label: 'Partiellement satisfait (> 0)' },
+    { value: 'Insatisfait', label: 'Insatisfait (0 alloué)' },
+  ];
+
+  // Count by Type for quick chips (respecting selectedCampagnes)
   const typeCounts = useMemo(() => {
     if (!data?.lines) return { all: 0, nouvelle: 0, regarni2: 0, ajourne: 0, regarni: 0 };
-    const source = selectedCampagne === 'all'
+    const source = selectedCampagnes.length === 0
       ? data.lines
-      : data.lines.filter((l) => l.campagne === selectedCampagne);
+      : data.lines.filter((l) => selectedCampagnes.includes(l.campagne));
     const counts = { all: source.length, nouvelle: 0, regarni2: 0, ajourne: 0, regarni: 0 };
     source.forEach((l) => {
       const t = (l.type || '').toLowerCase();
@@ -197,17 +228,17 @@ export const PerequationModule: React.FC<PerequationModuleProps> = ({ onBackToDa
       }
     });
     return counts;
-  }, [data, selectedCampagne]);
+  }, [data, selectedCampagnes]);
 
   // Filtered lines
   const filteredLines = useMemo(() => {
     if (!data?.lines) return [];
     return data.lines.filter((l) => {
-      if (selectedCampagne !== 'all' && l.campagne !== selectedCampagne) return false;
-      if (selectedDranef !== 'all' && l.dranef !== selectedDranef) return false;
-      if (selectedDpanef !== 'all' && l.dpanef !== selectedDpanef) return false;
-      if (selectedStatut !== 'all' && l.etat !== selectedStatut) return false;
-      if (selectedEssence !== 'all' && l.essence !== selectedEssence) return false;
+      if (selectedCampagnes.length > 0 && !selectedCampagnes.includes(l.campagne)) return false;
+      if (selectedDranefs.length > 0 && !selectedDranefs.includes(l.dranef)) return false;
+      if (selectedDpanefs.length > 0 && !selectedDpanefs.includes(l.dpanef)) return false;
+      if (selectedStatuts.length > 0 && !selectedStatuts.includes(l.etat)) return false;
+      if (selectedEssences.length > 0 && !selectedEssences.includes(l.essence)) return false;
 
       // Strict exclusion of any contractor-supplied lines ("à la charge de l'entreprise")
       if ((l.fournisseur || 'ANEF').toLowerCase().includes('entreprise')) return false;
@@ -241,7 +272,7 @@ export const PerequationModule: React.FC<PerequationModuleProps> = ({ onBackToDa
       }
       return true;
     });
-  }, [data, selectedCampagne, selectedDranef, selectedDpanef, selectedType, selectedStatut, selectedEssence, searchQuery]);
+  }, [data, selectedCampagnes, selectedDranefs, selectedDpanefs, selectedType, selectedStatuts, selectedEssences, searchQuery]);
 
   // Sorted lines
   const sortedLines = useMemo(() => {
@@ -264,7 +295,7 @@ export const PerequationModule: React.FC<PerequationModuleProps> = ({ onBackToDa
   // Reset pagination when filter changes
   useEffect(() => {
     setCurrentPage(1);
-  }, [selectedCampagne, selectedDranef, selectedDpanef, selectedType, selectedStatut, selectedEssence, searchQuery]);
+  }, [selectedCampagnes, selectedDranefs, selectedDpanefs, selectedType, selectedStatuts, selectedEssences, searchQuery]);
 
   // Paginated lines for detailed view
   const paginatedLines = useMemo(() => {
@@ -416,13 +447,13 @@ export const PerequationModule: React.FC<PerequationModuleProps> = ({ onBackToDa
     });
 
     // 2. Aggregate notified stock from 2026 Supply Markets (matching DRANEF/Essence/Search filters)
-    if (selectedCampagne !== '2025') {
+    if (selectedCampagnes.length === 0 || selectedCampagnes.includes('2026')) {
       SUPPLY_MARKETS_2026.forEach((s) => {
         const cDranef = canonicalDranefName(s.dranef);
         const eKey = normalizeEssenceKey(s.essence);
 
-        if (selectedDranef !== 'all' && canonicalDranefName(selectedDranef) !== cDranef) return;
-        if (selectedEssence !== 'all' && normalizeEssenceKey(selectedEssence) !== eKey) return;
+        if (selectedDranefs.length > 0 && !selectedDranefs.some((d) => canonicalDranefName(d) === cDranef)) return;
+        if (selectedEssences.length > 0 && !selectedEssences.some((es) => normalizeEssenceKey(es) === eKey)) return;
 
         const key = `${cDranef}|||${eKey}`;
         if (!map.has(key)) {
@@ -583,7 +614,7 @@ export const PerequationModule: React.FC<PerequationModuleProps> = ({ onBackToDa
       countSurplus,
       countNoMarket,
     };
-  }, [filteredLines, selectedCampagne, selectedDranef, selectedEssence, searchQuery, confrontationFilter]);
+  }, [filteredLines, selectedCampagnes, selectedDranefs, selectedEssences, searchQuery, confrontationFilter]);
 
   // Counts for Optimisation & Map tabs
   const unsatisfiedCount = useMemo(
@@ -1090,74 +1121,54 @@ export const PerequationModule: React.FC<PerequationModuleProps> = ({ onBackToDa
           </span>
 
           {/* DRANEF Filter */}
-          <select
-            value={selectedDranef}
-            onChange={(e) => {
-              setSelectedDranef(e.target.value);
-              setSelectedDpanef('all');
-            }}
-            className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:bg-white focus:border-rose-400 max-w-xs"
-          >
-            <option value="all">DRANEF : Toutes ({availableDranefs.length} directions)</option>
-            {availableDranefs.map((d) => (
-              <option key={d} value={d}>
-                {d}
-              </option>
-            ))}
-          </select>
+          <MultiSelectFilter
+            options={dranefMultiOptions}
+            selected={selectedDranefs}
+            onChange={setSelectedDranefs}
+            allLabel="DRANEF : Toutes"
+            searchPlaceholder="Rechercher une DRANEF..."
+            className="min-w-[180px]"
+          />
 
           {/* DPANEF Filter */}
           {availableDpanefs.length > 0 && (
-            <select
-              value={selectedDpanef}
-              onChange={(e) => setSelectedDpanef(e.target.value)}
-              className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:bg-white focus:border-rose-400 max-w-xs"
-            >
-              <option value="all">DPANEF : Toutes ({availableDpanefs.length})</option>
-              {availableDpanefs.map((dp) => (
-                <option key={dp} value={dp}>
-                  {dp}
-                </option>
-              ))}
-            </select>
+            <MultiSelectFilter
+              options={dpanefMultiOptions}
+              selected={selectedDpanefs}
+              onChange={setSelectedDpanefs}
+              allLabel="DPANEF : Toutes"
+              searchPlaceholder="Rechercher une DPANEF..."
+              className="min-w-[180px]"
+            />
           )}
 
           {/* Campagne */}
-          <select
-            value={selectedCampagne}
-            onChange={(e) => setSelectedCampagne(e.target.value)}
-            className="px-2.5 py-1.5 bg-rose-50 border border-rose-300 font-bold text-rose-900 rounded-lg text-xs focus:bg-white focus:border-rose-400"
-          >
-            <option value="2026">Campagne 2026 (Officielle en cours)</option>
-            <option value="2025">Campagne 2025 (Antérieure)</option>
-            <option value="all">Toutes les campagnes</option>
-          </select>
+          <MultiSelectFilter
+            options={campagneMultiOptions}
+            selected={selectedCampagnes}
+            onChange={setSelectedCampagnes}
+            allLabel="Campagnes : Toutes"
+            className="min-w-[190px]"
+          />
 
           {/* Statut */}
-          <select
-            value={selectedStatut}
-            onChange={(e) => setSelectedStatut(e.target.value)}
-            className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:bg-white focus:border-rose-400"
-          >
-            <option value="all">État : Tous</option>
-            <option value="Satisfait">Satisfait (100% alloué)</option>
-            <option value="Partiellement satisfait">Partiellement satisfait (&gt; 0)</option>
-            <option value="Insatisfait">Insatisfait (0 alloué)</option>
-          </select>
+          <MultiSelectFilter
+            options={statutMultiOptions}
+            selected={selectedStatuts}
+            onChange={setSelectedStatuts}
+            allLabel="État : Tous"
+            className="min-w-[165px]"
+          />
 
           {/* Essence */}
-          <select
-            value={selectedEssence}
-            onChange={(e) => setSelectedEssence(e.target.value)}
-            className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:bg-white focus:border-rose-400 max-w-xs"
-          >
-            <option value="all">Essence : Toutes ({availableEssences.length})</option>
-            {availableEssences.map((es) => (
-              <option key={es} value={es}>
-                {es}
-              </option>
-            ))}
-          </select>
+          <MultiSelectFilter
+            options={essenceMultiOptions}
+            selected={selectedEssences}
+            onChange={setSelectedEssences}
+            allLabel="Essence : Toutes"
+            searchPlaceholder="Rechercher une essence..."
+            className="min-w-[185px]"
+          />
 
           {/* Page size selector */}
           {viewMode === 'details' && (
@@ -1180,21 +1191,21 @@ export const PerequationModule: React.FC<PerequationModuleProps> = ({ onBackToDa
             </div>
           )}
 
-          {(selectedCampagne !== 'all' ||
-            selectedDranef !== 'all' ||
-            selectedDpanef !== 'all' ||
+          {(selectedCampagnes.length > 0 ||
+            selectedDranefs.length > 0 ||
+            selectedDpanefs.length > 0 ||
             selectedType !== 'all' ||
-            selectedStatut !== 'all' ||
-            selectedEssence !== 'all' ||
+            selectedStatuts.length > 0 ||
+            selectedEssences.length > 0 ||
             searchQuery) && (
             <button
               onClick={() => {
-                setSelectedCampagne('all');
-                setSelectedDranef('all');
-                setSelectedDpanef('all');
+                setSelectedCampagnes([]);
+                setSelectedDranefs([]);
+                setSelectedDpanefs([]);
                 setSelectedType('all');
-                setSelectedStatut('all');
-                setSelectedEssence('all');
+                setSelectedStatuts([]);
+                setSelectedEssences([]);
                 setSearchQuery('');
               }}
               className="text-xs font-bold text-rose-700 hover:text-rose-800 underline decoration-rose-300 ml-2"
@@ -1842,7 +1853,7 @@ export const PerequationModule: React.FC<PerequationModuleProps> = ({ onBackToDa
                     <td className="py-2.5 px-3 text-center">
                       <button
                         onClick={() => {
-                          setSelectedDranef(item.dranef);
+                          setSelectedDranefs([item.dranef]);
                           setViewMode('details');
                         }}
                         className="text-xs font-bold text-rose-700 hover:text-rose-900 px-2 py-1 rounded hover:bg-rose-50 transition-colors"
@@ -1952,7 +1963,7 @@ export const PerequationModule: React.FC<PerequationModuleProps> = ({ onBackToDa
                     <td className="py-2.5 px-3 text-center">
                       <button
                         onClick={() => {
-                          setSelectedEssence(item.essence);
+                          setSelectedEssences([item.essence]);
                           setViewMode('details');
                         }}
                         className="text-xs font-bold text-rose-700 hover:text-rose-900 px-2 py-1 rounded hover:bg-rose-50 transition-colors"
@@ -1981,7 +1992,7 @@ export const PerequationModule: React.FC<PerequationModuleProps> = ({ onBackToDa
                 {confrontationData.totalBesoin.toLocaleString('fr-FR')}
               </div>
               <span className="text-[10px] text-slate-500">
-                Demande travaux ANEF ({selectedCampagne})
+                Demande travaux ANEF ({selectedCampagnes.length > 0 ? selectedCampagnes.join(', ') : 'Toutes'})
               </span>
             </div>
 
@@ -2079,7 +2090,11 @@ export const PerequationModule: React.FC<PerequationModuleProps> = ({ onBackToDa
                   {confrontationData.dranefSummary.map((d) => (
                     <tr
                       key={d.dranef}
-                      onClick={() => setSelectedDranef(selectedDranef === d.dranef ? 'all' : d.dranef)}
+                      onClick={() =>
+                        setSelectedDranefs((prev) =>
+                          prev.includes(d.dranef) ? prev.filter((x) => x !== d.dranef) : [...prev, d.dranef]
+                        )
+                      }
                       className="hover:bg-rose-50/40 cursor-pointer transition-colors"
                     >
                       <td className="py-2 px-4 font-bold text-slate-900">{d.dranef}</td>

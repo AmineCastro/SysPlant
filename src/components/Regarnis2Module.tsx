@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Regarni2Ligne, Regarni2ApiResponse } from '../types/regarni2';
+import { MultiSelectFilter, MultiSelectOption } from './MultiSelectFilter';
 import * as XLSX from 'xlsx';
 import {
   Sprout,
@@ -44,21 +45,21 @@ export const Regarnis2Module: React.FC<Regarnis2ModuleProps> = ({
   const [pageSize, setPageSize] = useState<number>(100);
   const [selectedRow, setSelectedRow] = useState<Regarni2Ligne | null>(null);
 
-  // Full filter suite (explicitly highlighting CP de la fiche d'origine)
-  const [selectedCpOrigine, setSelectedCpOrigine] = useState<string>('all');
-  const [selectedCpRegarni, setSelectedCpRegarni] = useState<string>('all');
-  const [selectedDranef, setSelectedDranef] = useState<string>('all');
-  const [selectedDpanef, setSelectedDpanef] = useState<string>('all');
-  const [selectedFournisseur, setSelectedFournisseur] = useState<string>('all');
-  const [selectedEtatFiche, setSelectedEtatFiche] = useState<string>('all');
+  // Full multi-select filter suite (explicitly highlighting CP de la fiche d'origine)
+  const [selectedCpOrigine, setSelectedCpOrigine] = useState<string[]>([]);
+  const [selectedCpRegarni, setSelectedCpRegarni] = useState<string[]>([]);
+  const [selectedDranef, setSelectedDranef] = useState<string[]>([]);
+  const [selectedDpanef, setSelectedDpanef] = useState<string[]>([]);
+  const [selectedFournisseur, setSelectedFournisseur] = useState<string[]>([]);
+  const [selectedEtatFiche, setSelectedEtatFiche] = useState<string[]>([]);
   const [excludeCancelled, setExcludeCancelled] = useState<boolean>(false);
-  const [selectedEssence, setSelectedEssence] = useState<string>('all');
-  const [selectedGroupeEssence, setSelectedGroupeEssence] = useState<string>('all');
-  const [selectedPepiniere, setSelectedPepiniere] = useState<string>('all');
-  const [selectedNature, setSelectedNature] = useState<string>('all');
-  const [selectedAvancement, setSelectedAvancement] = useState<string>('all');
-  const [selectedReussite, setSelectedReussite] = useState<string>('all');
-  const [selectedPerequation, setSelectedPerequation] = useState<string>('all');
+  const [selectedEssence, setSelectedEssence] = useState<string[]>([]);
+  const [selectedGroupeEssence, setSelectedGroupeEssence] = useState<string[]>([]);
+  const [selectedPepiniere, setSelectedPepiniere] = useState<string[]>([]);
+  const [selectedNature, setSelectedNature] = useState<string[]>([]);
+  const [selectedAvancement, setSelectedAvancement] = useState<string[]>([]);
+  const [selectedReussite, setSelectedReussite] = useState<string[]>([]);
+  const [selectedPerequation, setSelectedPerequation] = useState<string[]>([]);
   const [includeEmptyDrafts, setIncludeEmptyDrafts] = useState<boolean>(true);
   const [searchQuery, setSearchQuery] = useState<string>('');
 
@@ -122,7 +123,7 @@ export const Regarnis2Module: React.FC<Regarnis2ModuleProps> = ({
       cpOrigineCounts.set(l.cpOrigine, (cpOrigineCounts.get(l.cpOrigine) || 0) + 1);
       if (l.cpRegarni) cpRegarniSet.add(l.cpRegarni);
       if (l.dranef) dranefSet.add(l.dranef);
-      if (selectedDranef === 'all' || l.dranef === selectedDranef) {
+      if (selectedDranef.length === 0 || selectedDranef.includes(l.dranef)) {
         if (l.dpanef && l.dpanef !== '-') dpanefSet.add(l.dpanef);
       }
       if (l.etatFiche) etatSet.add(l.etatFiche);
@@ -155,43 +156,42 @@ export const Regarnis2Module: React.FC<Regarnis2ModuleProps> = ({
   const filteredLines = useMemo(() => {
     return rawLines.filter((l) => {
       if (!includeEmptyDrafts && !l.hasDetailLine) return false;
-      if (selectedCpOrigine !== 'all' && l.cpOrigine !== selectedCpOrigine) return false;
-      if (selectedCpRegarni !== 'all' && l.cpRegarni !== selectedCpRegarni) return false;
-      if (selectedDranef !== 'all' && l.dranef !== selectedDranef) return false;
-      if (selectedDpanef !== 'all' && l.dpanef !== selectedDpanef) return false;
-      if (selectedFournisseur !== 'all' && l.fournisseur !== selectedFournisseur) return false;
-      if (selectedEtatFiche !== 'all' && l.etatFiche !== selectedEtatFiche) return false;
+      if (selectedCpOrigine.length > 0 && !selectedCpOrigine.includes(l.cpOrigine)) return false;
+      if (selectedCpRegarni.length > 0 && !selectedCpRegarni.includes(l.cpRegarni)) return false;
+      if (selectedDranef.length > 0 && !selectedDranef.includes(l.dranef)) return false;
+      if (selectedDpanef.length > 0 && !selectedDpanef.includes(l.dpanef)) return false;
+      if (selectedFournisseur.length > 0 && !selectedFournisseur.includes(l.fournisseur)) return false;
+      if (selectedEtatFiche.length > 0 && !selectedEtatFiche.includes(l.etatFiche)) return false;
       if (
         excludeCancelled &&
         (l.isCancelledDpDr || l.etatFiche.toLowerCase().includes('rejet'))
       ) {
         return false;
       }
-      if (selectedEssence !== 'all' && l.essence !== selectedEssence) return false;
-      if (selectedGroupeEssence !== 'all' && l.groupeDessence !== selectedGroupeEssence) return false;
-      if (selectedPepiniere !== 'all' && l.pepiniere !== selectedPepiniere) return false;
-      if (selectedNature !== 'all' && l.natureJuridique !== selectedNature) return false;
-      if (selectedAvancement !== 'all' && l.etatAvancement !== selectedAvancement) return false;
+      if (selectedEssence.length > 0 && !selectedEssence.includes(l.essence)) return false;
+      if (selectedGroupeEssence.length > 0 && !selectedGroupeEssence.includes(l.groupeDessence)) return false;
+      if (selectedPepiniere.length > 0 && !selectedPepiniere.includes(l.pepiniere)) return false;
+      if (selectedNature.length > 0 && !selectedNature.includes(l.natureJuridique)) return false;
+      if (selectedAvancement.length > 0 && !selectedAvancement.includes(l.etatAvancement)) return false;
 
-      if (selectedPerequation === 'yes' && !l.dansPerequation) return false;
-      if (selectedPerequation === 'no' && l.dansPerequation) return false;
+      if (selectedPerequation.length > 0) {
+        const key = l.dansPerequation ? 'yes' : 'no';
+        if (!selectedPerequation.includes(key)) return false;
+      }
 
-      if (selectedReussite !== 'all') {
-        if (selectedReussite === 'none' && l.tauxReussite !== null) return false;
-        if (selectedReussite === 'lt25' && (l.tauxReussite === null || l.tauxReussite >= 25)) return false;
-        if (
-          selectedReussite === '25_50' &&
-          (l.tauxReussite === null || l.tauxReussite < 25 || l.tauxReussite >= 50)
-        ) {
-          return false;
-        }
-        if (
-          selectedReussite === '50_75' &&
-          (l.tauxReussite === null || l.tauxReussite < 50 || l.tauxReussite >= 75)
-        ) {
-          return false;
-        }
-        if (selectedReussite === 'gte75' && (l.tauxReussite === null || l.tauxReussite < 75)) return false;
+      if (selectedReussite.length > 0) {
+        const r = l.tauxReussite;
+        const bucket =
+          r === null
+            ? 'none'
+            : r < 25
+            ? 'lt25'
+            : r < 50
+            ? '25_50'
+            : r < 75
+            ? '50_75'
+            : 'gte75';
+        if (!selectedReussite.includes(bucket)) return false;
       }
 
       if (searchQuery.trim()) {
@@ -472,20 +472,20 @@ export const Regarnis2Module: React.FC<Regarnis2ModuleProps> = ({
 
   const activeFiltersCount = useMemo(() => {
     let count = 0;
-    if (selectedCpOrigine !== 'all') count++;
-    if (selectedCpRegarni !== 'all') count++;
-    if (selectedDranef !== 'all') count++;
-    if (selectedDpanef !== 'all') count++;
-    if (selectedFournisseur !== 'all') count++;
-    if (selectedEtatFiche !== 'all') count++;
+    if (selectedCpOrigine.length > 0) count++;
+    if (selectedCpRegarni.length > 0) count++;
+    if (selectedDranef.length > 0) count++;
+    if (selectedDpanef.length > 0) count++;
+    if (selectedFournisseur.length > 0) count++;
+    if (selectedEtatFiche.length > 0) count++;
     if (excludeCancelled) count++;
-    if (selectedEssence !== 'all') count++;
-    if (selectedGroupeEssence !== 'all') count++;
-    if (selectedPepiniere !== 'all') count++;
-    if (selectedNature !== 'all') count++;
-    if (selectedAvancement !== 'all') count++;
-    if (selectedReussite !== 'all') count++;
-    if (selectedPerequation !== 'all') count++;
+    if (selectedEssence.length > 0) count++;
+    if (selectedGroupeEssence.length > 0) count++;
+    if (selectedPepiniere.length > 0) count++;
+    if (selectedNature.length > 0) count++;
+    if (selectedAvancement.length > 0) count++;
+    if (selectedReussite.length > 0) count++;
+    if (selectedPerequation.length > 0) count++;
     if (!includeEmptyDrafts) count++;
     if (searchQuery.trim()) count++;
     return count;
@@ -509,20 +509,20 @@ export const Regarnis2Module: React.FC<Regarnis2ModuleProps> = ({
   ]);
 
   const resetAllFilters = () => {
-    setSelectedCpOrigine('all');
-    setSelectedCpRegarni('all');
-    setSelectedDranef('all');
-    setSelectedDpanef('all');
-    setSelectedFournisseur('all');
-    setSelectedEtatFiche('all');
+    setSelectedCpOrigine([]);
+    setSelectedCpRegarni([]);
+    setSelectedDranef([]);
+    setSelectedDpanef([]);
+    setSelectedFournisseur([]);
+    setSelectedEtatFiche([]);
     setExcludeCancelled(false);
-    setSelectedEssence('all');
-    setSelectedGroupeEssence('all');
-    setSelectedPepiniere('all');
-    setSelectedNature('all');
-    setSelectedAvancement('all');
-    setSelectedReussite('all');
-    setSelectedPerequation('all');
+    setSelectedEssence([]);
+    setSelectedGroupeEssence([]);
+    setSelectedPepiniere([]);
+    setSelectedNature([]);
+    setSelectedAvancement([]);
+    setSelectedReussite([]);
+    setSelectedPerequation([]);
     setIncludeEmptyDrafts(true);
     setSearchQuery('');
   };
@@ -744,9 +744,9 @@ export const Regarnis2Module: React.FC<Regarnis2ModuleProps> = ({
           </span>
 
           <button
-            onClick={() => setSelectedCpOrigine('all')}
+            onClick={() => setSelectedCpOrigine([])}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors border whitespace-nowrap shrink-0 ${
-              selectedCpOrigine === 'all'
+              selectedCpOrigine.length === 0
                 ? 'bg-slate-900 text-white border-slate-900'
                 : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
             }`}
@@ -754,21 +754,26 @@ export const Regarnis2Module: React.FC<Regarnis2ModuleProps> = ({
             Tous les CP d&apos;origine ({rawLines.length.toLocaleString('fr-FR')})
           </button>
 
-          {filterOptions.cpOrigineList.map((item) => (
-            <button
-              key={item.cp}
-              onClick={() =>
-                setSelectedCpOrigine(selectedCpOrigine === item.cp ? 'all' : item.cp)
-              }
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors border whitespace-nowrap shrink-0 font-mono tabular-nums ${
-                selectedCpOrigine === item.cp
-                  ? 'bg-amber-700 text-white border-amber-700'
-                  : 'bg-amber-50/70 text-amber-950 border-amber-200 hover:bg-amber-100'
-              }`}
-            >
-              {item.cp} ({item.count.toLocaleString('fr-FR')})
-            </button>
-          ))}
+          {filterOptions.cpOrigineList.map((item) => {
+            const isActive = selectedCpOrigine.includes(item.cp);
+            return (
+              <button
+                key={item.cp}
+                onClick={() =>
+                  setSelectedCpOrigine((prev) =>
+                    prev.includes(item.cp) ? prev.filter((x) => x !== item.cp) : [...prev, item.cp]
+                  )
+                }
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors border whitespace-nowrap shrink-0 font-mono tabular-nums ${
+                  isActive
+                    ? 'bg-amber-700 text-white border-amber-700'
+                    : 'bg-amber-50/70 text-amber-950 border-amber-200 hover:bg-amber-100'
+                }`}
+              >
+                {item.cp} ({item.count.toLocaleString('fr-FR')})
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -972,248 +977,146 @@ export const Regarnis2Module: React.FC<Regarnis2ModuleProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5 text-xs">
             {/* 1. CP Fiche Origine */}
-            <label className="flex flex-col gap-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-amber-900">
-                CP de la fiche d&apos;origine
-              </span>
-              <select
-                value={selectedCpOrigine}
-                onChange={(e) => setSelectedCpOrigine(e.target.value)}
-                className="px-2.5 py-1.5 bg-amber-50/70 border border-amber-300 rounded-lg text-xs font-bold text-amber-950 focus:bg-white focus:border-amber-600"
-              >
-                <option value="all">Tous les CP d&apos;origine ({filterOptions.cpOrigineList.length})</option>
-                {filterOptions.cpOrigineList.map((o) => (
-                  <option key={o.cp} value={o.cp}>
-                    {o.cp} ({o.count})
-                  </option>
-                ))}
-              </select>
-            </label>
+            <MultiSelectFilter
+              label="CP de la fiche d'origine"
+              options={filterOptions.cpOrigineList.map((o): MultiSelectOption => ({
+                value: o.cp,
+                label: `${o.cp} (${o.count})`,
+              }))}
+              selected={selectedCpOrigine}
+              onChange={setSelectedCpOrigine}
+              allLabel="Tous les CP d'origine"
+            />
 
             {/* 2. CP Regarnis */}
-            <label className="flex flex-col gap-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                CP Campagne Regarnis
-              </span>
-              <select
-                value={selectedCpRegarni}
-                onChange={(e) => setSelectedCpRegarni(e.target.value)}
-                className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:bg-white focus:border-amber-600"
-              >
-                <option value="all">Tous les CP Regarnis ({filterOptions.cpRegarniList.length})</option>
-                {filterOptions.cpRegarniList.map((cp) => (
-                  <option key={cp} value={cp}>
-                    {cp}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <MultiSelectFilter
+              label="CP Campagne Regarnis"
+              options={filterOptions.cpRegarniList.map((cp): MultiSelectOption => ({ value: cp, label: cp }))}
+              selected={selectedCpRegarni}
+              onChange={setSelectedCpRegarni}
+              allLabel="Tous les CP Regarnis"
+            />
 
             {/* 3. DRANEF */}
-            <label className="flex flex-col gap-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                DRANEF
-              </span>
-              <select
-                value={selectedDranef}
-                onChange={(e) => {
-                  setSelectedDranef(e.target.value);
-                  setSelectedDpanef('all');
-                }}
-                className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:bg-white focus:border-amber-600"
-              >
-                <option value="all">Toutes DRANEF ({filterOptions.dranefList.length})</option>
-                {filterOptions.dranefList.map((d) => (
-                  <option key={d} value={d}>
-                    {d}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <MultiSelectFilter
+              label="DRANEF"
+              options={filterOptions.dranefList.map((d): MultiSelectOption => ({ value: d, label: d }))}
+              selected={selectedDranef}
+              onChange={setSelectedDranef}
+              allLabel="Toutes DRANEF"
+              searchPlaceholder="Rechercher une DRANEF..."
+            />
 
             {/* 4. DPANEF */}
-            <label className="flex flex-col gap-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                DPANEF
-              </span>
-              <select
-                value={selectedDpanef}
-                onChange={(e) => setSelectedDpanef(e.target.value)}
-                className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:bg-white focus:border-amber-600"
-              >
-                <option value="all">Toutes DPANEF ({filterOptions.dpanefList.length})</option>
-                {filterOptions.dpanefList.map((dp) => (
-                  <option key={dp} value={dp}>
-                    {dp}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <MultiSelectFilter
+              label="DPANEF"
+              options={filterOptions.dpanefList.map((dp): MultiSelectOption => ({ value: dp, label: dp }))}
+              selected={selectedDpanef}
+              onChange={setSelectedDpanef}
+              allLabel="Toutes DPANEF"
+              searchPlaceholder="Rechercher une DPANEF..."
+            />
 
             {/* 5. Fournisseur */}
-            <label className="flex flex-col gap-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                Fournisseur de plants
-              </span>
-              <select
-                value={selectedFournisseur}
-                onChange={(e) => setSelectedFournisseur(e.target.value)}
-                className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:bg-white focus:border-amber-600"
-              >
-                <option value="all">Tous (ANEF &amp; Entreprise)</option>
-                <option value="ANEF">ANEF uniquement</option>
-                <option value="Entreprise">À la charge de l&apos;entreprise</option>
-              </select>
-            </label>
+            <MultiSelectFilter
+              label="Fournisseur de plants"
+              options={[
+                { value: 'ANEF', label: 'ANEF uniquement' },
+                { value: 'Entreprise', label: "À la charge de l'entreprise" },
+              ]}
+              selected={selectedFournisseur}
+              onChange={setSelectedFournisseur}
+              allLabel="Tous"
+              align="right"
+            />
 
             {/* 6. État Fiche */}
-            <label className="flex flex-col gap-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                État de la Fiche Regarnis
-              </span>
-              <select
-                value={selectedEtatFiche}
-                onChange={(e) => setSelectedEtatFiche(e.target.value)}
-                className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:bg-white focus:border-amber-600"
-              >
-                <option value="all">Tous les états ({filterOptions.etatList.length})</option>
-                {filterOptions.etatList.map((et) => (
-                  <option key={et} value={et}>
-                    {et}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <MultiSelectFilter
+              label="État de la Fiche Regarnis"
+              options={filterOptions.etatList.map((et): MultiSelectOption => ({ value: et, label: et }))}
+              selected={selectedEtatFiche}
+              onChange={setSelectedEtatFiche}
+              allLabel="Tous les états"
+            />
 
             {/* 7. Essence */}
-            <label className="flex flex-col gap-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                Essence Forestière
-              </span>
-              <select
-                value={selectedEssence}
-                onChange={(e) => setSelectedEssence(e.target.value)}
-                className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:bg-white focus:border-amber-600"
-              >
-                <option value="all">Toutes essences ({filterOptions.essenceList.length})</option>
-                {filterOptions.essenceList.map((es) => (
-                  <option key={es} value={es}>
-                    {es}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <MultiSelectFilter
+              label="Essence Forestière"
+              options={filterOptions.essenceList.map((es): MultiSelectOption => ({
+                value: es,
+                label: es,
+                italic: true,
+              }))}
+              selected={selectedEssence}
+              onChange={setSelectedEssence}
+              allLabel="Toutes essences"
+              searchPlaceholder="Rechercher une essence..."
+            />
 
             {/* 8. Groupe d'Essence */}
-            <label className="flex flex-col gap-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                Groupe d&apos;Essence
-              </span>
-              <select
-                value={selectedGroupeEssence}
-                onChange={(e) => setSelectedGroupeEssence(e.target.value)}
-                className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:bg-white focus:border-amber-600"
-              >
-                <option value="all">Tous groupes ({filterOptions.groupeList.length})</option>
-                {filterOptions.groupeList.map((g) => (
-                  <option key={g} value={g}>
-                    {g}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <MultiSelectFilter
+              label="Groupe d'Essence"
+              options={filterOptions.groupeList.map((g): MultiSelectOption => ({ value: g, label: g }))}
+              selected={selectedGroupeEssence}
+              onChange={setSelectedGroupeEssence}
+              allLabel="Tous groupes"
+            />
 
             {/* 9. Pépinière */}
-            <label className="flex flex-col gap-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                Pépinière
-              </span>
-              <select
-                value={selectedPepiniere}
-                onChange={(e) => setSelectedPepiniere(e.target.value)}
-                className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:bg-white focus:border-amber-600"
-              >
-                <option value="all">Toutes pépinières ({filterOptions.pepiniereList.length})</option>
-                {filterOptions.pepiniereList.map((p) => (
-                  <option key={p} value={p}>
-                    {p}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <MultiSelectFilter
+              label="Pépinière"
+              options={filterOptions.pepiniereList.map((p): MultiSelectOption => ({ value: p, label: p }))}
+              selected={selectedPepiniere}
+              onChange={setSelectedPepiniere}
+              allLabel="Toutes pépinières"
+              searchPlaceholder="Rechercher une pépinière..."
+            />
 
             {/* 10. Nature Juridique */}
-            <label className="flex flex-col gap-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                Nature Juridique Terrain
-              </span>
-              <select
-                value={selectedNature}
-                onChange={(e) => setSelectedNature(e.target.value)}
-                className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:bg-white focus:border-amber-600"
-              >
-                <option value="all">Toutes natures ({filterOptions.natureList.length})</option>
-                {filterOptions.natureList.map((n) => (
-                  <option key={n} value={n}>
-                    {n}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <MultiSelectFilter
+              label="Nature Juridique Terrain"
+              options={filterOptions.natureList.map((n): MultiSelectOption => ({ value: n, label: n }))}
+              selected={selectedNature}
+              onChange={setSelectedNature}
+              allLabel="Toutes natures"
+              align="right"
+            />
 
             {/* 11. État Avancement */}
-            <label className="flex flex-col gap-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                État d&apos;Avancement
-              </span>
-              <select
-                value={selectedAvancement}
-                onChange={(e) => setSelectedAvancement(e.target.value)}
-                className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:bg-white focus:border-amber-600"
-              >
-                <option value="all">Tous avancements ({filterOptions.avancementList.length})</option>
-                {filterOptions.avancementList.map((av) => (
-                  <option key={av} value={av}>
-                    {av}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <MultiSelectFilter
+              label="État d'Avancement"
+              options={filterOptions.avancementList.map((av): MultiSelectOption => ({ value: av, label: av }))}
+              selected={selectedAvancement}
+              onChange={setSelectedAvancement}
+              allLabel="Tous avancements"
+            />
 
             {/* 12. Tranche Taux de Réussite */}
-            <label className="flex flex-col gap-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                Taux de Réussite Constaté
-              </span>
-              <select
-                value={selectedReussite}
-                onChange={(e) => setSelectedReussite(e.target.value)}
-                className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:bg-white focus:border-amber-600"
-              >
-                <option value="all">Tous les taux</option>
-                <option value="lt25">Inférieur à 25% (Critique)</option>
-                <option value="25_50">Entre 25% et 50% (Faible)</option>
-                <option value="50_75">Entre 50% et 75% (Moyen)</option>
-                <option value="gte75">75% et plus (Satisfaisant)</option>
-                <option value="none">Non évalué</option>
-              </select>
-            </label>
+            <MultiSelectFilter
+              label="Taux de Réussite Constaté"
+              options={[
+                { value: 'lt25', label: 'Inférieur à 25% (Critique)' },
+                { value: '25_50', label: 'Entre 25% et 50% (Faible)' },
+                { value: '50_75', label: 'Entre 50% et 75% (Moyen)' },
+                { value: 'gte75', label: '75% et plus (Satisfaisant)' },
+                { value: 'none', label: 'Non évalué' },
+              ]}
+              selected={selectedReussite}
+              onChange={setSelectedReussite}
+              allLabel="Tous les taux"
+            />
 
             {/* 13. Statut Péréquation */}
-            <label className="flex flex-col gap-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                Péréquation Définitive
-              </span>
-              <select
-                value={selectedPerequation}
-                onChange={(e) => setSelectedPerequation(e.target.value)}
-                className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:bg-white focus:border-amber-600"
-              >
-                <option value="all">Toutes (Dans / Hors Péréquation)</option>
-                <option value="yes">Intégrées en Péréquation</option>
-                <option value="no">Hors Péréquation</option>
-              </select>
-            </label>
+            <MultiSelectFilter
+              label="Péréquation Définitive"
+              options={[
+                { value: 'yes', label: 'Intégrées en Péréquation' },
+                { value: 'no', label: 'Hors Péréquation' },
+              ]}
+              selected={selectedPerequation}
+              onChange={setSelectedPerequation}
+              allLabel="Toutes"
+            />
           </div>
         </div>
       </div>
@@ -1620,8 +1523,8 @@ export const Regarnis2Module: React.FC<Regarnis2ModuleProps> = ({
                         <td className="py-2.5 px-3 text-center">
                           <button
                             onClick={() => {
-                              setSelectedCpOrigine(m.cpOrigine);
-                              setSelectedCpRegarni(m.cpRegarni);
+                              setSelectedCpOrigine([m.cpOrigine]);
+                              setSelectedCpRegarni([m.cpRegarni]);
                               setViewMode('details');
                             }}
                             className="text-xs font-bold text-amber-800 hover:text-amber-950 px-2 py-1 rounded hover:bg-amber-50"
@@ -1699,8 +1602,8 @@ export const Regarnis2Module: React.FC<Regarnis2ModuleProps> = ({
                         <td className="py-2.5 px-3 text-center">
                           <button
                             onClick={() => {
-                              setSelectedDranef(d.dranef);
-                              setSelectedDpanef('all');
+                              setSelectedDranef([d.dranef]);
+                              setSelectedDpanef([]);
                               setViewMode('details');
                             }}
                             className="text-xs font-bold text-amber-800 hover:text-amber-950 px-2 py-1 rounded hover:bg-amber-50"

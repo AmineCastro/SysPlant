@@ -32,6 +32,7 @@ import {
   LotEpuisementStatus,
   DranefWorkStatus,
 } from '../types/stockPerequation';
+import { MultiSelectFilter, MultiSelectOption } from './MultiSelectFilter';
 
 interface StockPerequationModuleProps {
   syncVersion?: number;
@@ -180,11 +181,11 @@ export const StockPerequationModule: React.FC<StockPerequationModuleProps> = ({
   // Lots view filters & sort
   const [lotFilter, setLotFilter] = useState<LotFilterMode>('all');
   const [lotSearch, setLotSearch] = useState<string>('');
-  const [lotDranefOwner, setLotDranefOwner] = useState<string>('all');
-  const [lotDranefBenef, setLotDranefBenef] = useState<string>('all');
-  const [lotCampagne, setLotCampagne] = useState<string>('all');
-  const [lotEssence, setLotEssence] = useState<string>('all');
-  const [lotPepiniere, setLotPepiniere] = useState<string>('all');
+  const [lotDranefOwners, setLotDranefOwners] = useState<string[]>([]);
+  const [lotDranefBenefs, setLotDranefBenefs] = useState<string[]>([]);
+  const [lotCampagnes, setLotCampagnes] = useState<string[]>([]);
+  const [lotEssences, setLotEssences] = useState<string[]>([]);
+  const [lotPepinieres, setLotPepinieres] = useState<string[]>([]);
   const [lotSortField, setLotSortField] = useState<LotSortField>('stockRestant');
   const [lotSortDir, setLotSortDir] = useState<'asc' | 'desc'>('desc');
 
@@ -220,23 +221,45 @@ export const StockPerequationModule: React.FC<StockPerequationModuleProps> = ({
   const summary = data?.summary;
 
   // Distinct dropdown values for Lots view
-  const ownerOptions = useMemo(
-    () => Array.from(new Set(lots.map((l) => l.dranefOwner))).filter(Boolean).sort(),
+  const ownerOptions = useMemo<MultiSelectOption[]>(
+    () =>
+      Array.from(new Set(lots.map((l) => l.dranefOwner)))
+        .filter(Boolean)
+        .sort()
+        .map((v) => ({ value: v, label: v })),
     [lots]
   );
-  const benefOptions = useMemo(
-    () => Array.from(new Set(lots.flatMap((l) => l.beneficiaires))).filter(Boolean).sort(),
+  const benefOptions = useMemo<MultiSelectOption[]>(
+    () =>
+      Array.from(new Set(lots.flatMap((l) => l.beneficiaires)))
+        .filter(Boolean)
+        .sort()
+        .map((v) => ({ value: v, label: v })),
     [lots]
   );
-  const essenceOptions = useMemo(
-    () => Array.from(new Set(lots.map((l) => l.essence))).filter(Boolean).sort(),
+  const essenceOptions = useMemo<MultiSelectOption[]>(
+    () =>
+      Array.from(new Set(lots.map((l) => l.essence)))
+        .filter(Boolean)
+        .sort()
+        .map((v) => ({ value: v, label: v, italic: true })),
     [lots]
   );
-  const pepiniereOptions = useMemo(() => {
+  const campagneOptions = useMemo<MultiSelectOption[]>(
+    () => (summary?.campagnesDisponibles || []).map((c) => ({ value: c, label: `CP-${c}` })),
+    [summary]
+  );
+  const pepiniereOptions = useMemo<MultiSelectOption[]>(() => {
     const base =
-      lotDranefOwner === 'all' ? lots : lots.filter((l) => l.dranefOwner === lotDranefOwner);
-    return Array.from(new Set(base.map((l) => l.pepiniere))).filter(Boolean).sort();
-  }, [lots, lotDranefOwner]);
+      lotDranefOwners.length === 0
+        ? lots
+        : lots.filter((l) => lotDranefOwners.includes(l.dranefOwner));
+    const vals = new Set<string>(base.map((l) => l.pepiniere).filter(Boolean));
+    for (const p of lotPepinieres) vals.add(p);
+    return Array.from(vals)
+      .sort()
+      .map((v) => ({ value: v, label: v }));
+  }, [lots, lotDranefOwners, lotPepinieres]);
 
   // Filtered DRANEF rows
   const filteredDranefs = useMemo(() => {
@@ -319,11 +342,11 @@ export const StockPerequationModule: React.FC<StockPerequationModuleProps> = ({
         if (lotFilter === 'epuise' && l.lotStatus !== 'epuise') return false;
         if (lotFilter === 'intact' && l.lotStatus !== 'intact') return false;
         if (lotFilter === 'inter_dranef' && !l.isInterDranef) return false;
-        if (lotDranefOwner !== 'all' && l.dranefOwner !== lotDranefOwner) return false;
-        if (lotDranefBenef !== 'all' && !l.beneficiaires.includes(lotDranefBenef)) return false;
-        if (lotCampagne !== 'all' && l.campagne !== lotCampagne) return false;
-        if (lotEssence !== 'all' && l.essence !== lotEssence) return false;
-        if (lotPepiniere !== 'all' && l.pepiniere !== lotPepiniere) return false;
+        if (lotDranefOwners.length > 0 && !lotDranefOwners.includes(l.dranefOwner)) return false;
+        if (lotDranefBenefs.length > 0 && !l.beneficiaires.some((b) => lotDranefBenefs.includes(b))) return false;
+        if (lotCampagnes.length > 0 && !lotCampagnes.includes(l.campagne)) return false;
+        if (lotEssences.length > 0 && !lotEssences.includes(l.essence)) return false;
+        if (lotPepinieres.length > 0 && !lotPepinieres.includes(l.pepiniere)) return false;
         if (lotSearch.trim()) {
           const q = lotSearch.toLowerCase();
           return (
@@ -350,11 +373,11 @@ export const StockPerequationModule: React.FC<StockPerequationModuleProps> = ({
   }, [
     lots,
     lotFilter,
-    lotDranefOwner,
-    lotDranefBenef,
-    lotCampagne,
-    lotEssence,
-    lotPepiniere,
+    lotDranefOwners,
+    lotDranefBenefs,
+    lotCampagnes,
+    lotEssences,
+    lotPepinieres,
     lotSearch,
     lotSortField,
     lotSortDir,
@@ -405,10 +428,10 @@ export const StockPerequationModule: React.FC<StockPerequationModuleProps> = ({
   };
 
   const handleDrillDranefLots = (d: DranefPereqActivity) => {
-    setLotDranefOwner(d.dranef);
-    setLotDranefBenef('all');
+    setLotDranefOwners([d.dranef]);
+    setLotDranefBenefs([]);
     setLotFilter('all');
-    setLotPepiniere('all');
+    setLotPepinieres([]);
     setView('lots');
   };
 
@@ -571,7 +594,7 @@ export const StockPerequationModule: React.FC<StockPerequationModuleProps> = ({
               </button>
             )}
             <h2 className="text-lg font-bold text-slate-900 tracking-tight">
-              Activité Péréquation Définitive &amp; Stock restant avant épuisement
+              Diagnostic de la péréquation
             </h2>
           </div>
           <div className="text-xs text-slate-500 flex flex-wrap items-center gap-2">
@@ -1044,8 +1067,8 @@ export const StockPerequationModule: React.FC<StockPerequationModuleProps> = ({
 
           {/* VIEW 2: LOTS & STOCK RESTANT */}
           {view === 'lots' && (
-            <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-              <div className="p-4 border-b border-slate-200 bg-slate-50/60 space-y-3">
+            <div className="bg-white rounded-xl border border-slate-200">
+              <div className="p-4 border-b border-slate-200 bg-slate-50/60 space-y-3 rounded-t-xl">
                 <div className="flex flex-wrap items-center gap-1.5">
                   {(
                     [
@@ -1085,77 +1108,54 @@ export const StockPerequationModule: React.FC<StockPerequationModuleProps> = ({
                     />
                   </div>
 
-                  <select
-                    value={lotDranefOwner}
-                    onChange={(e) => {
-                      setLotDranefOwner(e.target.value);
-                      setLotPepiniere('all');
-                    }}
-                    className="py-1.5 px-2.5 text-xs bg-white border border-slate-200 rounded-lg text-slate-800"
-                  >
-                    <option value="all">DRANEF propriétaire : Toutes</option>
-                    {ownerOptions.map((o) => (
-                      <option key={o} value={o}>
-                        {o}
-                      </option>
-                    ))}
-                  </select>
+                  <MultiSelectFilter
+                    options={ownerOptions}
+                    selected={lotDranefOwners}
+                    onChange={setLotDranefOwners}
+                    allLabel="DRANEF source : Toutes"
+                    searchPlaceholder="Rechercher une DRANEF..."
+                    className="min-w-[180px]"
+                  />
 
-                  <select
-                    value={lotDranefBenef}
-                    onChange={(e) => setLotDranefBenef(e.target.value)}
-                    className="py-1.5 px-2.5 text-xs bg-white border border-slate-200 rounded-lg text-slate-800"
-                  >
-                    <option value="all">Bénéficiaire PF : Toutes</option>
-                    {benefOptions.map((o) => (
-                      <option key={o} value={o}>
-                        {o}
-                      </option>
-                    ))}
-                  </select>
+                  <MultiSelectFilter
+                    options={benefOptions}
+                    selected={lotDranefBenefs}
+                    onChange={setLotDranefBenefs}
+                    allLabel="Bénéficiaire PF : Toutes"
+                    searchPlaceholder="Rechercher une DRANEF..."
+                    className="min-w-[180px]"
+                  />
 
-                  <select
-                    value={lotCampagne}
-                    onChange={(e) => setLotCampagne(e.target.value)}
-                    className="py-1.5 px-2.5 text-xs bg-white border border-slate-200 rounded-lg text-slate-800"
-                  >
-                    <option value="all">Campagne : Toutes</option>
-                    {summary.campagnesDisponibles.map((c) => (
-                      <option key={c} value={c}>
-                        CP-{c}
-                      </option>
-                    ))}
-                  </select>
+                  <MultiSelectFilter
+                    options={campagneOptions}
+                    selected={lotCampagnes}
+                    onChange={setLotCampagnes}
+                    allLabel="Campagne : Toutes"
+                    className="min-w-[155px]"
+                  />
 
-                  <select
-                    value={lotPepiniere}
-                    onChange={(e) => setLotPepiniere(e.target.value)}
-                    className="py-1.5 px-2.5 text-xs bg-white border border-slate-200 rounded-lg text-slate-800"
-                  >
-                    <option value="all">Pépinière : Toutes</option>
-                    {pepiniereOptions.map((p) => (
-                      <option key={p} value={p}>
-                        {p}
-                      </option>
-                    ))}
-                  </select>
+                  <MultiSelectFilter
+                    options={pepiniereOptions}
+                    selected={lotPepinieres}
+                    onChange={setLotPepinieres}
+                    allLabel="Pépinière : Toutes"
+                    searchPlaceholder="Rechercher une pépinière..."
+                    className="min-w-[175px]"
+                  />
 
-                  <select
-                    value={lotEssence}
-                    onChange={(e) => setLotEssence(e.target.value)}
-                    className="py-1.5 px-2.5 text-xs bg-white border border-slate-200 rounded-lg text-slate-800 max-w-[200px]"
-                  >
-                    <option value="all">Essence : Toutes</option>
-                    {essenceOptions.map((es) => (
-                      <option key={es} value={es}>
-                        {es}
-                      </option>
-                    ))}
-                  </select>
+                  <MultiSelectFilter
+                    options={essenceOptions}
+                    selected={lotEssences}
+                    onChange={setLotEssences}
+                    allLabel="Essence : Toutes"
+                    searchPlaceholder="Rechercher une essence..."
+                    className="min-w-[175px]"
+                    align="right"
+                  />
                 </div>
               </div>
 
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto rounded-b-xl">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
                     <tr className="bg-slate-800 text-white divide-x divide-slate-700/60 font-semibold">

@@ -27,6 +27,7 @@ import {
   TrackedBonSortie,
   TrackedAttachment,
 } from '../types/trackingBeBs';
+import { MultiSelectFilter, MultiSelectOption } from './MultiSelectFilter';
 
 interface TrackingBeBsModuleProps {
   onBackToDashboard?: () => void;
@@ -85,14 +86,14 @@ export const TrackingBeBsModule: React.FC<TrackingBeBsModuleProps> = ({
 
   // Filters
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [selectedDranef, setSelectedDranef] = useState<string>('all');
-  const [selectedProgramme, setSelectedProgramme] = useState<string>('all');
-  const [selectedType, setSelectedType] = useState<string>('all');
-  const [selectedPepiniere, setSelectedPepiniere] = useState<string>('all');
-  const [selectedEtatBe, setSelectedEtatBe] = useState<string>('all');
+  const [selectedDranefs, setSelectedDranefs] = useState<string[]>([]);
+  const [selectedProgrammes, setSelectedProgrammes] = useState<string[]>([]);
+  const [selectedTypes, setSelectedTypes] = useState<string[]>([]);
+  const [selectedPepinieres, setSelectedPepinieres] = useState<string[]>([]);
+  const [selectedEtatsBe, setSelectedEtatsBe] = useState<string[]>([]);
   const [pjFilter, setPjFilter] = useState<PjFilter>('all');
   const [urgencyFilter, setUrgencyFilter] = useState<UrgencyFilter>('all');
-  const [beSansBsPjFilter, setBeSansBsPjFilter] = useState<'all' | 'with_pj' | 'without_pj'>('all');
+  const [beSansBsPjFilters, setBeSansBsPjFilters] = useState<string[]>([]);
 
   // Sorting
   const [sortField, setSortField] = useState<string>('date');
@@ -137,50 +138,68 @@ export const TrackingBeBsModule: React.FC<TrackingBeBsModuleProps> = ({
 
   // Dynamic filter dropdown options
   const filterOptions = useMemo(() => {
-    const dranefs = Array.from(new Set(allBe.map((b) => b.dranef).filter(Boolean))).sort();
-    const programmes = Array.from(new Set(allBe.map((b) => b.programme).filter(Boolean))).sort();
-    const types = Array.from(new Set(allBe.map((b) => b.typeProgramme).filter(Boolean))).sort();
+    const dranefs = Array.from(new Set(allBe.map((b) => b.dranef).filter(Boolean)))
+      .sort()
+      .map((v): MultiSelectOption => ({ value: v, label: v }));
+    const programmes = Array.from(new Set(allBe.map((b) => b.programme).filter(Boolean)))
+      .sort()
+      .map((v): MultiSelectOption => ({ value: v, label: v }));
+    const types = Array.from(new Set(allBe.map((b) => b.typeProgramme).filter(Boolean)))
+      .sort()
+      .map((v): MultiSelectOption => ({ value: v, label: v }));
     const pepinieres = Array.from(
       new Set([
         ...allBe.map((b) => b.pepiniere),
         ...allBs.map((b) => b.pepiniere),
       ].filter((p) => p && p !== 'Non renseignée'))
-    ).sort();
-    const etatsBe = Array.from(new Set(allBe.map((b) => b.etat).filter(Boolean))).sort();
+    )
+      .sort()
+      .map((v): MultiSelectOption => ({ value: v, label: v }));
+    const etatsBe = Array.from(new Set(allBe.map((b) => b.etat).filter(Boolean)))
+      .sort()
+      .map((v): MultiSelectOption => ({ value: v, label: v }));
     return { dranefs, programmes, types, pepinieres, etatsBe };
   }, [allBe, allBs]);
 
+  const beSansBsPjOptions: MultiSelectOption[] = [
+    { value: 'with_pj', label: 'BE avec PJ importée' },
+    { value: 'without_pj', label: 'BE sans PJ importée' },
+  ];
+
   const resetFilters = () => {
     setSearchQuery('');
-    setSelectedDranef('all');
-    setSelectedProgramme('all');
-    setSelectedType('all');
-    setSelectedPepiniere('all');
-    setSelectedEtatBe('all');
+    setSelectedDranefs([]);
+    setSelectedProgrammes([]);
+    setSelectedTypes([]);
+    setSelectedPepinieres([]);
+    setSelectedEtatsBe([]);
     setPjFilter('all');
     setUrgencyFilter('all');
-    setBeSansBsPjFilter('all');
+    setBeSansBsPjFilters([]);
   };
 
   const hasActiveFilters =
     searchQuery.trim() !== '' ||
-    selectedDranef !== 'all' ||
-    selectedProgramme !== 'all' ||
-    selectedType !== 'all' ||
-    selectedPepiniere !== 'all' ||
-    selectedEtatBe !== 'all' ||
+    selectedDranefs.length > 0 ||
+    selectedProgrammes.length > 0 ||
+    selectedTypes.length > 0 ||
+    selectedPepinieres.length > 0 ||
+    selectedEtatsBe.length > 0 ||
     pjFilter !== 'all' ||
     urgencyFilter !== 'all' ||
-    beSansBsPjFilter !== 'all';
+    beSansBsPjFilters.length > 0;
 
   const matchesCommonBeFilters = (be: TrackedBonEnlevement): boolean => {
-    if (selectedDranef !== 'all' && be.dranef !== selectedDranef) return false;
-    if (selectedProgramme !== 'all' && be.programme !== selectedProgramme) return false;
-    if (selectedType !== 'all' && be.typeProgramme !== selectedType) return false;
-    if (selectedPepiniere !== 'all' && !be.pepiniere.toLowerCase().includes(selectedPepiniere.toLowerCase())) {
+    if (selectedDranefs.length > 0 && !selectedDranefs.includes(be.dranef)) return false;
+    if (selectedProgrammes.length > 0 && !selectedProgrammes.includes(be.programme)) return false;
+    if (selectedTypes.length > 0 && !selectedTypes.includes(be.typeProgramme)) return false;
+    if (
+      selectedPepinieres.length > 0 &&
+      !selectedPepinieres.some((p) => be.pepiniere.toLowerCase().includes(p.toLowerCase()))
+    ) {
       return false;
     }
-    if (selectedEtatBe !== 'all' && be.etat !== selectedEtatBe) return false;
+    if (selectedEtatsBe.length > 0 && !selectedEtatsBe.includes(be.etat)) return false;
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase();
       const hay = [
@@ -251,11 +270,11 @@ export const TrackingBeBsModule: React.FC<TrackingBeBsModuleProps> = ({
     });
   }, [
     allBe,
-    selectedDranef,
-    selectedProgramme,
-    selectedType,
-    selectedPepiniere,
-    selectedEtatBe,
+    selectedDranefs,
+    selectedProgrammes,
+    selectedTypes,
+    selectedPepinieres,
+    selectedEtatsBe,
     searchQuery,
     pjFilter,
     sortField,
@@ -264,10 +283,13 @@ export const TrackingBeBsModule: React.FC<TrackingBeBsModuleProps> = ({
 
   const filteredBsPj = useMemo(() => {
     const list = allBs.filter((bs) => {
-      if (selectedDranef !== 'all' && bs.dranef !== selectedDranef) return false;
-      if (selectedProgramme !== 'all' && bs.programme !== selectedProgramme) return false;
-      if (selectedType !== 'all' && bs.typeProgramme !== selectedType) return false;
-      if (selectedPepiniere !== 'all' && !bs.pepiniere.toLowerCase().includes(selectedPepiniere.toLowerCase())) {
+      if (selectedDranefs.length > 0 && !selectedDranefs.includes(bs.dranef)) return false;
+      if (selectedProgrammes.length > 0 && !selectedProgrammes.includes(bs.programme)) return false;
+      if (selectedTypes.length > 0 && !selectedTypes.includes(bs.typeProgramme)) return false;
+      if (
+        selectedPepinieres.length > 0 &&
+        !selectedPepinieres.some((p) => bs.pepiniere.toLowerCase().includes(p.toLowerCase()))
+      ) {
         return false;
       }
       if (pjFilter === 'bs_missing' && bs.hasPieceJointe) return false;
@@ -311,10 +333,10 @@ export const TrackingBeBsModule: React.FC<TrackingBeBsModuleProps> = ({
     });
   }, [
     allBs,
-    selectedDranef,
-    selectedProgramme,
-    selectedType,
-    selectedPepiniere,
+    selectedDranefs,
+    selectedProgrammes,
+    selectedTypes,
+    selectedPepinieres,
     searchQuery,
     pjFilter,
     sortField,
@@ -333,8 +355,10 @@ export const TrackingBeBsModule: React.FC<TrackingBeBsModuleProps> = ({
       ) {
         return false;
       }
-      if (beSansBsPjFilter === 'with_pj' && !be.hasAnyAttachment) return false;
-      if (beSansBsPjFilter === 'without_pj' && be.hasAnyAttachment) return false;
+      if (beSansBsPjFilters.length > 0) {
+        const key = be.hasAnyAttachment ? 'with_pj' : 'without_pj';
+        if (!beSansBsPjFilters.includes(key)) return false;
+      }
       return true;
     });
 
@@ -356,14 +380,14 @@ export const TrackingBeBsModule: React.FC<TrackingBeBsModuleProps> = ({
     });
   }, [
     allBe,
-    selectedDranef,
-    selectedProgramme,
-    selectedType,
-    selectedPepiniere,
-    selectedEtatBe,
+    selectedDranefs,
+    selectedProgrammes,
+    selectedTypes,
+    selectedPepinieres,
+    selectedEtatsBe,
     searchQuery,
     urgencyFilter,
-    beSansBsPjFilter,
+    beSansBsPjFilters,
     sortField,
     sortDir,
   ]);
@@ -577,7 +601,7 @@ export const TrackingBeBsModule: React.FC<TrackingBeBsModuleProps> = ({
       beSansBsCritique: sansBs.filter((b) => b.niveauAlerte === 'critique').length,
       plantsSansBs: sansBs.reduce((s, b) => s + b.totalQteAenlever, 0),
     };
-  }, [allBe, selectedDranef, selectedProgramme, selectedType, selectedPepiniere, selectedEtatBe, searchQuery]);
+  }, [allBe, selectedDranefs, selectedProgrammes, selectedTypes, selectedPepinieres, selectedEtatsBe, searchQuery]);
 
   const pctBePj = summary && summary.totalBe > 0 ? Math.round((summary.beWithAnyPj / summary.totalBe) * 100) : 0;
   const pctBsPj = summary && summary.totalBs > 0 ? Math.round((summary.bsWithPj / summary.totalBs) * 100) : 0;
@@ -787,7 +811,7 @@ export const TrackingBeBsModule: React.FC<TrackingBeBsModuleProps> = ({
       </div>
 
       {/* Main Workspace Surface */}
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+      <div className="bg-white border border-slate-200 rounded-xl">
         {/* View Switcher & Global Search */}
         <div className="p-4 border-b border-slate-200 space-y-3">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -863,60 +887,44 @@ export const TrackingBeBsModule: React.FC<TrackingBeBsModuleProps> = ({
 
           {/* Filter Dropdowns */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
-            <select
-              value={selectedDranef}
-              onChange={(e) => setSelectedDranef(e.target.value)}
-              className="text-xs border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white text-slate-800 focus:outline-none focus:border-slate-400"
-            >
-              <option value="all">Toutes les DRANEF ({filterOptions.dranefs.length})</option>
-              {filterOptions.dranefs.map((d) => (
-                <option key={d} value={d}>{d}</option>
-              ))}
-            </select>
+            <MultiSelectFilter
+              options={filterOptions.dranefs}
+              selected={selectedDranefs}
+              onChange={setSelectedDranefs}
+              allLabel="DRANEF : Toutes"
+              searchPlaceholder="Rechercher une DRANEF..."
+            />
 
-            <select
-              value={selectedProgramme}
-              onChange={(e) => setSelectedProgramme(e.target.value)}
-              className="text-xs border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white text-slate-800 focus:outline-none focus:border-slate-400"
-            >
-              <option value="all">Tous les programmes</option>
-              {filterOptions.programmes.map((p) => (
-                <option key={p} value={p}>{p}</option>
-              ))}
-            </select>
+            <MultiSelectFilter
+              options={filterOptions.programmes}
+              selected={selectedProgrammes}
+              onChange={setSelectedProgrammes}
+              allLabel="Programme : Tous"
+              searchPlaceholder="Rechercher un programme..."
+            />
 
-            <select
-              value={selectedPepiniere}
-              onChange={(e) => setSelectedPepiniere(e.target.value)}
-              className="text-xs border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white text-slate-800 focus:outline-none focus:border-slate-400"
-            >
-              <option value="all">Toutes les pépinières</option>
-              {filterOptions.pepinieres.map((p) => (
-                <option key={p} value={p}>{p}</option>
-              ))}
-            </select>
+            <MultiSelectFilter
+              options={filterOptions.pepinieres}
+              selected={selectedPepinieres}
+              onChange={setSelectedPepinieres}
+              allLabel="Pépinière : Toutes"
+              searchPlaceholder="Rechercher une pépinière..."
+            />
 
-            <select
-              value={selectedType}
-              onChange={(e) => setSelectedType(e.target.value)}
-              className="text-xs border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white text-slate-800 focus:outline-none focus:border-slate-400"
-            >
-              <option value="all">Tous types (Régulier / Subv.)</option>
-              {filterOptions.types.map((t) => (
-                <option key={t} value={t}>{t}</option>
-              ))}
-            </select>
+            <MultiSelectFilter
+              options={filterOptions.types}
+              selected={selectedTypes}
+              onChange={setSelectedTypes}
+              allLabel="Type : Tous"
+            />
 
-            <select
-              value={selectedEtatBe}
-              onChange={(e) => setSelectedEtatBe(e.target.value)}
-              className="text-xs border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white text-slate-800 focus:outline-none focus:border-slate-400"
-            >
-              <option value="all">Tous états BE</option>
-              {filterOptions.etatsBe.map((et) => (
-                <option key={et} value={et}>{et}</option>
-              ))}
-            </select>
+            <MultiSelectFilter
+              options={filterOptions.etatsBe}
+              selected={selectedEtatsBe}
+              onChange={setSelectedEtatsBe}
+              allLabel="État BE : Tous"
+              align="right"
+            />
           </div>
 
           {/* Contextual Sub-Filters */}
@@ -1011,15 +1019,14 @@ export const TrackingBeBsModule: React.FC<TrackingBeBsModuleProps> = ({
               </div>
 
               <div className="flex items-center gap-1.5 shrink-0">
-                <select
-                  value={beSansBsPjFilter}
-                  onChange={(e) => setBeSansBsPjFilter(e.target.value as 'all' | 'with_pj' | 'without_pj')}
-                  className="text-xs border border-slate-200 rounded-lg px-2.5 py-1 bg-white text-slate-800"
-                >
-                  <option value="all">PJ BE : Toutes</option>
-                  <option value="with_pj">BE avec PJ importée</option>
-                  <option value="without_pj">BE sans PJ importée</option>
-                </select>
+                <MultiSelectFilter
+                  options={beSansBsPjOptions}
+                  selected={beSansBsPjFilters}
+                  onChange={setBeSansBsPjFilters}
+                  allLabel="PJ BE : Toutes"
+                  align="right"
+                  className="w-48"
+                />
                 <span className="text-xs text-slate-500 font-mono tabular-nums whitespace-nowrap">
                   {filteredBeSansBs.length} résultat(s)
                 </span>
@@ -1563,7 +1570,7 @@ export const TrackingBeBsModule: React.FC<TrackingBeBsModuleProps> = ({
                   <tr
                     key={st.dranef}
                     onClick={() => {
-                      setSelectedDranef(st.dranef);
+                      setSelectedDranefs([st.dranef]);
                       setViewMode('pieces_jointes');
                     }}
                     className="hover:bg-slate-50 cursor-pointer transition-colors"

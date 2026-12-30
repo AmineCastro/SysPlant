@@ -26,6 +26,7 @@ import {
   normDranef,
   haversineKm,
 } from '../utils/perequationOptimizer';
+import { MultiSelectFilter, MultiSelectOption } from './MultiSelectFilter';
 
 interface PerequationMapViewProps {
   lines: PerequationLigne[];
@@ -121,11 +122,11 @@ export const PerequationMapView: React.FC<PerequationMapViewProps> = ({
   const markerMapRef = useRef<Map<string, L.CircleMarker>>(new Map());
   const sectionRef = useRef<HTMLDivElement | null>(null);
 
-  const [dranefFilter, setDranefFilter] = useState<string>('all');
-  const [dpanefFilter, setDpanefFilter] = useState<string>('all');
-  const [pepiniereFilter, setPepiniereFilter] = useState<string>('all');
-  const [essenceFilter, setEssenceFilter] = useState<string>('all');
-  const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
+  const [selectedDranefs, setSelectedDranefs] = useState<string[]>([]);
+  const [selectedDpanefs, setSelectedDpanefs] = useState<string[]>([]);
+  const [selectedPepinieres, setSelectedPepinieres] = useState<string[]>([]);
+  const [selectedEssences, setSelectedEssences] = useState<string[]>([]);
+  const [selectedStatuses, setSelectedStatuses] = useState<string[]>([]);
   const [search, setSearch] = useState<string>('');
 
   const [showRealLinks, setShowRealLinks] = useState<boolean>(true);
@@ -242,52 +243,66 @@ export const PerequationMapView: React.FC<PerequationMapViewProps> = ({
   }, [lines, pepLookup]);
 
   // Filter options
-  const dranefOptions = useMemo(
-    () => Array.from(new Set(enrichedLines.map((e) => e.line.dranef).filter(Boolean))).sort(),
+  const dranefOptions = useMemo<MultiSelectOption[]>(
+    () =>
+      Array.from(new Set(enrichedLines.map((e) => e.line.dranef).filter(Boolean)))
+        .sort()
+        .map((v) => ({ value: v, label: v })),
     [enrichedLines]
   );
 
-  const dpanefOptions = useMemo(() => {
+  const dpanefOptions = useMemo<MultiSelectOption[]>(() => {
     const base =
-      dranefFilter === 'all'
+      selectedDranefs.length === 0
         ? enrichedLines
-        : enrichedLines.filter((e) => e.line.dranef === dranefFilter);
-    return Array.from(new Set(base.map((e) => e.line.dpanef).filter(Boolean))).sort();
-  }, [enrichedLines, dranefFilter]);
+        : enrichedLines.filter((e) => selectedDranefs.includes(e.line.dranef));
+    const vals = new Set<string>(base.map((e) => e.line.dpanef).filter(Boolean));
+    for (const dp of selectedDpanefs) vals.add(dp);
+    return Array.from(vals)
+      .sort()
+      .map((v) => ({ value: v, label: v }));
+  }, [enrichedLines, selectedDranefs, selectedDpanefs]);
 
-  const pepiniereOptions = useMemo(() => {
+  const pepiniereOptions = useMemo<MultiSelectOption[]>(() => {
     const base = enrichedLines.filter((e) => {
-      if (dranefFilter !== 'all' && e.line.dranef !== dranefFilter) return false;
-      if (dpanefFilter !== 'all' && e.line.dpanef !== dpanefFilter) return false;
+      if (selectedDranefs.length > 0 && !selectedDranefs.includes(e.line.dranef)) return false;
+      if (selectedDpanefs.length > 0 && !selectedDpanefs.includes(e.line.dpanef)) return false;
       return Boolean(e.pepName);
     });
-    return Array.from(new Set(base.map((e) => e.pepName))).sort();
-  }, [enrichedLines, dranefFilter, dpanefFilter]);
+    const vals = new Set<string>(base.map((e) => e.pepName));
+    for (const p of selectedPepinieres) vals.add(p);
+    return Array.from(vals)
+      .sort()
+      .map((v) => ({ value: v, label: v }));
+  }, [enrichedLines, selectedDranefs, selectedDpanefs, selectedPepinieres]);
 
-  const essenceOptions = useMemo(
-    () => Array.from(new Set(enrichedLines.map((e) => e.line.essence).filter(Boolean))).sort(),
+  const essenceOptions = useMemo<MultiSelectOption[]>(
+    () =>
+      Array.from(new Set(enrichedLines.map((e) => e.line.essence).filter(Boolean)))
+        .sort()
+        .map((v) => ({ value: v, label: v, italic: true })),
     [enrichedLines]
   );
 
-  // Reset cascading DPANEF if no longer valid
-  useEffect(() => {
-    if (dpanefFilter !== 'all' && !dpanefOptions.includes(dpanefFilter)) {
-      setDpanefFilter('all');
-    }
-  }, [dpanefFilter, dpanefOptions]);
+  const statusOptions: MultiSelectOption[] = [
+    { value: 'satisfait', label: 'Satisfait' },
+    { value: 'partiel', label: 'Partiellement satisfait' },
+    { value: 'insatisfait', label: 'Insatisfait' },
+  ];
 
   // Filtered enriched lines
   const filteredItems = useMemo(() => {
     const q = search.trim().toLowerCase();
+    const pepKeySet = new Set(selectedPepinieres.map((p) => normKey(p)));
     return enrichedLines.filter((item) => {
       const l = item.line;
-      if (dranefFilter !== 'all' && l.dranef !== dranefFilter) return false;
-      if (dpanefFilter !== 'all' && l.dpanef !== dpanefFilter) return false;
-      if (pepiniereFilter !== 'all' && normKey(item.pepName) !== normKey(pepiniereFilter)) {
+      if (selectedDranefs.length > 0 && !selectedDranefs.includes(l.dranef)) return false;
+      if (selectedDpanefs.length > 0 && !selectedDpanefs.includes(l.dpanef)) return false;
+      if (pepKeySet.size > 0 && !pepKeySet.has(normKey(item.pepName))) {
         return false;
       }
-      if (essenceFilter !== 'all' && l.essence !== essenceFilter) return false;
-      if (statusFilter !== 'all' && item.statusKey !== statusFilter) return false;
+      if (selectedEssences.length > 0 && !selectedEssences.includes(l.essence)) return false;
+      if (selectedStatuses.length > 0 && !selectedStatuses.includes(item.statusKey)) return false;
       if (q) {
         const hay = [
           l.nomPerimetre,
@@ -305,7 +320,7 @@ export const PerequationMapView: React.FC<PerequationMapViewProps> = ({
       }
       return true;
     });
-  }, [enrichedLines, dranefFilter, dpanefFilter, pepiniereFilter, essenceFilter, statusFilter, search]);
+  }, [enrichedLines, selectedDranefs, selectedDpanefs, selectedPepinieres, selectedEssences, selectedStatuses, search]);
 
   // DPANEF grouped breakdown table
   const dpanefGroups = useMemo<DpanefGroup[]>(() => {
@@ -589,13 +604,12 @@ export const PerequationMapView: React.FC<PerequationMapViewProps> = ({
     }
 
     // Include remaining-stock nurseries even if not yet linked to filtered lines (when unfiltered or opt links shown)
-    if (showPepinieres && showOptLinks && pepiniereFilter === 'all') {
+    if (showPepinieres && showOptLinks && selectedPepinieres.length === 0) {
+      const essKeySet = new Set(selectedEssences.map((es) => normKey(es)));
       for (const stockInfo of stockByPepKey.values()) {
         if (stockInfo.lat == null || stockInfo.lng == null) continue;
-        if (essenceFilter !== 'all') {
-          const hasEss = Array.from(stockInfo.essences).some(
-            (es) => normKey(es) === normKey(essenceFilter)
-          );
+        if (essKeySet.size > 0) {
+          const hasEss = Array.from(stockInfo.essences).some((es) => essKeySet.has(normKey(es)));
           if (!hasEss) continue;
         }
         registerNursery(stockInfo.name, stockInfo.dranef, stockInfo.lat, stockInfo.lng);
@@ -701,7 +715,7 @@ export const PerequationMapView: React.FC<PerequationMapViewProps> = ({
     if (showPepinieres) {
       for (const [k, nm] of nurseryMeta.entries()) {
         boundsPoints.push([nm.lat, nm.lng]);
-        const isSelected = pepiniereFilter !== 'all' && normKey(pepiniereFilter) === k;
+        const isSelected = selectedPepinieres.some((p) => normKey(p) === k);
         const hasStock = nm.stockRestant > 0;
         const isRec = nm.recommendedQty > 0;
         const size = isSelected ? 16 : hasStock || nm.servedCount > 0 ? 12 : 9;
@@ -755,7 +769,9 @@ export const PerequationMapView: React.FC<PerequationMapViewProps> = ({
         `;
         nMarker.bindPopup(nPopup);
         nMarker.on('click', () => {
-          setPepiniereFilter((prev) => (normKey(prev) === k ? 'all' : nm.name));
+          setSelectedPepinieres((prev) =>
+            prev.length === 1 && normKey(prev[0]) === k ? [] : [nm.name]
+          );
         });
         nMarker.addTo(group);
       }
@@ -775,8 +791,8 @@ export const PerequationMapView: React.FC<PerequationMapViewProps> = ({
     showPepinieres,
     optPlanByLineId,
     stockByPepKey,
-    pepiniereFilter,
-    essenceFilter,
+    selectedPepinieres,
+    selectedEssences,
     activeLineId,
     focusedLineId,
   ]);
@@ -788,11 +804,11 @@ export const PerequationMapView: React.FC<PerequationMapViewProps> = ({
     if (!target) return;
 
     // Reset conflicting filters so the target perimeter is visible
-    if (dranefFilter !== 'all' && dranefFilter !== target.line.dranef) setDranefFilter('all');
-    if (dpanefFilter !== 'all' && dpanefFilter !== target.line.dpanef) setDpanefFilter('all');
-    if (pepiniereFilter !== 'all') setPepiniereFilter('all');
-    if (essenceFilter !== 'all') setEssenceFilter('all');
-    if (statusFilter !== 'all') setStatusFilter('all');
+    if (selectedDranefs.length > 0 && !selectedDranefs.includes(target.line.dranef)) setSelectedDranefs([]);
+    if (selectedDpanefs.length > 0 && !selectedDpanefs.includes(target.line.dpanef)) setSelectedDpanefs([]);
+    if (selectedPepinieres.length > 0) setSelectedPepinieres([]);
+    if (selectedEssences.length > 0) setSelectedEssences([]);
+    if (selectedStatuses.length > 0) setSelectedStatuses([]);
 
     setActiveLineId(focusedLineId);
     const key = `${target.line.dranef || 'Non renseigné'}::${target.line.dpanef || 'Non renseigné'}`;
@@ -825,22 +841,22 @@ export const PerequationMapView: React.FC<PerequationMapViewProps> = ({
   };
 
   const resetFilters = () => {
-    setDranefFilter('all');
-    setDpanefFilter('all');
-    setPepiniereFilter('all');
-    setEssenceFilter('all');
-    setStatusFilter('all');
+    setSelectedDranefs([]);
+    setSelectedDpanefs([]);
+    setSelectedPepinieres([]);
+    setSelectedEssences([]);
+    setSelectedStatuses([]);
     setSearch('');
     setActiveLineId(null);
     onClearFocus?.();
   };
 
   const hasFilters =
-    dranefFilter !== 'all' ||
-    dpanefFilter !== 'all' ||
-    pepiniereFilter !== 'all' ||
-    essenceFilter !== 'all' ||
-    statusFilter !== 'all' ||
+    selectedDranefs.length > 0 ||
+    selectedDpanefs.length > 0 ||
+    selectedPepinieres.length > 0 ||
+    selectedEssences.length > 0 ||
+    selectedStatuses.length > 0 ||
     search.trim() !== '';
 
   const toggleAllDpanefs = (expand: boolean) => {
@@ -962,85 +978,49 @@ export const PerequationMapView: React.FC<PerequationMapViewProps> = ({
       {/* Filters & Layer Toggles Card */}
       <div className="bg-white rounded-xl border border-slate-200 p-4 space-y-3">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
-          <div>
-            <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
-              DRANEF
-            </label>
-            <select
-              value={dranefFilter}
-              onChange={(e) => setDranefFilter(e.target.value)}
-              className="w-full px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-hidden focus:border-rose-400"
-            >
-              <option value="all">Toutes ({dranefOptions.length})</option>
-              {dranefOptions.map((dr) => (
-                <option key={dr} value={dr}>{dr}</option>
-              ))}
-            </select>
-          </div>
+          <MultiSelectFilter
+            label="DRANEF"
+            options={dranefOptions}
+            selected={selectedDranefs}
+            onChange={setSelectedDranefs}
+            allLabel="Toutes"
+            searchPlaceholder="Rechercher une DRANEF..."
+          />
 
-          <div>
-            <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
-              DPANEF
-            </label>
-            <select
-              value={dpanefFilter}
-              onChange={(e) => setDpanefFilter(e.target.value)}
-              className="w-full px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-hidden focus:border-rose-400"
-            >
-              <option value="all">Toutes ({dpanefOptions.length})</option>
-              {dpanefOptions.map((dp) => (
-                <option key={dp} value={dp}>{dp}</option>
-              ))}
-            </select>
-          </div>
+          <MultiSelectFilter
+            label="DPANEF"
+            options={dpanefOptions}
+            selected={selectedDpanefs}
+            onChange={setSelectedDpanefs}
+            allLabel="Toutes"
+            searchPlaceholder="Rechercher une DPANEF..."
+          />
 
-          <div>
-            <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
-              Pépinière
-            </label>
-            <select
-              value={pepiniereFilter}
-              onChange={(e) => setPepiniereFilter(e.target.value)}
-              className="w-full px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-hidden focus:border-rose-400"
-            >
-              <option value="all">Toutes ({pepiniereOptions.length})</option>
-              {pepiniereOptions.map((p) => (
-                <option key={p} value={p}>{p}</option>
-              ))}
-            </select>
-          </div>
+          <MultiSelectFilter
+            label="Pépinière"
+            options={pepiniereOptions}
+            selected={selectedPepinieres}
+            onChange={setSelectedPepinieres}
+            allLabel="Toutes"
+            searchPlaceholder="Rechercher une pépinière..."
+          />
 
-          <div>
-            <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
-              Essence
-            </label>
-            <select
-              value={essenceFilter}
-              onChange={(e) => setEssenceFilter(e.target.value)}
-              className="w-full px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-hidden focus:border-rose-400"
-            >
-              <option value="all">Toutes ({essenceOptions.length})</option>
-              {essenceOptions.map((es) => (
-                <option key={es} value={es}>{es}</option>
-              ))}
-            </select>
-          </div>
+          <MultiSelectFilter
+            label="Essence"
+            options={essenceOptions}
+            selected={selectedEssences}
+            onChange={setSelectedEssences}
+            allLabel="Toutes"
+            searchPlaceholder="Rechercher une essence..."
+          />
 
-          <div>
-            <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
-              État
-            </label>
-            <select
-              value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}
-              className="w-full px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-hidden focus:border-rose-400"
-            >
-              <option value="all">Tous les états</option>
-              <option value="satisfait">Satisfait</option>
-              <option value="partiel">Partiellement satisfait</option>
-              <option value="insatisfait">Insatisfait</option>
-            </select>
-          </div>
+          <MultiSelectFilter
+            label="État"
+            options={statusOptions}
+            selected={selectedStatuses}
+            onChange={setSelectedStatuses}
+            allLabel="Tous les états"
+          />
 
           <div>
             <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">

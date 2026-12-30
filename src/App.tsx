@@ -6,7 +6,6 @@ import { PerequationModule } from './components/PerequationModule';
 import { StockPerequationModule } from './components/StockPerequationModule';
 import { Regarnis2Module } from './components/Regarnis2Module';
 import { TrackingBeBsModule } from './components/TrackingBeBsModule';
-import { CadenceTrendsModule } from './components/CadenceTrendsModule';
 import { TcdEssencesModule } from './components/TcdEssencesModule';
 import { NurseryScoringModule } from './components/NurseryScoringModule';
 import { DrrceApiStatus } from './types/dashboard';
@@ -16,7 +15,6 @@ import {
   Scale,
   Sprout,
   Paperclip,
-  TrendingUp,
   Layers,
   FileCheck2,
   Truck,
@@ -33,8 +31,7 @@ type AppTab =
   | 'tcd_essences'
   | 'nursery_scoring'
   | 'regarnis2'
-  | 'tracking_be_bs'
-  | 'cadence_trends';
+  | 'tracking_be_bs';
 
 const NAV_ITEMS: {
   id: AppTab;
@@ -70,7 +67,7 @@ const NAV_ITEMS: {
   },
   {
     id: 'stock_pereq',
-    label: 'Activité PF & Stock restant',
+    label: 'Diagnostic de la péréquation',
     Icon: Layers,
     activeClass: 'bg-slate-900 text-white border-slate-900 font-semibold',
     activeIconClass: 'text-emerald-300',
@@ -78,7 +75,7 @@ const NAV_ITEMS: {
   },
   {
     id: 'tcd_essences',
-    label: 'TCD Essences',
+    label: 'TDC Essences',
     Icon: TableProperties,
     activeClass: 'bg-teal-50 text-teal-900 border-teal-200 font-semibold',
     activeIconClass: 'text-teal-700',
@@ -91,14 +88,6 @@ const NAV_ITEMS: {
     activeClass: 'bg-amber-50 text-amber-900 border-amber-200 font-semibold',
     activeIconClass: 'text-amber-700',
     inactiveIconClass: 'text-amber-600',
-  },
-  {
-    id: 'cadence_trends',
-    label: 'Courbes & Tendances',
-    Icon: TrendingUp,
-    activeClass: 'bg-emerald-50 text-emerald-900 border-emerald-200 font-semibold',
-    activeIconClass: 'text-emerald-700',
-    inactiveIconClass: 'text-emerald-600',
   },
 ];
 
@@ -377,10 +366,6 @@ export default function App() {
 
         {activeTab === 'tracking_be_bs' && (
           <TrackingBeBsModule syncVersion={syncVersion} />
-        )}
-
-        {activeTab === 'cadence_trends' && (
-          <CadenceTrendsModule syncVersion={syncVersion} />
         )}
       </main>
 

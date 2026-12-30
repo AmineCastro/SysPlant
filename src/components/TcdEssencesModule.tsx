@@ -18,14 +18,19 @@ import {
 import { TcdLotRow, TcdEssencesApiResponse } from '../types/stockPerequation';
 import { PerequationApiResponse, PerequationLigne } from '../types/perequation';
 import { isUnsatisfiedLine, normKey } from '../utils/perequationOptimizer';
+import { MultiSelectFilter, MultiSelectOption } from './MultiSelectFilter';
 
 interface TcdEssencesModuleProps {
   syncVersion?: number;
 }
 
 type TableViewMode = 'grouped' | 'flat';
-type CampagneFilter = 'all' | '2026' | '2025';
-type TicketFilter = 'all' | 'uncovered' | 'partial' | 'covered';
+type TicketStatus = 'uncovered' | 'partial' | 'covered';
+
+const CAMPAGNE_OPTIONS: MultiSelectOption[] = [
+  { value: '2026', label: 'CP-2026' },
+  { value: '2025', label: 'CP-2025 mobilisés' },
+];
 
 interface UnsatisfiedSpeciesTicket {
   essKey: string;
@@ -79,13 +84,13 @@ export const TcdEssencesModule: React.FC<TcdEssencesModuleProps> = ({ syncVersio
   const [lastUpdated, setLastUpdated] = useState<string | null>(null);
 
   const [tableMode, setTableMode] = useState<TableViewMode>('grouped');
-  const [campagneFilter, setCampagneFilter] = useState<CampagneFilter>('all');
-  const [dranefFilter, setDranefFilter] = useState<string>('all');
-  const [essenceFilter, setEssenceFilter] = useState<string>('all');
-  const [marcheFilter, setMarcheFilter] = useState<string>('all');
+  const [selectedCampagnes, setSelectedCampagnes] = useState<string[]>([]);
+  const [selectedDranefs, setSelectedDranefs] = useState<string[]>([]);
+  const [selectedEssences, setSelectedEssences] = useState<string[]>([]);
+  const [selectedMarches, setSelectedMarches] = useState<string[]>([]);
   const [onlyWithRest, setOnlyWithRest] = useState<boolean>(false);
   const [search, setSearch] = useState<string>('');
-  const [ticketFilter, setTicketFilter] = useState<TicketFilter>('all');
+  const [selectedTicketStatuses, setSelectedTicketStatuses] = useState<TicketStatus[]>([]);
   const [ticketSearch, setTicketSearch] = useState<string>('');
 
   const [expandedEssences, setExpandedEssences] = useState<Record<string, boolean>>({});
@@ -123,17 +128,27 @@ export const TcdEssencesModule: React.FC<TcdEssencesModuleProps> = ({ syncVersio
   }, [syncVersion]);
 
   // Filter options
-  const dranefOptions = useMemo(
-    () => Array.from(new Set(tcdLots.map((l) => l.dranefOwner).filter(Boolean))).sort(),
+  const dranefOptions = useMemo<MultiSelectOption[]>(
+    () =>
+      Array.from(new Set(tcdLots.map((l) => l.dranefOwner).filter(Boolean)))
+        .sort()
+        .map((dr) => ({ value: dr, label: dr })),
     [tcdLots]
   );
 
-  const marcheOptions = useMemo(() => {
-    const base = dranefFilter === 'all' ? tcdLots : tcdLots.filter((l) => l.dranefOwner === dranefFilter);
-    return Array.from(new Set(base.map((l) => l.marche).filter(Boolean))).sort();
-  }, [tcdLots, dranefFilter]);
+  const marcheOptions = useMemo<MultiSelectOption[]>(() => {
+    const base =
+      selectedDranefs.length === 0
+        ? tcdLots
+        : tcdLots.filter((l) => selectedDranefs.includes(l.dranefOwner));
+    const vals = new Set<string>(base.map((l) => l.marche).filter(Boolean));
+    for (const m of selectedMarches) vals.add(m);
+    return Array.from(vals)
+      .sort()
+      .map((m) => ({ value: m, label: m }));
+  }, [tcdLots, selectedDranefs, selectedMarches]);
 
-  const essenceOptions = useMemo(() => {
+  const essenceOptions = useMemo<MultiSelectOption[]>(() => {
     const names = new Map<string, string>();
     for (const l of tcdLots) {
       if (l.essence) names.set(normKey(l.essence), l.essence);
@@ -142,18 +157,18 @@ export const TcdEssencesModule: React.FC<TcdEssencesModuleProps> = ({ syncVersio
       if (p.essence && !names.has(normKey(p.essence))) names.set(normKey(p.essence), p.essence);
     }
     return Array.from(names.entries())
-      .map(([key, label]) => ({ key, label }))
+      .map(([value, label]) => ({ value, label, italic: true }))
       .sort((a, b) => a.label.localeCompare(b.label, 'fr'));
   }, [tcdLots, pqLines]);
 
-  // Filtered lots for TCD
+  // Filtered lots for TDC
   const filteredLots = useMemo(() => {
     const q = search.trim().toLowerCase();
     return tcdLots.filter((l) => {
-      if (campagneFilter !== 'all' && l.campagne !== campagneFilter) return false;
-      if (dranefFilter !== 'all' && l.dranefOwner !== dranefFilter) return false;
-      if (marcheFilter !== 'all' && l.marche !== marcheFilter) return false;
-      if (essenceFilter !== 'all' && normKey(l.essence) !== essenceFilter) return false;
+      if (selectedCampagnes.length > 0 && !selectedCampagnes.includes(l.campagne)) return false;
+      if (selectedDranefs.length > 0 && !selectedDranefs.includes(l.dranefOwner)) return false;
+      if (selectedMarches.length > 0 && !selectedMarches.includes(l.marche)) return false;
+      if (selectedEssences.length > 0 && !selectedEssences.includes(normKey(l.essence))) return false;
       if (onlyWithRest && l.sommeRestante <= 0) return false;
       if (q) {
         const hay = `${l.essence} ${l.marche} ${l.dranefOwner} ${l.pepiniere} ${l.identifiantStock}`.toLowerCase();
@@ -161,7 +176,7 @@ export const TcdEssencesModule: React.FC<TcdEssencesModuleProps> = ({ syncVersio
       }
       return true;
     });
-  }, [tcdLots, campagneFilter, dranefFilter, marcheFilter, essenceFilter, onlyWithRest, search]);
+  }, [tcdLots, selectedCampagnes, selectedDranefs, selectedMarches, selectedEssences, onlyWithRest, search]);
 
   // Supply totals per species (from ALL lots matching campagne filter, for Ticket comparison)
   const supplyByEssKeyAll = useMemo(() => {
@@ -170,7 +185,7 @@ export const TcdEssencesModule: React.FC<TcdEssencesModuleProps> = ({ syncVersio
       { restePerequation: number; resteReception: number; sommeRestante: number }
     >();
     for (const l of tcdLots) {
-      if (campagneFilter !== 'all' && l.campagne !== campagneFilter) continue;
+      if (selectedCampagnes.length > 0 && !selectedCampagnes.includes(l.campagne)) continue;
       const k = normKey(l.essence);
       if (!map.has(k)) {
         map.set(k, { restePerequation: 0, resteReception: 0, sommeRestante: 0 });
@@ -181,7 +196,7 @@ export const TcdEssencesModule: React.FC<TcdEssencesModuleProps> = ({ syncVersio
       entry.sommeRestante += l.sommeRestante;
     }
     return map;
-  }, [tcdLots, campagneFilter]);
+  }, [tcdLots, selectedCampagnes]);
 
   // Unsatisfied needs grouped by species (for Tickets & TCD comparison column)
   const unsatisfiedTicketsAll = useMemo<UnsatisfiedSpeciesTicket[]>(() => {
@@ -276,20 +291,27 @@ export const TcdEssencesModule: React.FC<TcdEssencesModuleProps> = ({ syncVersio
     return m;
   }, [unsatisfiedTicketsAll]);
 
-  // Filtered tickets
+  // Tickets synced with selectedEssences (used for status counters & display)
+  const ticketsSyncedByEssence = useMemo(() => {
+    if (selectedEssences.length === 0) return unsatisfiedTicketsAll;
+    const essSet = new Set(selectedEssences);
+    return unsatisfiedTicketsAll.filter((t) => essSet.has(t.essKey));
+  }, [unsatisfiedTicketsAll, selectedEssences]);
+
+  // Filtered tickets (synchronized Essence filter + multi-select status + search)
   const filteredTickets = useMemo(() => {
     const q = ticketSearch.trim().toLowerCase();
-    return unsatisfiedTicketsAll.filter((t) => {
-      if (ticketFilter !== 'all' && t.status !== ticketFilter) return false;
+    return ticketsSyncedByEssence.filter((t) => {
+      if (selectedTicketStatuses.length > 0 && !selectedTicketStatuses.includes(t.status)) return false;
       if (q) {
         const hay = `${t.essence} ${t.dranefs.join(' ')}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
-  }, [unsatisfiedTicketsAll, ticketFilter, ticketSearch]);
+  }, [ticketsSyncedByEssence, selectedTicketStatuses, ticketSearch]);
 
-  // Grouped TCD rows by Essence
+  // Grouped TDC rows by Essence
   const essenceGroups = useMemo<EssenceGroupRow[]>(() => {
     const map = new Map<
       string,
@@ -360,7 +382,7 @@ export const TcdEssencesModule: React.FC<TcdEssencesModuleProps> = ({ syncVersio
       .sort((a, b) => b.sommeRestante - a.sommeRestante || b.qteNotifiee - a.qteNotifiee);
   }, [filteredLots, unsatByEssKey]);
 
-  // Grand Totals for TCD Footer & KPI strip
+  // Grand Totals for TDC Footer & KPI strip
   const totals = useMemo(() => {
     const qteNotifiee = filteredLots.reduce((s, l) => s + l.qteNotifiee, 0);
     const qteReceptionnee = filteredLots.reduce((s, l) => s + l.qteReceptionnee, 0);
@@ -369,9 +391,9 @@ export const TcdEssencesModule: React.FC<TcdEssencesModuleProps> = ({ syncVersio
     const resteReception = filteredLots.reduce((s, l) => s + l.resteReception, 0);
     const sommeRestante = restePerequation + resteReception;
     const totalInsatisfait =
-      essenceFilter !== 'all'
-        ? unsatByEssKey.get(essenceFilter)?.qteManquante || 0
-        : dranefFilter === 'all' && marcheFilter === 'all' && !search.trim()
+      selectedEssences.length > 0
+        ? selectedEssences.reduce((s, k) => s + (unsatByEssKey.get(k)?.qteManquante || 0), 0)
+        : selectedDranefs.length === 0 && selectedMarches.length === 0 && !search.trim()
         ? unsatisfiedTicketsAll.reduce((s, t) => s + t.qteManquante, 0)
         : essenceGroups.reduce((s, g) => s + g.qteManquante, 0);
     const qteResiliee = filteredLots
@@ -395,7 +417,16 @@ export const TcdEssencesModule: React.FC<TcdEssencesModuleProps> = ({ syncVersio
       nbMarches: new Set(filteredLots.map((l) => l.marche)).size,
       nbEssences: essenceGroups.length,
     };
-  }, [filteredLots, essenceGroups, unsatisfiedTicketsAll, unsatByEssKey, essenceFilter, dranefFilter, marcheFilter, search]);
+  }, [
+    filteredLots,
+    essenceGroups,
+    unsatisfiedTicketsAll,
+    unsatByEssKey,
+    selectedEssences,
+    selectedDranefs,
+    selectedMarches,
+    search,
+  ]);
 
   const resiliedMarketsSummary = useMemo(() => {
     const map = new Map<string, { marche: string; pepiniere: string; dranef: string; totalQte: number; details: string[] }>();
@@ -413,6 +444,11 @@ export const TcdEssencesModule: React.FC<TcdEssencesModuleProps> = ({ syncVersio
   }, [tcdLots]);
 
   const totalTicketsDeficit = useMemo(
+    () => filteredTickets.reduce((s, t) => s + t.qteManquante, 0),
+    [filteredTickets]
+  );
+
+  const totalAllTicketsDeficit = useMemo(
     () => unsatisfiedTicketsAll.reduce((s, t) => s + t.qteManquante, 0),
     [unsatisfiedTicketsAll]
   );
@@ -423,28 +459,46 @@ export const TcdEssencesModule: React.FC<TcdEssencesModuleProps> = ({ syncVersio
     setExpandedEssences(next);
   };
 
+  const toggleTicketStatus = (status: TicketStatus) => {
+    setSelectedTicketStatuses((prev) =>
+      prev.includes(status) ? prev.filter((s) => s !== status) : [...prev, status]
+    );
+  };
+
   const hasFilters =
-    campagneFilter !== 'all' ||
-    dranefFilter !== 'all' ||
-    essenceFilter !== 'all' ||
-    marcheFilter !== 'all' ||
+    selectedCampagnes.length > 0 ||
+    selectedDranefs.length > 0 ||
+    selectedEssences.length > 0 ||
+    selectedMarches.length > 0 ||
+    selectedTicketStatuses.length > 0 ||
     onlyWithRest ||
-    search.trim() !== '';
+    search.trim() !== '' ||
+    ticketSearch.trim() !== '';
 
   const resetFilters = () => {
-    setCampagneFilter('all');
-    setDranefFilter('all');
-    setEssenceFilter('all');
-    setMarcheFilter('all');
+    setSelectedCampagnes([]);
+    setSelectedDranefs([]);
+    setSelectedEssences([]);
+    setSelectedMarches([]);
+    setSelectedTicketStatuses([]);
     setOnlyWithRest(false);
     setSearch('');
+    setTicketSearch('');
   };
 
   const handleFilterToSpecies = (essKey: string) => {
-    setEssenceFilter(essKey);
+    setSelectedEssences([essKey]);
     setExpandedEssences((prev) => ({ ...prev, [essKey]: true }));
     setSelectedTicket(null);
     tcdSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const handleToggleSpeciesInFilter = (essKey: string) => {
+    setSelectedEssences((prev) => {
+      if (prev.includes(essKey)) return prev.filter((k) => k !== essKey);
+      return [...prev, essKey];
+    });
+    setExpandedEssences((prev) => ({ ...prev, [essKey]: true }));
   };
 
   const handleExportExcel = () => {
@@ -481,7 +535,7 @@ export const TcdEssencesModule: React.FC<TcdEssencesModuleProps> = ({ syncVersio
       'Somme des deux (Total Restant)': l.sommeRestante,
     }));
 
-    const ticketSheet = unsatisfiedTicketsAll.map((t) => ({
+    const ticketSheet = filteredTickets.map((t) => ({
       Essence: t.essence,
       'Statut couverture':
         t.status === 'covered' ? 'Couvert' : t.status === 'partial' ? 'Partiel' : 'Sans stock',
@@ -496,10 +550,10 @@ export const TcdEssencesModule: React.FC<TcdEssencesModuleProps> = ({ syncVersio
       'DRANEFs concernées': t.dranefs.join(' | '),
     }));
 
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(essenceSheet), 'TCD par Essence');
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(essenceSheet), 'TDC par Essence');
     XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(detailSheet), 'Détail Marchés & Lots');
     XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(ticketSheet), 'Tickets Insatisfaits');
-    XLSX.writeFile(wb, `TCD_Essences_Marches_Restants_${new Date().toISOString().slice(0, 10)}.xlsx`);
+    XLSX.writeFile(wb, `TDC_Essences_Marches_Restants_${new Date().toISOString().slice(0, 10)}.xlsx`);
   };
 
   if (loading && tcdLots.length === 0) {
@@ -507,7 +561,7 @@ export const TcdEssencesModule: React.FC<TcdEssencesModuleProps> = ({ syncVersio
       <div className="bg-white rounded-xl border border-slate-200 p-12 text-center">
         <RefreshCw className="w-6 h-6 text-slate-400 animate-spin mx-auto mb-3" />
         <p className="text-sm font-semibold text-slate-700">
-          Chargement du TCD par essence et des tickets de besoins insatisfaits...
+          Chargement du TDC (Tableau Croisé Dynamique) et des tickets de besoins insatisfaits...
         </p>
       </div>
     );
@@ -521,7 +575,7 @@ export const TcdEssencesModule: React.FC<TcdEssencesModuleProps> = ({ syncVersio
           <div className="flex items-center gap-2">
             <TableProperties className="w-5 h-5 text-slate-800 shrink-0" />
             <h1 className="text-base font-extrabold text-slate-900 tracking-tight">
-              TCD par Essence &amp; Marchés de Fourniture de Plants
+              TDC — Tableau Croisé Dynamique par Essence &amp; Marchés de Fourniture
             </h1>
           </div>
           <p className="text-xs text-slate-500">
@@ -537,7 +591,7 @@ export const TcdEssencesModule: React.FC<TcdEssencesModuleProps> = ({ syncVersio
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-800 text-xs font-bold whitespace-nowrap shrink-0 transition-colors"
           >
             <AlertTriangle className="w-3.5 h-3.5 text-rose-600" />
-            <span>Tickets Insatisfaits ({unsatisfiedTicketsAll.length})</span>
+            <span>Tickets Insatisfaits ({filteredTickets.length})</span>
             <ArrowDown className="w-3 h-3" />
           </button>
 
@@ -649,10 +703,10 @@ export const TcdEssencesModule: React.FC<TcdEssencesModuleProps> = ({ syncVersio
         </div>
       </div>
 
-      {/* SECTION 1: TCD TABLE BY ESSENCE & MARCHE */}
-      <div ref={tcdSectionRef} className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+      {/* SECTION 1: TDC TABLE BY ESSENCE & MARCHE */}
+      <div ref={tcdSectionRef} className="bg-white rounded-xl border border-slate-200">
         {/* Controls & Filters */}
-        <div className="p-4 border-b border-slate-200 space-y-3">
+        <div className="p-4 border-b border-slate-200 space-y-3 rounded-t-xl">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="inline-flex items-center p-1 bg-slate-100 rounded-lg border border-slate-200">
               <button
@@ -721,68 +775,40 @@ export const TcdEssencesModule: React.FC<TcdEssencesModuleProps> = ({ syncVersio
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
-            <div>
-              <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
-                Campagne
-              </label>
-              <select
-                value={campagneFilter}
-                onChange={(e) => setCampagneFilter(e.target.value as CampagneFilter)}
-                className="w-full px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-hidden focus:border-slate-500"
-              >
-                <option value="all">CP-2026 + lots 2025 mobilisés</option>
-                <option value="2026">CP-2026 uniquement</option>
-                <option value="2025">CP-2025 mobilisés</option>
-              </select>
-            </div>
+            <MultiSelectFilter
+              label="Campagne"
+              options={CAMPAGNE_OPTIONS}
+              selected={selectedCampagnes}
+              onChange={setSelectedCampagnes}
+              allLabel="Toutes"
+            />
 
-            <div>
-              <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
-                DRANEF
-              </label>
-              <select
-                value={dranefFilter}
-                onChange={(e) => setDranefFilter(e.target.value)}
-                className="w-full px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-hidden focus:border-slate-500"
-              >
-                <option value="all">Toutes ({dranefOptions.length})</option>
-                {dranefOptions.map((dr) => (
-                  <option key={dr} value={dr}>{dr}</option>
-                ))}
-              </select>
-            </div>
+            <MultiSelectFilter
+              label="DRANEF"
+              options={dranefOptions}
+              selected={selectedDranefs}
+              onChange={setSelectedDranefs}
+              allLabel="Toutes"
+              searchPlaceholder="Rechercher une DRANEF..."
+            />
 
-            <div>
-              <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
-                Essence
-              </label>
-              <select
-                value={essenceFilter}
-                onChange={(e) => setEssenceFilter(e.target.value)}
-                className="w-full px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-hidden focus:border-slate-500"
-              >
-                <option value="all">Toutes ({essenceOptions.length})</option>
-                {essenceOptions.map((es) => (
-                  <option key={es.key} value={es.key}>{es.label}</option>
-                ))}
-              </select>
-            </div>
+            <MultiSelectFilter
+              label="Essence (synchro Tickets)"
+              options={essenceOptions}
+              selected={selectedEssences}
+              onChange={setSelectedEssences}
+              allLabel="Toutes"
+              searchPlaceholder="Rechercher une essence..."
+            />
 
-            <div>
-              <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
-                Marché de Fourniture
-              </label>
-              <select
-                value={marcheFilter}
-                onChange={(e) => setMarcheFilter(e.target.value)}
-                className="w-full px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-hidden focus:border-slate-500"
-              >
-                <option value="all">Tous ({marcheOptions.length})</option>
-                {marcheOptions.map((m) => (
-                  <option key={m} value={m}>{m}</option>
-                ))}
-              </select>
-            </div>
+            <MultiSelectFilter
+              label="Marché de Fourniture"
+              options={marcheOptions}
+              selected={selectedMarches}
+              onChange={setSelectedMarches}
+              allLabel="Tous"
+              searchPlaceholder="Rechercher un marché..."
+            />
 
             <div>
               <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
@@ -803,7 +829,7 @@ export const TcdEssencesModule: React.FC<TcdEssencesModuleProps> = ({ syncVersio
         </div>
 
         {/* Pivot Table */}
-        <div className="overflow-x-auto max-h-[620px] overflow-y-auto">
+        <div className="overflow-x-auto max-h-[620px] overflow-y-auto rounded-b-xl">
           {tableMode === 'grouped' ? (
             <table className="w-full text-left border-collapse text-xs">
               <thead className="sticky top-0 z-10 bg-slate-100 border-b border-slate-300">
@@ -1047,60 +1073,97 @@ export const TcdEssencesModule: React.FC<TcdEssencesModuleProps> = ({ syncVersio
 
       {/* SECTION 2: TICKETS — BESOINS INSATISFAITS PAR ESPÈCE */}
       <div ref={ticketsSectionRef} className="space-y-3 pt-1">
-        <div className="bg-white rounded-xl border border-slate-200 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          <div>
-            <div className="flex items-center gap-2">
-              <Layers className="w-4 h-4 text-rose-600" />
-              <h2 className="text-sm font-extrabold uppercase tracking-wider text-slate-900">
-                Tickets : Besoins insatisfaits par Espèce ({unsatisfiedTicketsAll.length})
-              </h2>
+        <div className="bg-white rounded-xl border border-slate-200 p-4 flex flex-col gap-3">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div>
+              <div className="flex items-center gap-2">
+                <Layers className="w-4 h-4 text-rose-600" />
+                <h2 className="text-sm font-extrabold uppercase tracking-wider text-slate-900">
+                  Tickets : Besoins insatisfaits par Espèce ({filteredTickets.length}
+                  {selectedEssences.length > 0 || selectedTicketStatuses.length > 0 || ticketSearch.trim()
+                    ? ` / ${unsatisfiedTicketsAll.length}`
+                    : ''}
+                  )
+                </h2>
+              </div>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Déficit affiché après péréquation définitive :{' '}
+                <strong className="font-mono tabular-nums text-rose-700">{fmt(totalTicketsDeficit)} plants</strong>
+                {totalTicketsDeficit !== totalAllTicketsDeficit && (
+                  <span className="text-slate-400"> (sur {fmt(totalAllTicketsDeficit)} au total)</span>
+                )}
+                . Le filtre Essence est synchronisé avec le TDC.
+              </p>
             </div>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Déficit global après péréquation définitive :{' '}
-              <strong className="font-mono tabular-nums text-rose-700">{fmt(totalTicketsDeficit)} plants</strong>.
-              Cliquez sur un ticket pour voir les périmètres concernés ou filtrer le TCD.
-            </p>
-          </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            {[
-              { id: 'all', label: `Tous (${unsatisfiedTicketsAll.length})` },
-              {
-                id: 'uncovered',
-                label: `Sans stock (${unsatisfiedTicketsAll.filter((t) => t.status === 'uncovered').length})`,
-              },
-              {
-                id: 'partial',
-                label: `Partiels (${unsatisfiedTicketsAll.filter((t) => t.status === 'partial').length})`,
-              },
-              {
-                id: 'covered',
-                label: `Couverts (${unsatisfiedTicketsAll.filter((t) => t.status === 'covered').length})`,
-              },
-            ].map((btn) => (
+            <div className="flex flex-wrap items-center gap-2">
               <button
-                key={btn.id}
                 type="button"
-                onClick={() => setTicketFilter(btn.id as TicketFilter)}
+                onClick={() => setSelectedTicketStatuses([])}
                 className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors whitespace-nowrap shrink-0 border ${
-                  ticketFilter === btn.id
+                  selectedTicketStatuses.length === 0
                     ? 'bg-slate-900 text-white border-slate-900'
                     : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                 }`}
               >
-                {btn.label}
+                Tous ({ticketsSyncedByEssence.length})
               </button>
-            ))}
+              {(
+                [
+                  {
+                    id: 'uncovered' as TicketStatus,
+                    label: `Sans stock (${ticketsSyncedByEssence.filter((t) => t.status === 'uncovered').length})`,
+                    activeClass: 'bg-rose-700 text-white border-rose-700',
+                  },
+                  {
+                    id: 'partial' as TicketStatus,
+                    label: `Partiels (${ticketsSyncedByEssence.filter((t) => t.status === 'partial').length})`,
+                    activeClass: 'bg-amber-600 text-white border-amber-600',
+                  },
+                  {
+                    id: 'covered' as TicketStatus,
+                    label: `Couverts (${ticketsSyncedByEssence.filter((t) => t.status === 'covered').length})`,
+                    activeClass: 'bg-emerald-700 text-white border-emerald-700',
+                  },
+                ]
+              ).map((btn) => {
+                const isActive = selectedTicketStatuses.includes(btn.id);
+                return (
+                  <button
+                    key={btn.id}
+                    type="button"
+                    onClick={() => toggleTicketStatus(btn.id)}
+                    className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors whitespace-nowrap shrink-0 border ${
+                      isActive
+                        ? btn.activeClass
+                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                    }`}
+                  >
+                    {btn.label}
+                  </button>
+                );
+              })}
 
-            <div className="relative">
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={ticketSearch}
-                onChange={(e) => setTicketSearch(e.target.value)}
-                placeholder="Filtrer espèce ou DRANEF..."
-                className="w-48 pl-8 pr-2.5 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-hidden focus:border-rose-400"
+              <MultiSelectFilter
+                options={essenceOptions}
+                selected={selectedEssences}
+                onChange={setSelectedEssences}
+                allLabel="Toutes essences"
+                searchPlaceholder="Rechercher une essence..."
+                align="right"
+                className="w-52"
               />
+
+              <div className="relative">
+                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={ticketSearch}
+                  onChange={(e) => setTicketSearch(e.target.value)}
+                  placeholder="Filtrer espèce ou DRANEF..."
+                  className="w-48 pl-8 pr-2.5 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-hidden focus:border-rose-400"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -1113,6 +1176,7 @@ export const TcdEssencesModule: React.FC<TcdEssencesModuleProps> = ({ syncVersio
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
             {filteredTickets.map((ticket) => {
+              const isSelectedEss = selectedEssences.includes(ticket.essKey);
               const barColor =
                 ticket.status === 'covered'
                   ? 'bg-emerald-600'
@@ -1137,7 +1201,11 @@ export const TcdEssencesModule: React.FC<TcdEssencesModuleProps> = ({ syncVersio
                   key={ticket.essKey}
                   type="button"
                   onClick={() => setSelectedTicket(ticket)}
-                  className="text-left bg-white rounded-xl border border-slate-200 hover:border-rose-300 p-4 transition-colors flex flex-col justify-between gap-3 group"
+                  className={`text-left bg-white rounded-xl border p-4 transition-colors flex flex-col justify-between gap-3 group ${
+                    isSelectedEss
+                      ? 'border-teal-500 ring-1 ring-teal-300 bg-teal-50/20'
+                      : 'border-slate-200 hover:border-rose-300'
+                  }`}
                 >
                   <div className="space-y-1.5 w-full">
                     <div className="flex items-start justify-between gap-2">
@@ -1235,12 +1303,23 @@ export const TcdEssencesModule: React.FC<TcdEssencesModuleProps> = ({ syncVersio
                 <h3 className="text-base font-extrabold italic">{selectedTicket.essence}</h3>
               </div>
               <div className="flex items-center gap-2">
+                {selectedEssences.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => handleToggleSpeciesInFilter(selectedTicket.essKey)}
+                    className="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold whitespace-nowrap"
+                  >
+                    {selectedEssences.includes(selectedTicket.essKey)
+                      ? 'Retirer du filtre'
+                      : 'Ajouter au filtre'}
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => handleFilterToSpecies(selectedTicket.essKey)}
                   className="px-3 py-1.5 rounded-lg bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold whitespace-nowrap"
                 >
-                  Filtrer le TCD sur cette espèce
+                  Filtrer le TDC sur cette espèce
                 </button>
                 <button
                   type="button"
