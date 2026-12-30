@@ -8,6 +8,7 @@ import { Regarnis2Module } from './components/Regarnis2Module';
 import { TrackingBeBsModule } from './components/TrackingBeBsModule';
 import { TcdEssencesModule } from './components/TcdEssencesModule';
 import { NurseryScoringModule } from './components/NurseryScoringModule';
+import { SchemaOptimisationModule } from './components/SchemaOptimisationModule';
 import { DrrceApiStatus } from './types/dashboard';
 import {
   RefreshCw,
@@ -23,10 +24,12 @@ import {
   Award,
   Menu,
   X,
+  GitFork,
 } from 'lucide-react';
 
 type AppTab =
   | 'perequation'
+  | 'schema_optimisation'
   | 'stock_pereq'
   | 'tcd_essences'
   | 'nursery_scoring'
@@ -64,6 +67,14 @@ const NAV_ITEMS: {
     activeClass: 'bg-rose-50 text-rose-800 border-rose-200 font-semibold',
     activeIconClass: 'text-rose-600',
     inactiveIconClass: 'text-rose-500',
+  },
+  {
+    id: 'schema_optimisation',
+    label: 'Schéma Optimisation',
+    Icon: GitFork,
+    activeClass: 'bg-teal-50 text-teal-900 border-teal-200 font-semibold',
+    activeIconClass: 'text-teal-700',
+    inactiveIconClass: 'text-teal-600',
   },
   {
     id: 'stock_pereq',
@@ -346,6 +357,10 @@ export default function App() {
       <main className="flex-1 w-full max-w-[1600px] mx-auto px-4 sm:px-6 py-5">
         {activeTab === 'perequation' && (
           <PerequationModule syncVersion={syncVersion} />
+        )}
+
+        {activeTab === 'schema_optimisation' && (
+          <SchemaOptimisationModule syncVersion={syncVersion} />
         )}
 
         {activeTab === 'stock_pereq' && (
