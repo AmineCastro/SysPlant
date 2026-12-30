@@ -38,7 +38,8 @@ export interface PerequationLigne {
   identifiantStock: string;            // 13. Identifiant stock
   besoinInitial: number;               // 14. Besoin initial (reflète exactement le % calculé pour les regarnis)
   qteAllouee: number;                  // 15. Qté allouée
-  qteEnlevee: number;                  // 16. Qté enlevée
+  qteAenlever?: number;                // Qté à enlever (CLigneEnlevement liée)
+  qteEnlevee: number;                  // 16. Qté enlevée (CBonSortieLigne liée)
   qteRecuperee: number;                // 17. Qté récupérée
   qteManquante: number;                // 18. Qté manquant
   etat: 'Satisfait' | 'Partiellement satisfait' | 'Insatisfait' | string; // 19. État
@@ -85,6 +86,8 @@ export interface SupplyMarketRow {
   pepiniere: string;
   essence: string;
   qteNotifiee: number;
+  isResilie?: boolean;
+  statut?: string;
 }
 
 export interface ConfrontationEssenceRow {

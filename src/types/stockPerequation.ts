@@ -115,6 +115,8 @@ export interface TcdLotRow {
   restePerequation: number;
   resteReception: number;
   sommeRestante: number;
+  isResilie?: boolean;
+  statutMarche?: string;
   nbLignesPF: number;
   lastActivityAt: string | null;
 }

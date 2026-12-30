@@ -280,6 +280,7 @@ export const PerequationModule: React.FC<PerequationModuleProps> = ({ onBackToDa
     const totalLines = filteredLines.length;
     const totalBesoins = filteredLines.reduce((s, l) => s + (l.besoinInitial || l.qteBesoinReel || 0), 0);
     const totalAlloue = filteredLines.reduce((s, l) => s + (l.qteAllouee || 0), 0);
+    const totalAenlever = filteredLines.reduce((s, l) => s + (l.qteAenlever || 0), 0);
     const totalEnlevee = filteredLines.reduce((s, l) => s + (l.qteEnlevee || 0), 0);
     const totalRecuperee = filteredLines.reduce((s, l) => s + (l.qteRecuperee || 0), 0);
     const totalManquant = filteredLines.reduce((s, l) => s + (l.qteManquante || 0), 0);
@@ -294,6 +295,7 @@ export const PerequationModule: React.FC<PerequationModuleProps> = ({ onBackToDa
       totalLines,
       totalBesoins,
       totalAlloue,
+      totalAenlever,
       totalEnlevee,
       totalRecuperee,
       totalManquant,
@@ -438,8 +440,10 @@ export const PerequationModule: React.FC<PerequationModuleProps> = ({ onBackToDa
           });
         }
         const entry = map.get(key)!;
-        entry.qteNotifiee += s.qteNotifiee || 0;
-        entry.marchesSet.add(s.marche);
+        if (!s.isResilie) {
+          entry.qteNotifiee += s.qteNotifiee || 0;
+        }
+        entry.marchesSet.add(s.isResilie ? `${s.marche} (Résilié)` : s.marche);
         entry.titulairesSet.add(s.titulaire);
         entry.pepinieresSet.add(s.pepiniere);
       });
@@ -623,6 +627,7 @@ export const PerequationModule: React.FC<PerequationModuleProps> = ({ onBackToDa
       'Identifiant stock': l.identifiantStock,
       'Besoin initial': l.besoinInitial,
       'Qté allouée': l.qteAllouee,
+      'Qté à enlever': l.qteAenlever || 0,
       'Qté enlevée': l.qteEnlevee,
       'Qté récupérée': l.qteRecuperee,
       'Qté manquant': l.qteManquante,
@@ -674,6 +679,7 @@ export const PerequationModule: React.FC<PerequationModuleProps> = ({ onBackToDa
       'Identifiant stock',
       'Besoin initial',
       'Qté allouée',
+      'Qté à enlever',
       'Qté enlevée',
       'Qté récupérée',
       'Qté manquant',
@@ -697,6 +703,7 @@ export const PerequationModule: React.FC<PerequationModuleProps> = ({ onBackToDa
       `"${l.identifiantStock}"`,
       l.besoinInitial,
       l.qteAllouee,
+      l.qteAenlever || 0,
       l.qteEnlevee,
       l.qteRecuperee,
       l.qteManquante,
@@ -747,6 +754,7 @@ export const PerequationModule: React.FC<PerequationModuleProps> = ({ onBackToDa
     const marketsSheet = SUPPLY_MARKETS_2026.map((m) => ({
       'DRANEF': m.dranef,
       'Marché de Fourniture': m.marche,
+      'Statut': m.isResilie ? 'Résilié' : 'Actif',
       'Titulaire': m.titulaire,
       'Pépinière': m.pepiniere,
       'Essence': m.essence,
@@ -1391,10 +1399,23 @@ export const PerequationModule: React.FC<PerequationModuleProps> = ({ onBackToDa
                     </div>
                   </th>
 
+                  {/* Column 15b: Qté à enlever (BE) */}
+                  <th
+                    onClick={() => handleSort('qteAenlever')}
+                    className="py-3 px-2 text-right cursor-pointer hover:bg-amber-100/80 transition-colors font-black text-amber-950 bg-amber-50/70"
+                    title="Quantité à enlever issue des lignes de Bons d'Enlèvement (CLigneEnlevement)"
+                  >
+                    <div className="flex items-center justify-end gap-1">
+                      <span>Qté à enlever</span>
+                      <ArrowUpDown className="w-3 h-3 text-slate-400" />
+                    </div>
+                  </th>
+
                   {/* Column 16: Qté enlevée */}
                   <th 
                     onClick={() => handleSort('qteEnlevee')}
                     className="py-3 px-2 text-right cursor-pointer hover:bg-blue-200/80 transition-colors font-black text-blue-950 bg-blue-100/50"
+                    title="Quantité réellement sortie issue des Bons de Sortie (CBonSortieLigne)"
                   >
                     <div className="flex items-center justify-end gap-1">
                       <span>Qté enlevée</span>
@@ -1445,7 +1466,7 @@ export const PerequationModule: React.FC<PerequationModuleProps> = ({ onBackToDa
               <tbody className="divide-y divide-slate-200 bg-white">
                 {paginatedLines.length === 0 ? (
                   <tr>
-                    <td colSpan={20} className="py-16 text-center text-slate-400">
+                    <td colSpan={21} className="py-16 text-center text-slate-400">
                       <div className="max-w-md mx-auto space-y-2">
                         <AlertTriangle className="w-8 h-8 text-amber-500 mx-auto" />
                         <p className="font-bold text-slate-700">Aucun périmètre trouvé</p>
@@ -1569,6 +1590,11 @@ export const PerequationModule: React.FC<PerequationModuleProps> = ({ onBackToDa
                           {l.qteAllouee.toLocaleString('fr-FR')}
                         </td>
 
+                        {/* 15b. Qté à enlever (BE) */}
+                        <td className="py-2.5 px-2 text-right font-mono font-bold text-amber-900 bg-amber-50/30">
+                          {l.qteAenlever ? l.qteAenlever.toLocaleString('fr-FR') : '0'}
+                        </td>
+
                         {/* 16. Qté enlevée */}
                         <td className="py-2.5 px-2 text-right font-mono font-bold text-blue-900 bg-blue-50/30">
                           {l.qteEnlevee ? l.qteEnlevee.toLocaleString('fr-FR') : '0'}
@@ -1638,6 +1664,10 @@ export const PerequationModule: React.FC<PerequationModuleProps> = ({ onBackToDa
                   {/* Total Qté allouée */}
                   <td className="py-3 px-3 text-right font-mono font-black text-rose-300 bg-slate-800">
                     {dynamicKPIs.totalAlloue.toLocaleString('fr-FR')}
+                  </td>
+                  {/* Total Qté à enlever */}
+                  <td className="py-3 px-2 text-right font-mono font-black text-amber-200 bg-slate-800">
+                    {dynamicKPIs.totalAenlever.toLocaleString('fr-FR')}
                   </td>
                   {/* Total Qté enlevée */}
                   <td className="py-3 px-2 text-right font-mono font-black text-blue-300 bg-slate-800">

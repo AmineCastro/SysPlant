@@ -1,66 +1,8 @@
 {
   "success": true,
   "source": "drrce_live",
-  "lastUpdated": "2026-12-28T15:17:07.217Z",
+  "lastUpdated": "2026-12-30T15:07:11.413Z",
   "dranefs": [
-    {
-      "dranef": "L'Oriental",
-      "dossierId": "6ac8f4255890d7d59",
-      "dossierCode": "PF00028",
-      "dossierEtat": "validé",
-      "campagne": "2026",
-      "workStatus": "actif_valide",
-      "lignesTotal": 82,
-      "lignesAllouees": 75,
-      "besoinPF": 2240469,
-      "qteManquantePF": 204330,
-      "tauxCouvertureBesoin": 86,
-      "stockReceptionne": 2042988,
-      "stockAllouePropre": 1620807,
-      "stockAlloueInterRecu": 305802,
-      "stockAlloueInterCede": 0,
-      "totalAllouePF": 1926609,
-      "qteReserveeDefinitive": 1231914,
-      "qteLivree": 261669,
-      "stockRestantAvantEpuisement": 422181,
-      "tauxConsommationStock": 79.3,
-      "lotsTotal": 17,
-      "lotsEpuises": 2,
-      "lotsCritiques": 3,
-      "lotsEnCours": 8,
-      "lotsIntacts": 4,
-      "lotsMobilisesAnterieurs": 2,
-      "lastActivityAt": "2026-12-25 09:54:54"
-    },
-    {
-      "dranef": "Béni Mellal-Khénifra",
-      "dossierId": "6ab29d3547fca63c7",
-      "dossierCode": "PF00006",
-      "dossierEtat": "validé",
-      "campagne": "2026",
-      "workStatus": "actif_valide",
-      "lignesTotal": 90,
-      "lignesAllouees": 59,
-      "besoinPF": 2171858,
-      "qteManquantePF": 756869,
-      "tauxCouvertureBesoin": 59.5,
-      "stockReceptionne": 1550000,
-      "stockAllouePropre": 1292897,
-      "stockAlloueInterRecu": 0,
-      "stockAlloueInterCede": 0,
-      "totalAllouePF": 1292897,
-      "qteReserveeDefinitive": 0,
-      "qteLivree": 0,
-      "stockRestantAvantEpuisement": 257103,
-      "tauxConsommationStock": 83.4,
-      "lotsTotal": 8,
-      "lotsEpuises": 0,
-      "lotsCritiques": 4,
-      "lotsEnCours": 3,
-      "lotsIntacts": 1,
-      "lotsMobilisesAnterieurs": 0,
-      "lastActivityAt": "2026-12-24 20:00:38"
-    },
     {
       "dranef": "Drâa-Tafilalet",
       "dossierId": "6ad61ea55016882c4",
@@ -69,55 +11,26 @@
       "campagne": "2026",
       "workStatus": "actif_valide",
       "lignesTotal": 73,
-      "lignesAllouees": 45,
+      "lignesAllouees": 46,
       "besoinPF": 2147923,
-      "qteManquantePF": 931691,
-      "tauxCouvertureBesoin": 56.6,
-      "stockReceptionne": 1219000,
-      "stockAllouePropre": 1216232,
+      "qteManquantePF": 888469,
+      "tauxCouvertureBesoin": 58.6,
+      "stockReceptionne": 1326000,
+      "stockAllouePropre": 1259454,
       "stockAlloueInterRecu": 0,
       "stockAlloueInterCede": 0,
-      "totalAllouePF": 1216232,
-      "qteReserveeDefinitive": 0,
+      "totalAllouePF": 1259454,
+      "qteReserveeDefinitive": 390920,
       "qteLivree": 0,
-      "stockRestantAvantEpuisement": 2768,
-      "tauxConsommationStock": 99.8,
+      "stockRestantAvantEpuisement": 66546,
+      "tauxConsommationStock": 95,
       "lotsTotal": 5,
-      "lotsEpuises": 4,
-      "lotsCritiques": 1,
-      "lotsEnCours": 0,
+      "lotsEpuises": 2,
+      "lotsCritiques": 2,
+      "lotsEnCours": 1,
       "lotsIntacts": 0,
       "lotsMobilisesAnterieurs": 0,
-      "lastActivityAt": "2026-12-28 13:44:32"
-    },
-    {
-      "dranef": "Souss-Massa",
-      "dossierId": "6ad2122dbf4c78048",
-      "dossierCode": "PF00032",
-      "dossierEtat": "validé",
-      "campagne": "2026",
-      "workStatus": "actif_valide",
-      "lignesTotal": 103,
-      "lignesAllouees": 72,
-      "besoinPF": 1822552,
-      "qteManquantePF": 679005,
-      "tauxCouvertureBesoin": 62.7,
-      "stockReceptionne": 1224097,
-      "stockAllouePropre": 1143547,
-      "stockAlloueInterRecu": 0,
-      "stockAlloueInterCede": 0,
-      "totalAllouePF": 1143547,
-      "qteReserveeDefinitive": 330747,
-      "qteLivree": 49577,
-      "stockRestantAvantEpuisement": 80550,
-      "tauxConsommationStock": 93.4,
-      "lotsTotal": 10,
-      "lotsEpuises": 5,
-      "lotsCritiques": 2,
-      "lotsEnCours": 2,
-      "lotsIntacts": 1,
-      "lotsMobilisesAnterieurs": 0,
-      "lastActivityAt": "2026-12-23 15:14:38"
+      "lastActivityAt": "2026-12-30 12:13:37"
     },
     {
       "dranef": "Marrakech-Safi",
@@ -165,8 +78,8 @@
       "stockAlloueInterRecu": 0,
       "stockAlloueInterCede": 0,
       "totalAllouePF": 493839,
-      "qteReserveeDefinitive": 130772,
-      "qteLivree": 0,
+      "qteReserveeDefinitive": 239228,
+      "qteLivree": 26250,
       "stockRestantAvantEpuisement": 461433,
       "tauxConsommationStock": 51.7,
       "lotsTotal": 10,
@@ -207,33 +120,120 @@
       "lastActivityAt": "2026-12-23 13:59:57"
     },
     {
+      "dranef": "L'Oriental",
+      "dossierId": "6ac8f4255890d7d59",
+      "dossierCode": "PF00028",
+      "dossierEtat": "draft",
+      "campagne": "2026",
+      "workStatus": "actif_en_cours",
+      "lignesTotal": 84,
+      "lignesAllouees": 76,
+      "besoinPF": 2241699,
+      "qteManquantePF": 205380,
+      "tauxCouvertureBesoin": 86,
+      "stockReceptionne": 2065282,
+      "stockAllouePropre": 1620987,
+      "stockAlloueInterRecu": 305802,
+      "stockAlloueInterCede": 0,
+      "totalAllouePF": 1926789,
+      "qteReserveeDefinitive": 1319321,
+      "qteLivree": 321467,
+      "stockRestantAvantEpuisement": 444295,
+      "tauxConsommationStock": 78.5,
+      "lotsTotal": 17,
+      "lotsEpuises": 2,
+      "lotsCritiques": 3,
+      "lotsEnCours": 8,
+      "lotsIntacts": 4,
+      "lotsMobilisesAnterieurs": 2,
+      "lastActivityAt": "2026-12-30 13:54:28"
+    },
+    {
+      "dranef": "Béni Mellal-Khénifra",
+      "dossierId": "6ab29d3547fca63c7",
+      "dossierCode": "PF00006",
+      "dossierEtat": "draft",
+      "campagne": "2026",
+      "workStatus": "actif_en_cours",
+      "lignesTotal": 90,
+      "lignesAllouees": 59,
+      "besoinPF": 2171858,
+      "qteManquantePF": 756869,
+      "tauxCouvertureBesoin": 59.5,
+      "stockReceptionne": 1550000,
+      "stockAllouePropre": 1292897,
+      "stockAlloueInterRecu": 0,
+      "stockAlloueInterCede": 0,
+      "totalAllouePF": 1292897,
+      "qteReserveeDefinitive": 0,
+      "qteLivree": 0,
+      "stockRestantAvantEpuisement": 257103,
+      "tauxConsommationStock": 83.4,
+      "lotsTotal": 8,
+      "lotsEpuises": 0,
+      "lotsCritiques": 4,
+      "lotsEnCours": 3,
+      "lotsIntacts": 1,
+      "lotsMobilisesAnterieurs": 0,
+      "lastActivityAt": "2026-12-30 14:49:25"
+    },
+    {
+      "dranef": "Souss-Massa",
+      "dossierId": "6ad2122dbf4c78048",
+      "dossierCode": "PF00032",
+      "dossierEtat": "draft",
+      "campagne": "2026",
+      "workStatus": "actif_en_cours",
+      "lignesTotal": 103,
+      "lignesAllouees": 72,
+      "besoinPF": 1822552,
+      "qteManquantePF": 679005,
+      "tauxCouvertureBesoin": 62.7,
+      "stockReceptionne": 1224097,
+      "stockAllouePropre": 1143547,
+      "stockAlloueInterRecu": 0,
+      "stockAlloueInterCede": 0,
+      "totalAllouePF": 1143547,
+      "qteReserveeDefinitive": 330747,
+      "qteLivree": 82773,
+      "stockRestantAvantEpuisement": 80550,
+      "tauxConsommationStock": 93.4,
+      "lotsTotal": 10,
+      "lotsEpuises": 5,
+      "lotsCritiques": 2,
+      "lotsEnCours": 2,
+      "lotsIntacts": 1,
+      "lotsMobilisesAnterieurs": 0,
+      "lastActivityAt": "2026-12-30 11:42:08"
+    },
+    {
       "dranef": "Fès-Meknès",
       "dossierId": "6ac915afa54239f5c",
       "dossierCode": "PF00029",
       "dossierEtat": "draft",
       "campagne": "2026",
       "workStatus": "actif_en_cours",
-      "lignesTotal": 68,
-      "lignesAllouees": 58,
-      "besoinPF": 1681171,
-      "qteManquantePF": 387780,
-      "tauxCouvertureBesoin": 73.8,
+      "lignesTotal": 64,
+      "lignesAllouees": 52,
+      "besoinPF": 1601955,
+      "qteManquantePF": 406187,
+      "tauxCouvertureBesoin": 70.3,
       "stockReceptionne": 2337334,
-      "stockAllouePropre": 1240313,
+      "stockAllouePropre": 1126218,
       "stockAlloueInterRecu": 0,
       "stockAlloueInterCede": 305802,
-      "totalAllouePF": 1240313,
-      "qteReserveeDefinitive": 566942,
-      "qteLivree": 57080,
-      "stockRestantAvantEpuisement": 791219,
-      "tauxConsommationStock": 66.1,
+      "totalAllouePF": 1126218,
+      "qteReserveeDefinitive": 1008537,
+      "qteLivree": 77520,
+      "stockRestantAvantEpuisement": 905314,
+      "tauxConsommationStock": 61.3,
       "lotsTotal": 19,
-      "lotsEpuises": 3,
-      "lotsCritiques": 2,
-      "lotsEnCours": 12,
+      "lotsEpuises": 1,
+      "lotsCritiques": 3,
+      "lotsEnCours": 13,
       "lotsIntacts": 2,
       "lotsMobilisesAnterieurs": 0,
-      "lastActivityAt": "2026-12-28 14:38:37"
+      "lastActivityAt": "2026-12-30 12:05:09"
     },
     {
       "dranef": "Grand Casablanca-Settat",
@@ -252,7 +252,7 @@
       "stockAlloueInterRecu": 0,
       "stockAlloueInterCede": 0,
       "totalAllouePF": 514226,
-      "qteReserveeDefinitive": 0,
+      "qteReserveeDefinitive": 11073,
       "qteLivree": 0,
       "stockRestantAvantEpuisement": 627976,
       "tauxConsommationStock": 45,
@@ -376,7 +376,7 @@
         "L'Oriental"
       ],
       "isInterDranef": true,
-      "lastActivityAt": "2026-12-24 16:00:43"
+      "lastActivityAt": "2026-12-30 11:51:13"
     },
     {
       "id": "b49fa2bfcdac11f1a",
@@ -401,7 +401,7 @@
         "L'Oriental"
       ],
       "isInterDranef": true,
-      "lastActivityAt": "2026-12-24 16:00:43"
+      "lastActivityAt": "2026-12-30 11:51:13"
     },
     {
       "id": "323a05a4e54111f1a",
@@ -426,7 +426,7 @@
         "L'Oriental"
       ],
       "isInterDranef": true,
-      "lastActivityAt": "2026-12-24 16:00:43"
+      "lastActivityAt": "2026-12-30 11:51:13"
     },
     {
       "id": "b49f9ab9cdac11f1a",
@@ -441,7 +441,7 @@
       "qteReceptionnee": 61250,
       "qteAlloueePF": 38602,
       "qteReserveeEspo": 38552,
-      "qteReserveeDefinitive": 32000,
+      "qteReserveeDefinitive": 38552,
       "qteLivree": 0,
       "stockRestant": 22648,
       "tauxConsommation": 63,
@@ -452,7 +452,7 @@
         "L'Oriental"
       ],
       "isInterDranef": true,
-      "lastActivityAt": "2026-12-24 16:00:44"
+      "lastActivityAt": "2026-12-30 12:05:09"
     },
     {
       "id": "b49f6750cdac11f1a",
@@ -492,7 +492,7 @@
       "qteReceptionnee": 610000,
       "qteAlloueePF": 607232,
       "qteReserveeEspo": 607232,
-      "qteReserveeDefinitive": 0,
+      "qteReserveeDefinitive": 275100,
       "qteLivree": 0,
       "stockRestant": 2768,
       "tauxConsommation": 99.5,
@@ -502,7 +502,7 @@
         "Drâa-Tafilalet"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-28 13:44:30"
+      "lastActivityAt": "2026-12-30 12:05:01"
     },
     {
       "id": "b4a015b0cdac11f1a",
@@ -543,7 +543,7 @@
       "qteAlloueePF": 393537,
       "qteReserveeEspo": 393537,
       "qteReserveeDefinitive": 393537,
-      "qteLivree": 91056,
+      "qteLivree": 124608,
       "stockRestant": 6463,
       "tauxConsommation": 98.4,
       "lotStatus": "critique",
@@ -552,7 +552,7 @@
         "L'Oriental"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-24 16:00:44"
+      "lastActivityAt": "2026-12-30 11:51:13"
     },
     {
       "id": "202cb421f87811f1a",
@@ -593,7 +593,7 @@
       "qteAlloueePF": 319732,
       "qteReserveeEspo": 319732,
       "qteReserveeDefinitive": 162979,
-      "qteLivree": 9178,
+      "qteLivree": 32920,
       "stockRestant": 0,
       "tauxConsommation": 100,
       "lotStatus": "epuise",
@@ -655,6 +655,31 @@
       "lastActivityAt": "2026-12-24 20:00:38"
     },
     {
+      "id": "b4a021e6cdac11f1a",
+      "identifiantStock": "A.R-DT-E-02/DRANEF-DT/2026-PR-2026",
+      "campagne": "2026",
+      "type": "PR",
+      "dranefOwner": "Drâa-Tafilalet",
+      "pepiniere": "ERRACHIDIA",
+      "essence": "Acacia raddiana",
+      "marche": "02/DRANEF-DT/2026",
+      "qteNotifiee": 404000,
+      "qteReceptionnee": 364000,
+      "qteAlloueePF": 301597,
+      "qteReserveeEspo": 301597,
+      "qteReserveeDefinitive": 0,
+      "qteLivree": 0,
+      "stockRestant": 62403,
+      "tauxConsommation": 82.9,
+      "lotStatus": "en_cours",
+      "nbLignesPF": 10,
+      "beneficiaires": [
+        "Drâa-Tafilalet"
+      ],
+      "isInterDranef": false,
+      "lastActivityAt": "2026-12-30 12:05:01"
+    },
+    {
       "id": "b49fd763cdac11f1a",
       "identifiantStock": "P.H-DT-M-01/DRANEF-DT/2026-PR-2026",
       "campagne": "2026",
@@ -667,7 +692,7 @@
       "qteReceptionnee": 300000,
       "qteAlloueePF": 300000,
       "qteReserveeEspo": 300000,
-      "qteReserveeDefinitive": 0,
+      "qteReserveeDefinitive": 71195,
       "qteLivree": 0,
       "stockRestant": 0,
       "tauxConsommation": 100,
@@ -677,7 +702,32 @@
         "Drâa-Tafilalet"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-28 13:44:30"
+      "lastActivityAt": "2026-12-30 12:05:00"
+    },
+    {
+      "id": "b4a05053cdac11f1a",
+      "identifiantStock": "E.T-O-H-03/DRANEF-O/2026-PR-2026",
+      "campagne": "2026",
+      "type": "PR",
+      "dranefOwner": "L'Oriental",
+      "pepiniere": "EL HAMRI",
+      "essence": "Eucalyptus torquata",
+      "marche": "03/DRANEF-O/2026",
+      "qteNotifiee": 370000,
+      "qteReceptionnee": 308512,
+      "qteAlloueePF": 295212,
+      "qteReserveeEspo": 295212,
+      "qteReserveeDefinitive": 271820,
+      "qteLivree": 6590,
+      "stockRestant": 13300,
+      "tauxConsommation": 95.7,
+      "lotStatus": "critique",
+      "nbLignesPF": 11,
+      "beneficiaires": [
+        "L'Oriental"
+      ],
+      "isInterDranef": false,
+      "lastActivityAt": "2026-12-30 11:51:14"
     },
     {
       "id": "b4a0556ccdac11f1a",
@@ -692,8 +742,8 @@
       "qteReceptionnee": 453117,
       "qteAlloueePF": 290639,
       "qteReserveeEspo": 290639,
-      "qteReserveeDefinitive": 159597,
-      "qteLivree": 37381,
+      "qteReserveeDefinitive": 182739,
+      "qteLivree": 49381,
       "stockRestant": 162478,
       "tauxConsommation": 64.1,
       "lotStatus": "en_cours",
@@ -702,7 +752,7 @@
         "L'Oriental"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-24 16:00:44"
+      "lastActivityAt": "2026-12-30 11:51:13"
     },
     {
       "id": "b4a00519cdac11f1a",
@@ -715,69 +765,19 @@
       "marche": "02/2026/DRANEF-FM",
       "qteNotifiee": 300000,
       "qteReceptionnee": 285000,
-      "qteAlloueePF": 285000,
-      "qteReserveeEspo": 285000,
+      "qteAlloueePF": 243550,
+      "qteReserveeEspo": 243550,
       "qteReserveeDefinitive": 90400,
       "qteLivree": 0,
-      "stockRestant": 0,
-      "tauxConsommation": 100,
-      "lotStatus": "epuise",
-      "nbLignesPF": 11,
+      "stockRestant": 41450,
+      "tauxConsommation": 85.5,
+      "lotStatus": "critique",
+      "nbLignesPF": 9,
       "beneficiaires": [
         "Fès-Meknès"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-24 13:14:22"
-    },
-    {
-      "id": "b4a05053cdac11f1a",
-      "identifiantStock": "E.T-O-H-03/DRANEF-O/2026-PR-2026",
-      "campagne": "2026",
-      "type": "PR",
-      "dranefOwner": "L'Oriental",
-      "pepiniere": "EL HAMRI",
-      "essence": "Eucalyptus torquata",
-      "marche": "03/DRANEF-O/2026",
-      "qteNotifiee": 370000,
-      "qteReceptionnee": 286218,
-      "qteAlloueePF": 274212,
-      "qteReserveeEspo": 274212,
-      "qteReserveeDefinitive": 232340,
-      "qteLivree": 6590,
-      "stockRestant": 12006,
-      "tauxConsommation": 95.8,
-      "lotStatus": "critique",
-      "nbLignesPF": 10,
-      "beneficiaires": [
-        "L'Oriental"
-      ],
-      "isInterDranef": false,
-      "lastActivityAt": "2026-12-24 16:00:44"
-    },
-    {
-      "id": "b4a021e6cdac11f1a",
-      "identifiantStock": "A.R-DT-E-02/DRANEF-DT/2026-PR-2026",
-      "campagne": "2026",
-      "type": "PR",
-      "dranefOwner": "Drâa-Tafilalet",
-      "pepiniere": "ERRACHIDIA",
-      "essence": "Acacia raddiana",
-      "marche": "02/DRANEF-DT/2026",
-      "qteNotifiee": 404000,
-      "qteReceptionnee": 260000,
-      "qteAlloueePF": 260000,
-      "qteReserveeEspo": 260000,
-      "qteReserveeDefinitive": 0,
-      "qteLivree": 0,
-      "stockRestant": 0,
-      "tauxConsommation": 100,
-      "lotStatus": "epuise",
-      "nbLignesPF": 9,
-      "beneficiaires": [
-        "Drâa-Tafilalet"
-      ],
-      "isInterDranef": false,
-      "lastActivityAt": "2026-12-28 13:44:30"
+      "lastActivityAt": "2026-12-30 12:05:09"
     },
     {
       "id": "b49fb87ccdac11f1a",
@@ -790,19 +790,19 @@
       "marche": "01/2026/DRANEF-FM",
       "qteNotifiee": 355750,
       "qteReceptionnee": 355750,
-      "qteAlloueePF": 254384,
-      "qteReserveeEspo": 254384,
-      "qteReserveeDefinitive": 53865,
+      "qteAlloueePF": 223633,
+      "qteReserveeEspo": 223633,
+      "qteReserveeDefinitive": 223633,
       "qteLivree": 0,
-      "stockRestant": 101366,
-      "tauxConsommation": 71.5,
+      "stockRestant": 132117,
+      "tauxConsommation": 62.9,
       "lotStatus": "en_cours",
-      "nbLignesPF": 12,
+      "nbLignesPF": 10,
       "beneficiaires": [
         "Fès-Meknès"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-24 13:14:22"
+      "lastActivityAt": "2026-12-30 12:05:09"
     },
     {
       "id": "b4a070a9cdac11f1a",
@@ -815,19 +815,19 @@
       "marche": "04/DRANEF-O/2026",
       "qteNotifiee": 250000,
       "qteReceptionnee": 250000,
-      "qteAlloueePF": 244440,
-      "qteReserveeEspo": 244440,
-      "qteReserveeDefinitive": 190333,
+      "qteAlloueePF": 222390,
+      "qteReserveeEspo": 222390,
+      "qteReserveeDefinitive": 193365,
       "qteLivree": 5760,
-      "stockRestant": 5560,
-      "tauxConsommation": 97.8,
+      "stockRestant": 27610,
+      "tauxConsommation": 89,
       "lotStatus": "critique",
-      "nbLignesPF": 6,
+      "nbLignesPF": 5,
       "beneficiaires": [
         "L'Oriental"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-24 16:00:44"
+      "lastActivityAt": "2026-12-30 11:51:13"
     },
     {
       "id": "e4d7d9bffd5011f1a",
@@ -843,7 +843,7 @@
       "qteAlloueePF": 211310,
       "qteReserveeEspo": 211310,
       "qteReserveeDefinitive": 85312,
-      "qteLivree": 0,
+      "qteLivree": 26250,
       "stockRestant": 67814,
       "tauxConsommation": 75.7,
       "lotStatus": "en_cours",
@@ -865,19 +865,19 @@
       "marche": "04/DRANEF-O/2026",
       "qteNotifiee": 240000,
       "qteReceptionnee": 240000,
-      "qteAlloueePF": 198983,
+      "qteAlloueePF": 200213,
       "qteReserveeEspo": 198983,
-      "qteReserveeDefinitive": 119681,
-      "qteLivree": 24500,
-      "stockRestant": 41017,
-      "tauxConsommation": 82.9,
+      "qteReserveeDefinitive": 121905,
+      "qteLivree": 35000,
+      "stockRestant": 39787,
+      "tauxConsommation": 83.4,
       "lotStatus": "en_cours",
-      "nbLignesPF": 12,
+      "nbLignesPF": 13,
       "beneficiaires": [
         "L'Oriental"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-24 16:00:44"
+      "lastActivityAt": "2026-12-30 11:51:14"
     },
     {
       "id": "b4a058dacdac11f1a",
@@ -892,7 +892,7 @@
       "qteReceptionnee": 239000,
       "qteAlloueePF": 182489,
       "qteReserveeEspo": 182489,
-      "qteReserveeDefinitive": 105000,
+      "qteReserveeDefinitive": 124529,
       "qteLivree": 92300,
       "stockRestant": 56511,
       "tauxConsommation": 76.4,
@@ -902,7 +902,7 @@
         "L'Oriental"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-24 16:00:44"
+      "lastActivityAt": "2026-12-30 11:51:14"
     },
     {
       "id": "b49f8e7fcdac11f1a",
@@ -940,19 +940,19 @@
       "marche": "02/2026/DRANEF-FM",
       "qteNotifiee": 400000,
       "qteReceptionnee": 260000,
-      "qteAlloueePF": 147312,
-      "qteReserveeEspo": 147312,
-      "qteReserveeDefinitive": 41000,
-      "qteLivree": 0,
-      "stockRestant": 112688,
-      "tauxConsommation": 56.7,
+      "qteAlloueePF": 142250,
+      "qteReserveeEspo": 142250,
+      "qteReserveeDefinitive": 142250,
+      "qteLivree": 16000,
+      "stockRestant": 117750,
+      "tauxConsommation": 54.7,
       "lotStatus": "en_cours",
       "nbLignesPF": 5,
       "beneficiaires": [
         "Fès-Meknès"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-28 14:38:37"
+      "lastActivityAt": "2026-12-30 12:05:09"
     },
     {
       "id": "b49f8aaecdac11f1a",
@@ -1040,19 +1040,19 @@
       "marche": "02/2026/DRANEF-FM",
       "qteNotifiee": 189000,
       "qteReceptionnee": 189000,
-      "qteAlloueePF": 114560,
-      "qteReserveeEspo": 114560,
-      "qteReserveeDefinitive": 10500,
+      "qteAlloueePF": 113317,
+      "qteReserveeEspo": 113317,
+      "qteReserveeDefinitive": 52732,
       "qteLivree": 0,
-      "stockRestant": 74440,
-      "tauxConsommation": 60.6,
+      "stockRestant": 75683,
+      "tauxConsommation": 60,
       "lotStatus": "en_cours",
       "nbLignesPF": 5,
       "beneficiaires": [
         "Fès-Meknès"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-24 13:14:22"
+      "lastActivityAt": "2026-12-30 12:05:09"
     },
     {
       "id": "b49fa179cdac11f1a",
@@ -1067,8 +1067,8 @@
       "qteReceptionnee": 170000,
       "qteAlloueePF": 112034,
       "qteReserveeEspo": 85807,
-      "qteReserveeDefinitive": 42653,
-      "qteLivree": 0,
+      "qteReserveeDefinitive": 73533,
+      "qteLivree": 4440,
       "stockRestant": 57966,
       "tauxConsommation": 65.9,
       "lotStatus": "en_cours",
@@ -1077,7 +1077,7 @@
         "Fès-Meknès"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-24 13:14:22"
+      "lastActivityAt": "2026-12-30 12:05:09"
     },
     {
       "id": "b49fc4e0cdac11f1a",
@@ -1117,7 +1117,7 @@
       "qteReceptionnee": 198437,
       "qteAlloueePF": 108456,
       "qteReserveeEspo": 108456,
-      "qteReserveeDefinitive": 0,
+      "qteReserveeDefinitive": 108456,
       "qteLivree": 0,
       "stockRestant": 89981,
       "tauxConsommation": 54.7,
@@ -1143,7 +1143,7 @@
       "qteAlloueePF": 100591,
       "qteReserveeEspo": 100591,
       "qteReserveeDefinitive": 82261,
-      "qteLivree": 15010,
+      "qteLivree": 24464,
       "stockRestant": 0,
       "tauxConsommation": 100,
       "lotStatus": "epuise",
@@ -1153,31 +1153,6 @@
       ],
       "isInterDranef": false,
       "lastActivityAt": "2026-12-23 15:14:14"
-    },
-    {
-      "id": "b49f9e18cdac11f1a",
-      "identifiantStock": "Q.R-FM-BA-01/2026/DRANEF-FM-PR-2026",
-      "campagne": "2026",
-      "type": "PR",
-      "dranefOwner": "Fès-Meknès",
-      "pepiniere": "BAB AZHAR",
-      "essence": "Quercus rotundifolia",
-      "marche": "01/2026/DRANEF-FM",
-      "qteNotifiee": 100000,
-      "qteReceptionnee": 100000,
-      "qteAlloueePF": 99264,
-      "qteReserveeEspo": 99264,
-      "qteReserveeDefinitive": 16962,
-      "qteLivree": 0,
-      "stockRestant": 736,
-      "tauxConsommation": 99.3,
-      "lotStatus": "critique",
-      "nbLignesPF": 7,
-      "beneficiaires": [
-        "Fès-Meknès"
-      ],
-      "isInterDranef": false,
-      "lastActivityAt": "2026-12-24 13:14:22"
     },
     {
       "id": "b49f8c6ccdac11f1a",
@@ -1192,7 +1167,7 @@
       "qteReceptionnee": 96000,
       "qteAlloueePF": 96000,
       "qteReserveeEspo": 96000,
-      "qteReserveeDefinitive": 0,
+      "qteReserveeDefinitive": 11073,
       "qteLivree": 0,
       "stockRestant": 0,
       "tauxConsommation": 100,
@@ -1203,6 +1178,31 @@
       ],
       "isInterDranef": false,
       "lastActivityAt": "2026-12-28 13:48:31"
+    },
+    {
+      "id": "b49f9e18cdac11f1a",
+      "identifiantStock": "Q.R-FM-BA-01/2026/DRANEF-FM-PR-2026",
+      "campagne": "2026",
+      "type": "PR",
+      "dranefOwner": "Fès-Meknès",
+      "pepiniere": "BAB AZHAR",
+      "essence": "Quercus rotundifolia",
+      "marche": "01/2026/DRANEF-FM",
+      "qteNotifiee": 100000,
+      "qteReceptionnee": 100000,
+      "qteAlloueePF": 90559,
+      "qteReserveeEspo": 90559,
+      "qteReserveeDefinitive": 90559,
+      "qteLivree": 0,
+      "stockRestant": 9441,
+      "tauxConsommation": 90.6,
+      "lotStatus": "critique",
+      "nbLignesPF": 7,
+      "beneficiaires": [
+        "Fès-Meknès"
+      ],
+      "isInterDranef": false,
+      "lastActivityAt": "2026-12-30 12:05:09"
     },
     {
       "id": "b4a02f47cdac11f1a",
@@ -1227,7 +1227,7 @@
         "Fès-Meknès"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-24 13:14:22"
+      "lastActivityAt": "2026-12-30 12:05:09"
     },
     {
       "id": "b49fc5e1cdac11f1a",
@@ -1389,20 +1389,20 @@
       "essence": "Eucalyptus torquata",
       "marche": "02/DRANEF-DT/2026",
       "qteNotifiee": 46000,
-      "qteReceptionnee": 43000,
-      "qteAlloueePF": 43000,
-      "qteReserveeEspo": 43000,
-      "qteReserveeDefinitive": 0,
+      "qteReceptionnee": 46000,
+      "qteAlloueePF": 44625,
+      "qteReserveeEspo": 44625,
+      "qteReserveeDefinitive": 44625,
       "qteLivree": 0,
-      "stockRestant": 0,
-      "tauxConsommation": 100,
-      "lotStatus": "epuise",
+      "stockRestant": 1375,
+      "tauxConsommation": 97,
+      "lotStatus": "critique",
       "nbLignesPF": 1,
       "beneficiaires": [
         "Drâa-Tafilalet"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-28 13:44:29"
+      "lastActivityAt": "2026-12-30 12:05:00"
     },
     {
       "id": "0f91bd36f3c911f1a",
@@ -1428,31 +1428,6 @@
       ],
       "isInterDranef": false,
       "lastActivityAt": "2026-12-23 13:59:57"
-    },
-    {
-      "id": "b4a02bb9cdac11f1a",
-      "identifiantStock": "Q.R-FM-T-03/2026/DRANEF-FM-PR-2026",
-      "campagne": "2026",
-      "type": "PR",
-      "dranefOwner": "Fès-Meknès",
-      "pepiniere": "TADDOUTE",
-      "essence": "Quercus rotundifolia",
-      "marche": "03/2026/DRANEF-FM",
-      "qteNotifiee": 40000,
-      "qteReceptionnee": 40000,
-      "qteAlloueePF": 40000,
-      "qteReserveeEspo": 40000,
-      "qteReserveeDefinitive": 0,
-      "qteLivree": 0,
-      "stockRestant": 0,
-      "tauxConsommation": 100,
-      "lotStatus": "epuise",
-      "nbLignesPF": 4,
-      "beneficiaires": [
-        "Fès-Meknès"
-      ],
-      "isInterDranef": false,
-      "lastActivityAt": "2026-12-24 13:14:22"
     },
     {
       "id": "b4a01f3bcdac11f1a",
@@ -1527,7 +1502,7 @@
         "Fès-Meknès"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-24 13:14:22"
+      "lastActivityAt": "2026-12-30 12:05:09"
     },
     {
       "id": "b49fba4fcdac11f1a",
@@ -1616,7 +1591,7 @@
       "qteNotifiee": 30000,
       "qteReceptionnee": 30000,
       "qteAlloueePF": 24937,
-      "qteReserveeEspo": 24937,
+      "qteReserveeEspo": 23298,
       "qteReserveeDefinitive": 23298,
       "qteLivree": 0,
       "stockRestant": 5063,
@@ -1627,7 +1602,7 @@
         "L'Oriental"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-24 16:00:43"
+      "lastActivityAt": "2026-12-30 11:51:13"
     },
     {
       "id": "b4a00a70cdac11f1a",
@@ -1652,7 +1627,7 @@
         "Fès-Meknès"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-24 13:14:22"
+      "lastActivityAt": "2026-12-30 12:05:09"
     },
     {
       "id": "b49fdeb4cdac11f1a",
@@ -1702,7 +1677,7 @@
         "Fès-Meknès"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-24 13:14:21"
+      "lastActivityAt": "2026-12-30 12:05:09"
     },
     {
       "id": "b49fce23cdac11f1a",
@@ -1830,6 +1805,31 @@
       "lastActivityAt": "2026-12-28 13:48:31"
     },
     {
+      "id": "b4a02bb9cdac11f1a",
+      "identifiantStock": "Q.R-FM-T-03/2026/DRANEF-FM-PR-2026",
+      "campagne": "2026",
+      "type": "PR",
+      "dranefOwner": "Fès-Meknès",
+      "pepiniere": "TADDOUTE",
+      "essence": "Quercus rotundifolia",
+      "marche": "03/2026/DRANEF-FM",
+      "qteNotifiee": 40000,
+      "qteReceptionnee": 40000,
+      "qteAlloueePF": 13316,
+      "qteReserveeEspo": 13316,
+      "qteReserveeDefinitive": 13316,
+      "qteLivree": 0,
+      "stockRestant": 26684,
+      "tauxConsommation": 33.3,
+      "lotStatus": "en_cours",
+      "nbLignesPF": 2,
+      "beneficiaires": [
+        "Fès-Meknès"
+      ],
+      "isInterDranef": false,
+      "lastActivityAt": "2026-12-30 12:05:09"
+    },
+    {
       "id": "c1e87f7ffd4511f1a",
       "identifiantStock": "P.P(m)-MS-P-01/2026/DRANEF-MS-PR-2026",
       "campagne": "2026",
@@ -1915,19 +1915,19 @@
       "marche": "01/2026/DRANEF-FM",
       "qteNotifiee": 13000,
       "qteReceptionnee": 13000,
-      "qteAlloueePF": 10762,
-      "qteReserveeEspo": 10762,
-      "qteReserveeDefinitive": 6562,
+      "qteAlloueePF": 10562,
+      "qteReserveeEspo": 10562,
+      "qteReserveeDefinitive": 10562,
       "qteLivree": 0,
-      "stockRestant": 2238,
-      "tauxConsommation": 82.8,
+      "stockRestant": 2438,
+      "tauxConsommation": 81.2,
       "lotStatus": "en_cours",
       "nbLignesPF": 2,
       "beneficiaires": [
         "Fès-Meknès"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-24 13:14:22"
+      "lastActivityAt": "2026-12-30 12:05:09"
     },
     {
       "id": "b4a051bacdac11f1a",
@@ -1943,7 +1943,7 @@
       "qteAlloueePF": 10031,
       "qteReserveeEspo": 10031,
       "qteReserveeDefinitive": 6589,
-      "qteLivree": 4082,
+      "qteLivree": 6589,
       "stockRestant": 43997,
       "tauxConsommation": 18.6,
       "lotStatus": "en_cours",
@@ -1952,7 +1952,7 @@
         "L'Oriental"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-24 16:00:43"
+      "lastActivityAt": "2026-12-30 11:51:13"
     },
     {
       "id": "1218def2ddba11f1a",
@@ -2002,7 +2002,7 @@
         "Fès-Meknès"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-24 13:14:22"
+      "lastActivityAt": "2026-12-30 12:05:09"
     },
     {
       "id": "b4a00cd1cdac11f1a",
@@ -2152,7 +2152,7 @@
         "Drâa-Tafilalet"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-28 13:44:29"
+      "lastActivityAt": "2026-12-30 12:05:00"
     },
     {
       "id": "b49f650fcdac11f1a",
@@ -2293,7 +2293,7 @@
       "qteAlloueePF": 577,
       "qteReserveeEspo": 577,
       "qteReserveeDefinitive": 577,
-      "qteLivree": 0,
+      "qteLivree": 577,
       "stockRestant": 373,
       "tauxConsommation": 60.7,
       "lotStatus": "en_cours",
@@ -2302,7 +2302,7 @@
         "L'Oriental"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-24 16:00:43"
+      "lastActivityAt": "2026-12-30 11:51:13"
     },
     {
       "id": "b49f690ccdac11f1a",
@@ -2368,7 +2368,7 @@
       "qteAlloueePF": 400,
       "qteReserveeEspo": 400,
       "qteReserveeDefinitive": 400,
-      "qteLivree": 0,
+      "qteLivree": 400,
       "stockRestant": 0,
       "tauxConsommation": 100,
       "lotStatus": "epuise",
@@ -2377,7 +2377,7 @@
         "L'Oriental"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-24 16:00:43"
+      "lastActivityAt": "2026-12-30 11:51:13"
     },
     {
       "id": "6ffd49dcfa0411f1a",
@@ -2402,7 +2402,7 @@
         "L'Oriental"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-24 16:00:43"
+      "lastActivityAt": "2026-12-30 11:51:13"
     },
     {
       "id": "6ffd4b0cfa0411f1a",
@@ -2418,7 +2418,7 @@
       "qteAlloueePF": 210,
       "qteReserveeEspo": 210,
       "qteReserveeDefinitive": 210,
-      "qteLivree": 0,
+      "qteLivree": 210,
       "stockRestant": 2790,
       "tauxConsommation": 7,
       "lotStatus": "en_cours",
@@ -2427,7 +2427,7 @@
         "L'Oriental"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-24 16:00:43"
+      "lastActivityAt": "2026-12-30 11:51:13"
     },
     {
       "id": "6ffd45befa0411f1a",
@@ -2443,7 +2443,7 @@
       "qteAlloueePF": 52,
       "qteReserveeEspo": 52,
       "qteReserveeDefinitive": 52,
-      "qteLivree": 0,
+      "qteLivree": 52,
       "stockRestant": 38,
       "tauxConsommation": 57.8,
       "lotStatus": "en_cours",
@@ -2452,7 +2452,7 @@
         "L'Oriental"
       ],
       "isInterDranef": false,
-      "lastActivityAt": "2026-12-24 16:00:43"
+      "lastActivityAt": "2026-12-30 11:51:13"
     },
     {
       "id": "b49fe8bccdac11f1a",
@@ -2974,10 +2974,12 @@
       "qteNotifiee": 365366,
       "qteReceptionnee": 319732,
       "qteAlloueePF": 319732,
-      "qteLivree": 9178,
+      "qteLivree": 32920,
       "restePerequation": 0,
       "resteReception": 45634,
       "sommeRestante": 45634,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 14,
       "lastActivityAt": "2026-12-23 15:14:14"
     },
@@ -2997,6 +2999,8 @@
       "restePerequation": 0,
       "resteReception": 72000,
       "sommeRestante": 72000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-12-14 11:37:37"
     },
@@ -3016,6 +3020,8 @@
       "restePerequation": 47006,
       "resteReception": 5600,
       "sommeRestante": 52606,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 2,
       "lastActivityAt": "2026-12-28 13:48:30"
     },
@@ -3035,6 +3041,8 @@
       "restePerequation": 48600,
       "resteReception": 0,
       "sommeRestante": 48600,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 2,
       "lastActivityAt": "2026-12-24 15:18:43"
     },
@@ -3054,6 +3062,8 @@
       "restePerequation": 50400,
       "resteReception": 0,
       "sommeRestante": 50400,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-10-22 00:08:27"
     },
@@ -3073,6 +3083,8 @@
       "restePerequation": 32000,
       "resteReception": 0,
       "sommeRestante": 32000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-10-22 00:08:27"
     },
@@ -3092,6 +3104,8 @@
       "restePerequation": 21646,
       "resteReception": 3094,
       "sommeRestante": 24740,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-12-21 15:12:10"
     },
@@ -3111,6 +3125,8 @@
       "restePerequation": 2100,
       "resteReception": 2900,
       "sommeRestante": 5000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-10-27 11:27:00"
     },
@@ -3130,6 +3146,8 @@
       "restePerequation": 0,
       "resteReception": 3000,
       "sommeRestante": 3000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-12-14 12:17:38"
     },
@@ -3145,10 +3163,12 @@
       "qteNotifiee": 154710,
       "qteReceptionnee": 100591,
       "qteAlloueePF": 100591,
-      "qteLivree": 15010,
+      "qteLivree": 24464,
       "restePerequation": 0,
       "resteReception": 54119,
       "sommeRestante": 54119,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 7,
       "lastActivityAt": "2026-12-23 15:14:14"
     },
@@ -3168,6 +3188,8 @@
       "restePerequation": 0,
       "resteReception": 28000,
       "sommeRestante": 28000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-12-14 11:37:37"
     },
@@ -3187,6 +3209,8 @@
       "restePerequation": 22140,
       "resteReception": 767,
       "sommeRestante": 22907,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-12-21 15:12:10"
     },
@@ -3206,6 +3230,8 @@
       "restePerequation": 10800,
       "resteReception": 0,
       "sommeRestante": 10800,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 1,
       "lastActivityAt": "2026-12-24 15:18:43"
     },
@@ -3225,6 +3251,8 @@
       "restePerequation": 0,
       "resteReception": 7000,
       "sommeRestante": 7000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-12-14 12:17:38"
     },
@@ -3244,6 +3272,8 @@
       "restePerequation": 0,
       "resteReception": 131606,
       "sommeRestante": 131606,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 5,
       "lastActivityAt": "2026-12-28 13:48:31"
     },
@@ -3263,6 +3293,8 @@
       "restePerequation": 18315,
       "resteReception": 10185,
       "sommeRestante": 28500,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 2,
       "lastActivityAt": "2026-12-24 15:18:44"
     },
@@ -3282,6 +3314,8 @@
       "restePerequation": 390,
       "resteReception": 0,
       "sommeRestante": 390,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 1,
       "lastActivityAt": "2026-12-23 15:14:13"
     },
@@ -3301,6 +3335,8 @@
       "restePerequation": 17575,
       "resteReception": 4425,
       "sommeRestante": 22000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-10-22 00:08:27"
     },
@@ -3320,6 +3356,8 @@
       "restePerequation": 0,
       "resteReception": 8100,
       "sommeRestante": 8100,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 1,
       "lastActivityAt": "2026-12-28 13:48:30"
     },
@@ -3339,6 +3377,8 @@
       "restePerequation": 0,
       "resteReception": 491000,
       "sommeRestante": 491000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-12-14 11:37:37"
     },
@@ -3358,6 +3398,8 @@
       "restePerequation": 0,
       "resteReception": 150000,
       "sommeRestante": 150000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-12-15 11:10:24"
     },
@@ -3377,6 +3419,8 @@
       "restePerequation": 0,
       "resteReception": 45750,
       "sommeRestante": 45750,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-10-29 10:25:16"
     },
@@ -3396,6 +3440,8 @@
       "restePerequation": 0,
       "resteReception": 12000,
       "sommeRestante": 12000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-12-14 12:17:38"
     },
@@ -3409,14 +3455,16 @@
       "essence": "Acacia raddiana",
       "marche": "02/DRANEF-DT/2026",
       "qteNotifiee": 404000,
-      "qteReceptionnee": 260000,
-      "qteAlloueePF": 260000,
+      "qteReceptionnee": 364000,
+      "qteAlloueePF": 301597,
       "qteLivree": 0,
-      "restePerequation": 0,
-      "resteReception": 144000,
-      "sommeRestante": 144000,
-      "nbLignesPF": 9,
-      "lastActivityAt": "2026-12-28 13:44:30"
+      "restePerequation": 62403,
+      "resteReception": 40000,
+      "sommeRestante": 102403,
+      "isResilie": false,
+      "statutMarche": "Actif",
+      "nbLignesPF": 10,
+      "lastActivityAt": "2026-12-30 12:05:01"
     },
     {
       "id": "2e0d7276f2fe11f1a",
@@ -3434,6 +3482,8 @@
       "restePerequation": 20500,
       "resteReception": 211500,
       "sommeRestante": 232000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-12-08 11:54:53"
     },
@@ -3453,6 +3503,8 @@
       "restePerequation": 0,
       "resteReception": 160000,
       "sommeRestante": 160000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-12-08 11:54:14"
     },
@@ -3472,6 +3524,8 @@
       "restePerequation": 122909,
       "resteReception": 2371,
       "sommeRestante": 125280,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 1,
       "lastActivityAt": "2026-12-23 13:59:57"
     },
@@ -3491,6 +3545,8 @@
       "restePerequation": 24352,
       "resteReception": 0,
       "sommeRestante": 24352,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 2,
       "lastActivityAt": "2026-12-23 15:14:14"
     },
@@ -3510,6 +3566,8 @@
       "restePerequation": 3885,
       "resteReception": 504966,
       "sommeRestante": 508851,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 43,
       "lastActivityAt": "2026-12-23 15:14:14"
     },
@@ -3529,6 +3587,8 @@
       "restePerequation": 0,
       "resteReception": 0,
       "sommeRestante": 0,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 17,
       "lastActivityAt": "2026-12-24 15:18:44"
     },
@@ -3548,6 +3608,8 @@
       "restePerequation": 0,
       "resteReception": 162000,
       "sommeRestante": 162000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 3,
       "lastActivityAt": "2026-12-28 13:48:31"
     },
@@ -3567,6 +3629,8 @@
       "restePerequation": 0,
       "resteReception": 140150,
       "sommeRestante": 140150,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 2,
       "lastActivityAt": "2026-12-24 15:18:44"
     },
@@ -3586,6 +3650,8 @@
       "restePerequation": 27050,
       "resteReception": 100950,
       "sommeRestante": 128000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 2,
       "lastActivityAt": "2026-12-23 13:59:57"
     },
@@ -3605,8 +3671,10 @@
       "restePerequation": 5063,
       "resteReception": 0,
       "sommeRestante": 5063,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 1,
-      "lastActivityAt": "2026-12-24 16:00:43"
+      "lastActivityAt": "2026-12-30 11:51:13"
     },
     {
       "id": "b4a04021cdac11f1a",
@@ -3624,6 +3692,8 @@
       "restePerequation": 2485,
       "resteReception": 16515,
       "sommeRestante": 19000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-10-22 00:08:27"
     },
@@ -3639,12 +3709,14 @@
       "qteNotifiee": 90,
       "qteReceptionnee": 90,
       "qteAlloueePF": 52,
-      "qteLivree": 0,
+      "qteLivree": 52,
       "restePerequation": 38,
       "resteReception": 0,
       "sommeRestante": 38,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 1,
-      "lastActivityAt": "2026-12-24 16:00:43"
+      "lastActivityAt": "2026-12-30 11:51:13"
     },
     {
       "id": "b49f683ecdac11f1a",
@@ -3662,6 +3734,8 @@
       "restePerequation": 0,
       "resteReception": 0,
       "sommeRestante": 0,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 1,
       "lastActivityAt": "2026-12-23 15:14:14"
     },
@@ -3677,12 +3751,14 @@
       "qteNotifiee": 950,
       "qteReceptionnee": 950,
       "qteAlloueePF": 577,
-      "qteLivree": 0,
+      "qteLivree": 577,
       "restePerequation": 373,
       "resteReception": 0,
       "sommeRestante": 373,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 1,
-      "lastActivityAt": "2026-12-24 16:00:43"
+      "lastActivityAt": "2026-12-30 11:51:13"
     },
     {
       "id": "b49f690ccdac11f1a",
@@ -3700,6 +3776,8 @@
       "restePerequation": 0,
       "resteReception": 0,
       "sommeRestante": 0,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 1,
       "lastActivityAt": "2026-12-23 15:12:50"
     },
@@ -3719,6 +3797,8 @@
       "restePerequation": 0,
       "resteReception": 62000,
       "sommeRestante": 62000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-12-14 12:17:38"
     },
@@ -3733,13 +3813,15 @@
       "marche": "02/2026/DRANEF-FM",
       "qteNotifiee": 400000,
       "qteReceptionnee": 260000,
-      "qteAlloueePF": 147312,
-      "qteLivree": 0,
-      "restePerequation": 112688,
+      "qteAlloueePF": 142250,
+      "qteLivree": 16000,
+      "restePerequation": 117750,
       "resteReception": 140000,
-      "sommeRestante": 252688,
+      "sommeRestante": 257750,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 5,
-      "lastActivityAt": "2026-12-28 14:38:37"
+      "lastActivityAt": "2026-12-30 12:05:09"
     },
     {
       "id": "b49f7779cdac11f1a",
@@ -3755,8 +3837,10 @@
       "qteAlloueePF": 0,
       "qteLivree": 0,
       "restePerequation": 0,
-      "resteReception": 215000,
-      "sommeRestante": 215000,
+      "resteReception": 0,
+      "sommeRestante": 0,
+      "isResilie": true,
+      "statutMarche": "Résilié",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-10-22 00:08:27"
     },
@@ -3776,6 +3860,8 @@
       "restePerequation": 4592,
       "resteReception": 155218,
       "sommeRestante": 159810,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-10-22 00:08:27"
     },
@@ -3795,8 +3881,10 @@
       "restePerequation": 22648,
       "resteReception": 0,
       "sommeRestante": 22648,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 4,
-      "lastActivityAt": "2026-12-24 16:00:44"
+      "lastActivityAt": "2026-12-30 12:05:09"
     },
     {
       "id": "b49fc2f2cdac11f1a",
@@ -3814,6 +3902,8 @@
       "restePerequation": 0,
       "resteReception": 49585,
       "sommeRestante": 49585,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-10-22 00:08:27"
     },
@@ -3833,6 +3923,8 @@
       "restePerequation": 17364,
       "resteReception": 82701,
       "sommeRestante": 100065,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-12-21 15:12:10"
     },
@@ -3852,6 +3944,8 @@
       "restePerequation": 17297,
       "resteReception": 1240,
       "sommeRestante": 18537,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 3,
       "lastActivityAt": "2026-12-28 13:48:30"
     },
@@ -3871,6 +3965,8 @@
       "restePerequation": 10500,
       "resteReception": 4500,
       "sommeRestante": 15000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-10-22 00:08:27"
     },
@@ -3885,13 +3981,15 @@
       "marche": "01/2026/DRANEF-FM",
       "qteNotifiee": 13000,
       "qteReceptionnee": 13000,
-      "qteAlloueePF": 10762,
+      "qteAlloueePF": 10562,
       "qteLivree": 0,
-      "restePerequation": 2238,
+      "restePerequation": 2438,
       "resteReception": 0,
-      "sommeRestante": 2238,
+      "sommeRestante": 2438,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 2,
-      "lastActivityAt": "2026-12-24 13:14:22"
+      "lastActivityAt": "2026-12-30 12:05:09"
     },
     {
       "id": "1218def2ddba11f1a",
@@ -3909,6 +4007,8 @@
       "restePerequation": 0,
       "resteReception": 0,
       "sommeRestante": 0,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 1,
       "lastActivityAt": "2026-12-28 13:48:30"
     },
@@ -3928,6 +4028,8 @@
       "restePerequation": 2048,
       "resteReception": 0,
       "sommeRestante": 2048,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 2,
       "lastActivityAt": "2026-12-23 15:14:14"
     },
@@ -3947,6 +4049,8 @@
       "restePerequation": 8000,
       "resteReception": 0,
       "sommeRestante": 8000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-10-22 00:08:27"
     },
@@ -3966,6 +4070,8 @@
       "restePerequation": 0,
       "resteReception": 2600,
       "sommeRestante": 2600,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-10-22 00:08:27"
     },
@@ -3985,8 +4091,10 @@
       "restePerequation": 2768,
       "resteReception": 0,
       "sommeRestante": 2768,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 18,
-      "lastActivityAt": "2026-12-28 13:44:30"
+      "lastActivityAt": "2026-12-30 12:05:01"
     },
     {
       "id": "202cb421f87811f1a",
@@ -4004,6 +4112,8 @@
       "restePerequation": 73882,
       "resteReception": 0,
       "sommeRestante": 73882,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 19,
       "lastActivityAt": "2026-12-24 20:00:38"
     },
@@ -4023,6 +4133,8 @@
       "restePerequation": 90109,
       "resteReception": 0,
       "sommeRestante": 90109,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 10,
       "lastActivityAt": "2026-12-24 15:18:44"
     },
@@ -4042,8 +4154,10 @@
       "restePerequation": 25875,
       "resteReception": 0,
       "sommeRestante": 25875,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 1,
-      "lastActivityAt": "2026-12-24 13:14:22"
+      "lastActivityAt": "2026-12-30 12:05:09"
     },
     {
       "id": "5c4e5a3dd1f811f1a",
@@ -4061,6 +4175,8 @@
       "restePerequation": 49875,
       "resteReception": 0,
       "sommeRestante": 49875,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-10-27 11:20:05"
     },
@@ -4080,8 +4196,10 @@
       "restePerequation": 0,
       "resteReception": 0,
       "sommeRestante": 0,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 1,
-      "lastActivityAt": "2026-12-24 13:14:22"
+      "lastActivityAt": "2026-12-30 12:05:09"
     },
     {
       "id": "b49fd378cdac11f1a",
@@ -4099,8 +4217,10 @@
       "restePerequation": 0,
       "resteReception": 84000,
       "sommeRestante": 84000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 1,
-      "lastActivityAt": "2026-12-28 13:44:29"
+      "lastActivityAt": "2026-12-30 12:05:00"
     },
     {
       "id": "b49fc5e1cdac11f1a",
@@ -4118,6 +4238,8 @@
       "restePerequation": 0,
       "resteReception": 0,
       "sommeRestante": 0,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 6,
       "lastActivityAt": "2026-12-24 15:18:44"
     },
@@ -4137,6 +4259,8 @@
       "restePerequation": 0,
       "resteReception": 40000,
       "sommeRestante": 40000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-12-14 12:17:38"
     },
@@ -4156,6 +4280,8 @@
       "restePerequation": 25000,
       "resteReception": 0,
       "sommeRestante": 25000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-10-22 00:08:27"
     },
@@ -4175,6 +4301,8 @@
       "restePerequation": 0,
       "resteReception": 320000,
       "sommeRestante": 320000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-12-14 11:37:37"
     },
@@ -4194,6 +4322,8 @@
       "restePerequation": 0,
       "resteReception": 203000,
       "sommeRestante": 203000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-12-14 12:17:38"
     },
@@ -4213,6 +4343,8 @@
       "restePerequation": 0,
       "resteReception": 200000,
       "sommeRestante": 200000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-12-15 11:10:24"
     },
@@ -4232,6 +4364,8 @@
       "restePerequation": 89981,
       "resteReception": 0,
       "sommeRestante": 89981,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 1,
       "lastActivityAt": "2026-12-23 14:15:27"
     },
@@ -4251,6 +4385,8 @@
       "restePerequation": 24949,
       "resteReception": 0,
       "sommeRestante": 24949,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 1,
       "lastActivityAt": "2026-12-23 14:15:27"
     },
@@ -4270,6 +4406,8 @@
       "restePerequation": 0,
       "resteReception": 16320,
       "sommeRestante": 16320,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-10-29 10:25:16"
     },
@@ -4289,6 +4427,8 @@
       "restePerequation": 0,
       "resteReception": 162000,
       "sommeRestante": 162000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-12-14 12:17:38"
     },
@@ -4308,6 +4448,8 @@
       "restePerequation": 0,
       "resteReception": 18000,
       "sommeRestante": 18000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 5,
       "lastActivityAt": "2026-12-28 13:48:31"
     },
@@ -4327,6 +4469,8 @@
       "restePerequation": 32402,
       "resteReception": 0,
       "sommeRestante": 32402,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 5,
       "lastActivityAt": "2026-12-23 14:15:27"
     },
@@ -4346,6 +4490,8 @@
       "restePerequation": 67500,
       "resteReception": 3500,
       "sommeRestante": 71000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-10-22 00:08:27"
     },
@@ -4365,6 +4511,8 @@
       "restePerequation": 0,
       "resteReception": 25000,
       "sommeRestante": 25000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-12-14 11:37:37"
     },
@@ -4384,6 +4532,8 @@
       "restePerequation": 0,
       "resteReception": 16600,
       "sommeRestante": 16600,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-10-29 10:25:16"
     },
@@ -4403,6 +4553,8 @@
       "restePerequation": 43696,
       "resteReception": 0,
       "sommeRestante": 43696,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 9,
       "lastActivityAt": "2026-12-24 20:00:38"
     },
@@ -4422,6 +4574,8 @@
       "restePerequation": 45696,
       "resteReception": 0,
       "sommeRestante": 45696,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 9,
       "lastActivityAt": "2026-12-24 20:00:38"
     },
@@ -4441,6 +4595,8 @@
       "restePerequation": 156240,
       "resteReception": 11760,
       "sommeRestante": 168000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-10-22 00:08:27"
     },
@@ -4460,6 +4616,8 @@
       "restePerequation": 0,
       "resteReception": 150000,
       "sommeRestante": 150000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-12-14 11:37:37"
     },
@@ -4479,6 +4637,8 @@
       "restePerequation": 0,
       "resteReception": 148934,
       "sommeRestante": 148934,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-10-29 10:25:16"
     },
@@ -4498,6 +4658,8 @@
       "restePerequation": 0,
       "resteReception": 68000,
       "sommeRestante": 68000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-12-15 11:10:24"
     },
@@ -4517,6 +4679,8 @@
       "restePerequation": 54859,
       "resteReception": 3141,
       "sommeRestante": 58000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-10-22 00:08:27"
     },
@@ -4530,14 +4694,16 @@
       "essence": "Eucalyptus torquata",
       "marche": "03/DRANEF-O/2026",
       "qteNotifiee": 370000,
-      "qteReceptionnee": 286218,
-      "qteAlloueePF": 274212,
+      "qteReceptionnee": 308512,
+      "qteAlloueePF": 295212,
       "qteLivree": 6590,
-      "restePerequation": 12006,
-      "resteReception": 83782,
-      "sommeRestante": 95788,
-      "nbLignesPF": 10,
-      "lastActivityAt": "2026-12-24 16:00:44"
+      "restePerequation": 13300,
+      "resteReception": 61488,
+      "sommeRestante": 74788,
+      "isResilie": false,
+      "statutMarche": "Actif",
+      "nbLignesPF": 11,
+      "lastActivityAt": "2026-12-30 11:51:14"
     },
     {
       "id": "b49f8e7fcdac11f1a",
@@ -4555,6 +4721,8 @@
       "restePerequation": 0,
       "resteReception": 222528,
       "sommeRestante": 222528,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 4,
       "lastActivityAt": "2026-12-28 13:48:31"
     },
@@ -4569,13 +4737,15 @@
       "marche": "04/DRANEF-O/2026",
       "qteNotifiee": 250000,
       "qteReceptionnee": 250000,
-      "qteAlloueePF": 244440,
+      "qteAlloueePF": 222390,
       "qteLivree": 5760,
-      "restePerequation": 5560,
+      "restePerequation": 27610,
       "resteReception": 0,
-      "sommeRestante": 5560,
-      "nbLignesPF": 6,
-      "lastActivityAt": "2026-12-24 16:00:44"
+      "sommeRestante": 27610,
+      "isResilie": false,
+      "statutMarche": "Actif",
+      "nbLignesPF": 5,
+      "lastActivityAt": "2026-12-30 11:51:13"
     },
     {
       "id": "b4a01b9ecdac11f1a",
@@ -4593,6 +4763,8 @@
       "restePerequation": 40220,
       "resteReception": 23500,
       "sommeRestante": 63720,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 2,
       "lastActivityAt": "2026-12-24 15:18:41"
     },
@@ -4606,14 +4778,16 @@
       "essence": "Eucalyptus torquata",
       "marche": "02/DRANEF-DT/2026",
       "qteNotifiee": 46000,
-      "qteReceptionnee": 43000,
-      "qteAlloueePF": 43000,
+      "qteReceptionnee": 46000,
+      "qteAlloueePF": 44625,
       "qteLivree": 0,
-      "restePerequation": 0,
-      "resteReception": 3000,
-      "sommeRestante": 3000,
+      "restePerequation": 1375,
+      "resteReception": 0,
+      "sommeRestante": 1375,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 1,
-      "lastActivityAt": "2026-12-28 13:44:29"
+      "lastActivityAt": "2026-12-30 12:05:00"
     },
     {
       "id": "b49fdeb4cdac11f1a",
@@ -4631,6 +4805,8 @@
       "restePerequation": 23640,
       "resteReception": 0,
       "sommeRestante": 23640,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 1,
       "lastActivityAt": "2026-12-24 20:00:38"
     },
@@ -4650,6 +4826,8 @@
       "restePerequation": 21032,
       "resteReception": 1875,
       "sommeRestante": 22907,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-12-21 15:12:10"
     },
@@ -4669,6 +4847,8 @@
       "restePerequation": 6400,
       "resteReception": 13600,
       "sommeRestante": 20000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-10-22 00:08:27"
     },
@@ -4688,6 +4868,8 @@
       "restePerequation": 0,
       "resteReception": 6090,
       "sommeRestante": 6090,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-10-22 00:08:27"
     },
@@ -4707,8 +4889,10 @@
       "restePerequation": 0,
       "resteReception": 0,
       "sommeRestante": 0,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 1,
-      "lastActivityAt": "2026-12-24 16:00:43"
+      "lastActivityAt": "2026-12-30 11:51:13"
     },
     {
       "id": "b4a02034cdac11f1a",
@@ -4726,6 +4910,8 @@
       "restePerequation": 27500,
       "resteReception": 0,
       "sommeRestante": 27500,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-10-22 00:08:27"
     },
@@ -4745,6 +4931,8 @@
       "restePerequation": 0,
       "resteReception": 12600,
       "sommeRestante": 12600,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-12-08 11:54:14"
     },
@@ -4764,6 +4952,8 @@
       "restePerequation": 0,
       "resteReception": 501858,
       "sommeRestante": 501858,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-10-29 10:25:16"
     },
@@ -4783,6 +4973,8 @@
       "restePerequation": 0,
       "resteReception": 400000,
       "sommeRestante": 400000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-12-14 11:37:37"
     },
@@ -4798,12 +4990,14 @@
       "qteNotifiee": 400000,
       "qteReceptionnee": 400000,
       "qteAlloueePF": 393537,
-      "qteLivree": 91056,
+      "qteLivree": 124608,
       "restePerequation": 6463,
       "resteReception": 0,
       "sommeRestante": 6463,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 6,
-      "lastActivityAt": "2026-12-24 16:00:44"
+      "lastActivityAt": "2026-12-30 11:51:13"
     },
     {
       "id": "b49fb87ccdac11f1a",
@@ -4816,13 +5010,15 @@
       "marche": "01/2026/DRANEF-FM",
       "qteNotifiee": 355750,
       "qteReceptionnee": 355750,
-      "qteAlloueePF": 254384,
+      "qteAlloueePF": 223633,
       "qteLivree": 0,
-      "restePerequation": 101366,
+      "restePerequation": 132117,
       "resteReception": 0,
-      "sommeRestante": 101366,
-      "nbLignesPF": 12,
-      "lastActivityAt": "2026-12-24 13:14:22"
+      "sommeRestante": 132117,
+      "isResilie": false,
+      "statutMarche": "Actif",
+      "nbLignesPF": 10,
+      "lastActivityAt": "2026-12-30 12:05:09"
     },
     {
       "id": "b49fd763cdac11f1a",
@@ -4840,8 +5036,10 @@
       "restePerequation": 0,
       "resteReception": 0,
       "sommeRestante": 0,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 16,
-      "lastActivityAt": "2026-12-28 13:44:30"
+      "lastActivityAt": "2026-12-30 12:05:00"
     },
     {
       "id": "b49fcb8ecdac11f1a",
@@ -4859,6 +5057,8 @@
       "restePerequation": 168865,
       "resteReception": 10522,
       "sommeRestante": 179387,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 9,
       "lastActivityAt": "2026-12-24 15:18:44"
     },
@@ -4874,10 +5074,12 @@
       "qteNotifiee": 279124,
       "qteReceptionnee": 279124,
       "qteAlloueePF": 211310,
-      "qteLivree": 0,
+      "qteLivree": 26250,
       "restePerequation": 67814,
       "resteReception": 0,
       "sommeRestante": 67814,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 5,
       "lastActivityAt": "2026-12-23 14:15:27"
     },
@@ -4897,8 +5099,10 @@
       "restePerequation": 56511,
       "resteReception": 0,
       "sommeRestante": 56511,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 7,
-      "lastActivityAt": "2026-12-24 16:00:44"
+      "lastActivityAt": "2026-12-30 11:51:14"
     },
     {
       "id": "b4a0036dcdac11f1a",
@@ -4911,13 +5115,15 @@
       "marche": "02/2026/DRANEF-FM",
       "qteNotifiee": 189000,
       "qteReceptionnee": 189000,
-      "qteAlloueePF": 114560,
+      "qteAlloueePF": 113317,
       "qteLivree": 0,
-      "restePerequation": 74440,
+      "restePerequation": 75683,
       "resteReception": 0,
-      "sommeRestante": 74440,
+      "sommeRestante": 75683,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 5,
-      "lastActivityAt": "2026-12-24 13:14:22"
+      "lastActivityAt": "2026-12-30 12:05:09"
     },
     {
       "id": "b4a02a0acdac11f1a",
@@ -4935,8 +5141,10 @@
       "restePerequation": 174033,
       "resteReception": 0,
       "sommeRestante": 174033,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 1,
-      "lastActivityAt": "2026-12-24 13:14:22"
+      "lastActivityAt": "2026-12-30 12:05:09"
     },
     {
       "id": "202cb8e2f87811f1a",
@@ -4954,6 +5162,8 @@
       "restePerequation": 33293,
       "resteReception": 0,
       "sommeRestante": 33293,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 9,
       "lastActivityAt": "2026-12-24 20:00:38"
     },
@@ -4973,6 +5183,8 @@
       "restePerequation": 123750,
       "resteReception": 0,
       "sommeRestante": 123750,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 1,
       "lastActivityAt": "2026-12-23 14:15:27"
     },
@@ -4992,6 +5204,8 @@
       "restePerequation": 80324,
       "resteReception": 0,
       "sommeRestante": 80324,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 2,
       "lastActivityAt": "2026-12-28 13:48:31"
     },
@@ -5011,6 +5225,8 @@
       "restePerequation": 0,
       "resteReception": 110000,
       "sommeRestante": 110000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-12-15 11:10:24"
     },
@@ -5030,8 +5246,10 @@
       "restePerequation": 96882,
       "resteReception": 98118,
       "sommeRestante": 195000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 2,
-      "lastActivityAt": "2026-12-24 16:00:43"
+      "lastActivityAt": "2026-12-30 11:51:13"
     },
     {
       "id": "323a1129e54111f1a",
@@ -5049,8 +5267,10 @@
       "restePerequation": 7000,
       "resteReception": 0,
       "sommeRestante": 7000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 1,
-      "lastActivityAt": "2026-12-24 16:00:43"
+      "lastActivityAt": "2026-12-30 11:51:13"
     },
     {
       "id": "c1e87f7ffd4511f1a",
@@ -5068,6 +5288,8 @@
       "restePerequation": 26451,
       "resteReception": 60949,
       "sommeRestante": 87400,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 1,
       "lastActivityAt": "2026-12-24 15:18:43"
     },
@@ -5087,6 +5309,8 @@
       "restePerequation": 0,
       "resteReception": 99211,
       "sommeRestante": 99211,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-12-21 15:12:10"
     },
@@ -5106,8 +5330,10 @@
       "restePerequation": 18800,
       "resteReception": 0,
       "sommeRestante": 18800,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 1,
-      "lastActivityAt": "2026-12-24 16:00:43"
+      "lastActivityAt": "2026-12-30 11:51:13"
     },
     {
       "id": "202cba8cf87811f1a",
@@ -5125,6 +5351,8 @@
       "restePerequation": 9,
       "resteReception": 0,
       "sommeRestante": 9,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 4,
       "lastActivityAt": "2026-12-24 20:00:38"
     },
@@ -5144,6 +5372,8 @@
       "restePerequation": 0,
       "resteReception": 68000,
       "sommeRestante": 68000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-12-21 15:12:10"
     },
@@ -5163,6 +5393,8 @@
       "restePerequation": 0,
       "resteReception": 39000,
       "sommeRestante": 39000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-12-08 11:54:14"
     },
@@ -5177,13 +5409,15 @@
       "marche": "02/2026/DRANEF-FM",
       "qteNotifiee": 300000,
       "qteReceptionnee": 285000,
-      "qteAlloueePF": 285000,
+      "qteAlloueePF": 243550,
       "qteLivree": 0,
-      "restePerequation": 0,
+      "restePerequation": 41450,
       "resteReception": 15000,
-      "sommeRestante": 15000,
-      "nbLignesPF": 11,
-      "lastActivityAt": "2026-12-24 13:14:22"
+      "sommeRestante": 56450,
+      "isResilie": false,
+      "statutMarche": "Actif",
+      "nbLignesPF": 9,
+      "lastActivityAt": "2026-12-30 12:05:09"
     },
     {
       "id": "b49f9e18cdac11f1a",
@@ -5196,13 +5430,15 @@
       "marche": "01/2026/DRANEF-FM",
       "qteNotifiee": 100000,
       "qteReceptionnee": 100000,
-      "qteAlloueePF": 99264,
+      "qteAlloueePF": 90559,
       "qteLivree": 0,
-      "restePerequation": 736,
+      "restePerequation": 9441,
       "resteReception": 0,
-      "sommeRestante": 736,
+      "sommeRestante": 9441,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 7,
-      "lastActivityAt": "2026-12-24 13:14:22"
+      "lastActivityAt": "2026-12-30 12:05:09"
     },
     {
       "id": "b4a02bb9cdac11f1a",
@@ -5215,13 +5451,15 @@
       "marche": "03/2026/DRANEF-FM",
       "qteNotifiee": 40000,
       "qteReceptionnee": 40000,
-      "qteAlloueePF": 40000,
+      "qteAlloueePF": 13316,
       "qteLivree": 0,
-      "restePerequation": 0,
+      "restePerequation": 26684,
       "resteReception": 0,
-      "sommeRestante": 0,
-      "nbLignesPF": 4,
-      "lastActivityAt": "2026-12-24 13:14:22"
+      "sommeRestante": 26684,
+      "isResilie": false,
+      "statutMarche": "Actif",
+      "nbLignesPF": 2,
+      "lastActivityAt": "2026-12-30 12:05:09"
     },
     {
       "id": "202d9e52f87811f1a",
@@ -5239,6 +5477,8 @@
       "restePerequation": 0,
       "resteReception": 310000,
       "sommeRestante": 310000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-12-15 11:10:24"
     },
@@ -5258,6 +5498,8 @@
       "restePerequation": 0,
       "resteReception": 7152,
       "sommeRestante": 7152,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 1,
       "lastActivityAt": "2026-12-23 15:14:13"
     },
@@ -5273,12 +5515,14 @@
       "qteNotifiee": 60000,
       "qteReceptionnee": 54028,
       "qteAlloueePF": 10031,
-      "qteLivree": 4082,
+      "qteLivree": 6589,
       "restePerequation": 43997,
       "resteReception": 5972,
       "sommeRestante": 49969,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 3,
-      "lastActivityAt": "2026-12-24 16:00:43"
+      "lastActivityAt": "2026-12-30 11:51:13"
     },
     {
       "id": "b49fce23cdac11f1a",
@@ -5296,6 +5540,8 @@
       "restePerequation": 8939,
       "resteReception": 1403,
       "sommeRestante": 10342,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 2,
       "lastActivityAt": "2026-12-24 15:18:44"
     },
@@ -5315,6 +5561,8 @@
       "restePerequation": 10644,
       "resteReception": 794,
       "sommeRestante": 11438,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 1,
       "lastActivityAt": "2026-12-28 13:48:30"
     },
@@ -5334,6 +5582,8 @@
       "restePerequation": 1518,
       "resteReception": 2063,
       "sommeRestante": 3581,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 1,
       "lastActivityAt": "2026-12-28 13:48:30"
     },
@@ -5349,12 +5599,14 @@
       "qteNotifiee": 400,
       "qteReceptionnee": 400,
       "qteAlloueePF": 400,
-      "qteLivree": 0,
+      "qteLivree": 400,
       "restePerequation": 0,
       "resteReception": 0,
       "sommeRestante": 0,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 1,
-      "lastActivityAt": "2026-12-24 16:00:43"
+      "lastActivityAt": "2026-12-30 11:51:13"
     },
     {
       "id": "16c543a2f2fe11f1a",
@@ -5372,6 +5624,8 @@
       "restePerequation": 0,
       "resteReception": 38400,
       "sommeRestante": 38400,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-12-08 11:54:14"
     },
@@ -5391,6 +5645,8 @@
       "restePerequation": 7500,
       "resteReception": 10500,
       "sommeRestante": 18000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-12-08 11:54:53"
     },
@@ -5410,6 +5666,8 @@
       "restePerequation": 1935,
       "resteReception": 503,
       "sommeRestante": 2438,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 1,
       "lastActivityAt": "2026-12-28 13:48:30"
     },
@@ -5425,12 +5683,14 @@
       "qteNotifiee": 463000,
       "qteReceptionnee": 453117,
       "qteAlloueePF": 290639,
-      "qteLivree": 37381,
+      "qteLivree": 49381,
       "restePerequation": 162478,
       "resteReception": 9883,
       "sommeRestante": 172361,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 18,
-      "lastActivityAt": "2026-12-24 16:00:44"
+      "lastActivityAt": "2026-12-30 11:51:13"
     },
     {
       "id": "b49f7ee1cdac11f1a",
@@ -5446,8 +5706,10 @@
       "qteAlloueePF": 0,
       "qteLivree": 0,
       "restePerequation": 0,
-      "resteReception": 285000,
-      "sommeRestante": 285000,
+      "resteReception": 0,
+      "sommeRestante": 0,
+      "isResilie": true,
+      "statutMarche": "Résilié",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-10-22 00:08:27"
     },
@@ -5467,6 +5729,8 @@
       "restePerequation": 0,
       "resteReception": 280000,
       "sommeRestante": 280000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-12-14 11:37:37"
     },
@@ -5481,13 +5745,15 @@
       "marche": "04/DRANEF-O/2026",
       "qteNotifiee": 240000,
       "qteReceptionnee": 240000,
-      "qteAlloueePF": 198983,
-      "qteLivree": 24500,
-      "restePerequation": 41017,
+      "qteAlloueePF": 200213,
+      "qteLivree": 35000,
+      "restePerequation": 39787,
       "resteReception": 0,
-      "sommeRestante": 41017,
-      "nbLignesPF": 12,
-      "lastActivityAt": "2026-12-24 16:00:44"
+      "sommeRestante": 39787,
+      "isResilie": false,
+      "statutMarche": "Actif",
+      "nbLignesPF": 13,
+      "lastActivityAt": "2026-12-30 11:51:14"
     },
     {
       "id": "b49f9634cdac11f1a",
@@ -5505,6 +5771,8 @@
       "restePerequation": 156707,
       "resteReception": 27903,
       "sommeRestante": 184610,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 2,
       "lastActivityAt": "2026-12-28 13:48:31"
     },
@@ -5520,12 +5788,14 @@
       "qteNotifiee": 170000,
       "qteReceptionnee": 170000,
       "qteAlloueePF": 112034,
-      "qteLivree": 0,
+      "qteLivree": 4440,
       "restePerequation": 57966,
       "resteReception": 0,
       "sommeRestante": 57966,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 6,
-      "lastActivityAt": "2026-12-24 13:14:22"
+      "lastActivityAt": "2026-12-30 12:05:09"
     },
     {
       "id": "b4a02f47cdac11f1a",
@@ -5543,8 +5813,10 @@
       "restePerequation": 31655,
       "resteReception": 27740,
       "sommeRestante": 59395,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 1,
-      "lastActivityAt": "2026-12-24 13:14:22"
+      "lastActivityAt": "2026-12-30 12:05:09"
     },
     {
       "id": "202cbbf9f87811f1a",
@@ -5562,6 +5834,8 @@
       "restePerequation": 4887,
       "resteReception": 54175,
       "sommeRestante": 59062,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 8,
       "lastActivityAt": "2026-12-24 20:00:38"
     },
@@ -5581,6 +5855,8 @@
       "restePerequation": 101446,
       "resteReception": 2160,
       "sommeRestante": 103606,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 2,
       "lastActivityAt": "2026-12-28 13:48:31"
     },
@@ -5600,8 +5876,10 @@
       "restePerequation": 58200,
       "resteReception": 8800,
       "sommeRestante": 67000,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 1,
-      "lastActivityAt": "2026-12-24 13:14:21"
+      "lastActivityAt": "2026-12-30 12:05:09"
     },
     {
       "id": "b4a01f3bcdac11f1a",
@@ -5619,6 +5897,8 @@
       "restePerequation": 26496,
       "resteReception": 175,
       "sommeRestante": 26671,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 4,
       "lastActivityAt": "2026-12-24 15:18:43"
     },
@@ -5638,6 +5918,8 @@
       "restePerequation": 40355,
       "resteReception": 14654,
       "sommeRestante": 55009,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 0,
       "lastActivityAt": "2026-12-21 15:12:10"
     },
@@ -5653,12 +5935,14 @@
       "qteNotifiee": 3000,
       "qteReceptionnee": 3000,
       "qteAlloueePF": 210,
-      "qteLivree": 0,
+      "qteLivree": 210,
       "restePerequation": 2790,
       "resteReception": 0,
       "sommeRestante": 2790,
+      "isResilie": false,
+      "statutMarche": "Actif",
       "nbLignesPF": 1,
-      "lastActivityAt": "2026-12-24 16:00:43"
+      "lastActivityAt": "2026-12-30 11:51:13"
     }
   ],
   "interDranefFlows": [
@@ -5676,7 +5960,7 @@
       "stockRestantLot": 7000,
       "qteReserveeDefinitiveLot": 108000,
       "nbLignes": 1,
-      "lastActivityAt": "2026-12-24 16:00:43"
+      "lastActivityAt": "2026-12-30 11:51:13"
     },
     {
       "stockId": "b49fa2bfcdac11f1a",
@@ -5692,7 +5976,7 @@
       "stockRestantLot": 96882,
       "qteReserveeDefinitiveLot": 105000,
       "nbLignes": 2,
-      "lastActivityAt": "2026-12-24 16:00:43"
+      "lastActivityAt": "2026-12-30 11:51:13"
     },
     {
       "stockId": "323a05a4e54111f1a",
@@ -5708,7 +5992,7 @@
       "stockRestantLot": 18800,
       "qteReserveeDefinitiveLot": 60000,
       "nbLignes": 1,
-      "lastActivityAt": "2026-12-24 16:00:43"
+      "lastActivityAt": "2026-12-30 11:51:13"
     },
     {
       "stockId": "b49f9ab9cdac11f1a",
@@ -5722,29 +6006,29 @@
       "qteAllouee": 32802,
       "qteReceptionneeLot": 61250,
       "stockRestantLot": 22648,
-      "qteReserveeDefinitiveLot": 32000,
+      "qteReserveeDefinitiveLot": 38552,
       "nbLignes": 3,
-      "lastActivityAt": "2026-12-24 16:00:44"
+      "lastActivityAt": "2026-12-30 11:51:14"
     }
   ],
   "summary": {
     "totalDranefs": 12,
     "dranefsActives": 9,
-    "dranefsValidees": 7,
-    "dranefsEnCours": 2,
+    "dranefsValidees": 4,
+    "dranefsEnCours": 5,
     "dranefsMinimales": 0,
     "dranefsNonDemarrees": 3,
-    "totalStockReceptionne": 12195680,
-    "totalAllouePF": 8806221,
+    "totalStockReceptionne": 12324974,
+    "totalAllouePF": 8735528,
     "totalAlloueInterDranef": 305802,
-    "totalReserveeDefinitive": 2260375,
-    "totalLivree": 368326,
-    "totalStockRestant": 3389459,
-    "tauxConsommationGlobal": 72.2,
+    "totalReserveeDefinitive": 3299826,
+    "totalLivree": 508010,
+    "totalStockRestant": 3589446,
+    "tauxConsommationGlobal": 70.9,
     "totalLots": 106,
-    "lotsEpuises": 23,
-    "lotsCritiques": 13,
-    "lotsEnCours": 48,
+    "lotsEpuises": 19,
+    "lotsCritiques": 15,
+    "lotsEnCours": 50,
     "lotsIntacts": 22,
     "campagnesDisponibles": [
       "2026",

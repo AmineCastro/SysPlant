@@ -374,9 +374,17 @@ export const TcdEssencesModule: React.FC<TcdEssencesModuleProps> = ({ syncVersio
         : dranefFilter === 'all' && marcheFilter === 'all' && !search.trim()
         ? unsatisfiedTicketsAll.reduce((s, t) => s + t.qteManquante, 0)
         : essenceGroups.reduce((s, g) => s + g.qteManquante, 0);
-    const tauxReception = qteNotifiee > 0 ? Math.round((qteReceptionnee / qteNotifiee) * 1000) / 10 : 0;
+    const qteResiliee = filteredLots
+      .filter((l) => l.isResilie)
+      .reduce((s, l) => s + Math.max(0, l.qteNotifiee - l.qteReceptionnee), 0);
+    const nbLotsResilies = filteredLots.filter((l) => l.isResilie).length;
+    const activeNotifiee = qteNotifiee - qteResiliee;
+    const tauxReception =
+      activeNotifiee > 0 ? Math.round((qteReceptionnee / activeNotifiee) * 1000) / 10 : 0;
     return {
       qteNotifiee,
+      qteResiliee,
+      nbLotsResilies,
       qteReceptionnee,
       qteAlloueePF,
       restePerequation,
@@ -388,6 +396,21 @@ export const TcdEssencesModule: React.FC<TcdEssencesModuleProps> = ({ syncVersio
       nbEssences: essenceGroups.length,
     };
   }, [filteredLots, essenceGroups, unsatisfiedTicketsAll, unsatByEssKey, essenceFilter, dranefFilter, marcheFilter, search]);
+
+  const resiliedMarketsSummary = useMemo(() => {
+    const map = new Map<string, { marche: string; pepiniere: string; dranef: string; totalQte: number; details: string[] }>();
+    for (const l of tcdLots) {
+      if (!l.isResilie) continue;
+      const k = `${l.marche}::${l.pepiniere}`;
+      if (!map.has(k)) {
+        map.set(k, { marche: l.marche, pepiniere: l.pepiniere, dranef: l.dranefOwner, totalQte: 0, details: [] });
+      }
+      const m = map.get(k)!;
+      m.totalQte += l.qteNotifiee;
+      m.details.push(`${fmt(l.qteNotifiee)} ${l.essence}`);
+    }
+    return Array.from(map.values());
+  }, [tcdLots]);
 
   const totalTicketsDeficit = useMemo(
     () => unsatisfiedTicketsAll.reduce((s, t) => s + t.qteManquante, 0),
@@ -444,6 +467,7 @@ export const TcdEssencesModule: React.FC<TcdEssencesModuleProps> = ({ syncVersio
     const detailSheet = filteredLots.map((l) => ({
       Essence: l.essence,
       'Marché de Fourniture': l.marche,
+      'Statut Marché': l.isResilie ? 'Résilié (réception non attendue)' : 'Actif',
       Campagne: l.campagne,
       Type: l.type,
       DRANEF: l.dranefOwner,
@@ -545,6 +569,22 @@ export const TcdEssencesModule: React.FC<TcdEssencesModuleProps> = ({ syncVersio
         </div>
       )}
 
+      {resiliedMarketsSummary.length > 0 && (
+        <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5 text-xs text-amber-900 flex items-center gap-2">
+          <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+          <span>
+            <strong>Marché résilié exclu des réceptions attendues :</strong>{' '}
+            {resiliedMarketsSummary
+              .map(
+                (m) =>
+                  `${m.marche} (${m.pepiniere}, ${m.dranef} — ${fmt(m.totalQte)} pl. : ${m.details.join(' · ')})`
+              )
+              .join(' ; ')}{' '}
+            — <strong>Reste / Réception ramené à 0</strong>.
+          </span>
+        </div>
+      )}
+
       {/* 5-Card KPI Summary Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
         <div className="bg-white rounded-xl border border-slate-200 p-3.5">
@@ -556,6 +596,7 @@ export const TcdEssencesModule: React.FC<TcdEssencesModuleProps> = ({ syncVersio
           </div>
           <span className="text-[10px] text-slate-500">
             {totals.nbMarches} marchés · {totals.nbEssences} essences
+            {totals.qteResiliee > 0 ? ` · dont ${fmt(totals.qteResiliee)} résiliés` : ''}
           </span>
         </div>
 
@@ -851,7 +892,10 @@ export const TcdEssencesModule: React.FC<TcdEssencesModuleProps> = ({ syncVersio
 
                         {isOpen &&
                           g.lots.map((lot) => (
-                            <tr key={lot.id} className="bg-slate-50/70 hover:bg-slate-100/70 text-[11px]">
+                            <tr
+                              key={lot.id}
+                              className={`${lot.isResilie ? 'bg-amber-50/40' : 'bg-slate-50/70'} hover:bg-slate-100/70 text-[11px]`}
+                            >
                               <td className="py-2 px-3"></td>
                               <td className="py-2 pl-6 pr-3">
                                 <div className="font-mono font-bold text-slate-800">
@@ -859,12 +903,22 @@ export const TcdEssencesModule: React.FC<TcdEssencesModuleProps> = ({ syncVersio
                                   <span className="ml-2 font-sans font-normal text-[10px] text-slate-500">
                                     ({lot.campagne})
                                   </span>
+                                  {lot.isResilie && (
+                                    <span className="ml-2 font-sans font-bold text-[10px] text-rose-700">
+                                      Résilié — aucune réception attendue
+                                    </span>
+                                  )}
                                 </div>
                                 <div className="text-[10px] text-slate-500">
                                   {lot.dranefOwner} · {lot.pepiniere}
                                 </div>
                               </td>
-                              <td className="py-2 px-3 text-right font-mono text-slate-700 tabular-nums">
+                              <td
+                                className={`py-2 px-3 text-right font-mono tabular-nums ${
+                                  lot.isResilie ? 'text-slate-400 line-through' : 'text-slate-700'
+                                }`}
+                                title={lot.isResilie ? 'Marché résilié (exclu des réceptions attendues)' : undefined}
+                              >
                                 {fmt(lot.qteNotifiee)}
                               </td>
                               <td className="py-2 px-3 text-right font-mono text-slate-700 tabular-nums">
@@ -877,7 +931,7 @@ export const TcdEssencesModule: React.FC<TcdEssencesModuleProps> = ({ syncVersio
                                 {fmt(lot.restePerequation)}
                               </td>
                               <td className="py-2 px-3 text-right font-mono font-semibold text-amber-800 tabular-nums">
-                                {fmt(lot.resteReception)}
+                                {lot.isResilie ? '0 (résilié)' : fmt(lot.resteReception)}
                               </td>
                               <td className="py-2 px-3 text-right font-mono font-bold text-slate-900 tabular-nums">
                                 {fmt(lot.sommeRestante)}
@@ -934,22 +988,38 @@ export const TcdEssencesModule: React.FC<TcdEssencesModuleProps> = ({ syncVersio
               </thead>
               <tbody className="divide-y divide-slate-200">
                 {filteredLots.map((l) => (
-                  <tr key={l.id} className="hover:bg-slate-50 transition-colors">
+                  <tr
+                    key={l.id}
+                    className={`${l.isResilie ? 'bg-amber-50/40' : ''} hover:bg-slate-50 transition-colors`}
+                  >
                     <td className="py-2.5 px-3 font-semibold italic text-slate-900">{l.essence}</td>
-                    <td className="py-2.5 px-3 font-mono font-bold text-slate-800">{l.marche}</td>
+                    <td className="py-2.5 px-3">
+                      <div className="font-mono font-bold text-slate-800">{l.marche}</div>
+                      {l.isResilie && (
+                        <div className="text-[10px] font-bold text-rose-700">
+                          Résilié — réception non attendue
+                        </div>
+                      )}
+                    </td>
                     <td className="py-2.5 px-3">
                       <div className="font-medium text-slate-800">{l.dranefOwner}</div>
                       <div className="text-[10px] text-slate-500">{l.pepiniere}</div>
                     </td>
                     <td className="py-2.5 px-2 text-center font-mono text-[11px] text-slate-600">{l.campagne}</td>
-                    <td className="py-2.5 px-3 text-right font-mono tabular-nums">{fmt(l.qteNotifiee)}</td>
+                    <td
+                      className={`py-2.5 px-3 text-right font-mono tabular-nums ${
+                        l.isResilie ? 'text-slate-400 line-through' : ''
+                      }`}
+                    >
+                      {fmt(l.qteNotifiee)}
+                    </td>
                     <td className="py-2.5 px-3 text-right font-mono tabular-nums">{fmt(l.qteReceptionnee)}</td>
                     <td className="py-2.5 px-3 text-right font-mono text-slate-600 tabular-nums">{fmt(l.qteAlloueePF)}</td>
                     <td className="py-2.5 px-3 text-right font-mono font-bold text-teal-800 bg-teal-50/40 tabular-nums">
                       {fmt(l.restePerequation)}
                     </td>
                     <td className="py-2.5 px-3 text-right font-mono font-bold text-amber-800 bg-amber-50/40 tabular-nums">
-                      {fmt(l.resteReception)}
+                      {l.isResilie ? '0 (résilié)' : fmt(l.resteReception)}
                     </td>
                     <td className="py-2.5 px-3 text-right font-mono font-black text-slate-900 bg-slate-100/80 tabular-nums">
                       {fmt(l.sommeRestante)}

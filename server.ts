@@ -942,6 +942,7 @@ async function buildPerequationsFromDrrce(): Promise<any> {
         rawDossiers,
         rawLines,
         bsLinesList,
+        beLinesList,
         entLbpList,
         allRegList,
         cancelledReganiList,
@@ -954,6 +955,7 @@ async function buildPerequationsFromDrrce(): Promise<any> {
         fetchAllDrrce('/api/v1/CPerequationFinale', 10000),
         fetchAllDrrce('/api/v1/CPerequationFinaleLigne', 15000),
         fetchAllDrrce('/api/v1/CBonSortieLigne', 10000).catch(() => [] as any[]),
+        fetchAllDrrce('/api/v1/CLigneEnlevement', 10000).catch(() => [] as any[]),
         fetchAllDrrce('/api/v1/LigneBesoinPlants?where[0][type]=contains&where[0][attribute]=fournisseurDePlants&where[0][value]=entreprise', 10000),
         fetchAllDrrce('/api/v1/LignePlantRegarnis', 10000),
         fetchAllDrrce('/api/v1/Regani?where[0][type]=contains&where[0][attribute]=etat&where[0][value]=Annul', 10000).catch(() => [] as any[]),
@@ -1189,11 +1191,32 @@ async function buildPerequationsFromDrrce(): Promise<any> {
     });
     const cleanRawLines = Array.from(dedupMap.values());
 
-    // Map enlèvements by identifiantStock if any exist
-    const enleveeMap: Record<string, number> = {};
+    // Map exact BE removal orders (CLigneEnlevement.qteAenlever) and real BS exits
+    // (CBonSortieLigne.qteSortie -> cLigneEnlevementId -> CLigneEnlevement.cPerequationFinaleLigneId)
+    // strictly by CPerequationFinaleLigne.id to prevent empty lookups or double counting across shared stock lots.
+    const belById = new Map<string, any>();
+    const aEnleverByPflId: Record<string, number> = {};
+    (beLinesList || []).forEach((bl: any) => {
+      if (!bl || bl.deleted) return;
+      if (bl.id) belById.set(String(bl.id), bl);
+      if (bl.cPerequationFinaleLigneId) {
+        const pflId = String(bl.cPerequationFinaleLigneId);
+        const q = Number(bl.qteAenlever) || Number(bl.quantite) || 0;
+        if (q > 0) {
+          aEnleverByPflId[pflId] = (aEnleverByPflId[pflId] || 0) + q;
+        }
+      }
+    });
+
+    const enleveeByPflId: Record<string, number> = {};
     (bsLinesList || []).forEach((sl: any) => {
-      if (sl.identifiantStock && (sl.qteSortie || sl.qteRecue)) {
-        enleveeMap[sl.identifiantStock] = (enleveeMap[sl.identifiantStock] || 0) + (Number(sl.qteSortie) || Number(sl.qteRecue) || 0);
+      if (!sl || sl.deleted) return;
+      const q = Number(sl.qteSortie) || Number(sl.qteRecue) || 0;
+      if (q <= 0) return;
+      const bel = sl.cLigneEnlevementId ? belById.get(String(sl.cLigneEnlevementId)) : null;
+      if (bel && bel.cPerequationFinaleLigneId) {
+        const pflId = String(bel.cPerequationFinaleLigneId);
+        enleveeByPflId[pflId] = (enleveeByPflId[pflId] || 0) + q;
       }
     });
 
@@ -1208,7 +1231,8 @@ async function buildPerequationsFromDrrce(): Promise<any> {
         : Math.max(0, besoin - qAll);
       const qRecup = Number(l.qteRecuperee) || 0;
       const stockId = l.identifiantStock || l.cStockEssenceName || '';
-      const qEnlevee = (stockId && enleveeMap[stockId]) ? enleveeMap[stockId] : (Number(l.qteEnlevee) || 0);
+      const qAenlever = aEnleverByPflId[String(l.id)] || 0;
+      const qEnlevee = enleveeByPflId[String(l.id)] || (Number(l.qteEnlevee) || 0);
       const taux = besoin > 0 ? (qAll / besoin) * 100 : 0;
       let st = l.etat;
       if (!st || st === 'draft') {
@@ -1305,6 +1329,7 @@ async function buildPerequationsFromDrrce(): Promise<any> {
         identifiantStock: stockId || '-',
         besoinInitial: besoin,
         qteAllouee: qAll,
+        qteAenlever: qAenlever,
         qteEnlevee: qEnlevee,
         qteRecuperee: qRecup,
         qteManquante: qManq,
@@ -3175,8 +3200,12 @@ async function buildStockPerequationActivityFromDrrce() {
         if (isRelevantTcd) {
           const pepTcd = pepMap[s.pepiniereId] || pepMap[s.pepiniereName];
           const dranefTcd = canonicalizeDranef(pepTcd?.dRANEF || pepTcd?.dRANEFName || '');
+          const marcheRaw = String(s.cMarchePlantName || 'Sans marché').trim();
+          const marcheNorm = marcheRaw.replace(/^M\s+/i, '').replace(/\s+/g, '').toUpperCase();
+          // Terminated supply markets: no future reception expected
+          const isResilie = marcheNorm === '01/2026/DRANEF-BMK';
           const restePerequation = Math.max(0, rec - pfAlloue);
-          const resteReception = Math.max(0, qNot - rec);
+          const resteReception = isResilie ? 0 : Math.max(0, qNot - rec);
           tcdLots.push({
             id: s.id,
             identifiantStock: s.identifiantStock || s.code || s.name || s.id,
@@ -3185,7 +3214,7 @@ async function buildStockPerequationActivityFromDrrce() {
             dranefOwner: dranefTcd,
             pepiniere: s.pepiniereName || pepTcd?.name || 'Non spécifiée',
             essence: s.essenceName || 'Essence forestière',
-            marche: s.cMarchePlantName || 'Sans marché',
+            marche: marcheRaw,
             qteNotifiee: qNot,
             qteReceptionnee: rec,
             qteAlloueePF: pfAlloue,
@@ -3193,6 +3222,8 @@ async function buildStockPerequationActivityFromDrrce() {
             restePerequation,
             resteReception,
             sommeRestante: restePerequation + resteReception,
+            isResilie,
+            statutMarche: isResilie ? 'Résilié' : 'Actif',
             nbLignesPF: alloc ? alloc.nbLignes : 0,
             lastActivityAt: alloc?.lastActivityAt || s.modifiedAt || null,
           });
